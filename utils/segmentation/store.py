@@ -52,6 +52,9 @@ LEGACY_INDEX_SCHEMA = "crowd_surface_index_v4"
 INDEX_FOLDER = "index"
 MANIFEST_FOLDER = "manifest"
 URL_CACHE_FILE = "video_urls.json"
+# Camera-shift results per segment, kept beside the labels but not shared:
+# crowd-jaywalking does not measure them, so sync_surface_store.py skips them.
+CAMERA_SHIFT_FOLDER = "camera_shift"
 
 INDEX_COLUMNS = {
     "unique-id": pl.Utf8,
@@ -161,6 +164,7 @@ class SurfaceStore:
         self.root = Path(root).expanduser()
         self.index_dir = self.root / INDEX_FOLDER
         self.manifest_dir = self.root / MANIFEST_FOLDER
+        self.camera_shift_dir = self.root / CAMERA_SHIFT_FOLDER
         self._url_cache: Optional[Dict[str, str]] = None
 
     def ensure_directories(self) -> None:
@@ -416,3 +420,35 @@ class SurfaceStore:
             temporary.replace(path)
         except OSError as error:
             logger.warning(f"Could not persist resolved video URLs: {error}")
+
+    # ------------------------------------------------------------------
+    # Camera shifts
+    # ------------------------------------------------------------------
+    def _camera_shift_path(self, stem: str) -> Path:
+        return self.camera_shift_dir / f"{stem}.json"
+
+    def camera_shifts(self, stem: str) -> Dict[str, float]:
+        """Return the stored camera shifts of ``stem``, keyed by window (see SegmentationPipeline.camera_shift)."""
+        path = self._camera_shift_path(stem)
+        if not path.is_file():
+            return {}
+        try:
+            with path.open("r", encoding="utf-8") as handle:
+                return {str(key): float(value) for key, value in json.load(handle).items()}
+        except (OSError, ValueError, TypeError) as error:
+            logger.warning(f"Unreadable camera-shift file {path}: {error}")
+            return {}
+
+    def store_camera_shift(self, stem: str, key: str, shift: float) -> None:
+        """Add one camera shift to ``stem``'s file. Callers serialise writes to a stem."""
+        shifts = self.camera_shifts(stem)
+        shifts[str(key)] = float(shift)
+        path = self._camera_shift_path(stem)
+        temporary = path.with_suffix(".json.tmp")
+        try:
+            self.camera_shift_dir.mkdir(parents=True, exist_ok=True)
+            with temporary.open("w", encoding="utf-8") as handle:
+                json.dump(shifts, handle, indent=2, sort_keys=True)
+            temporary.replace(path)
+        except OSError as error:
+            logger.warning(f"Could not persist the camera shift of {stem}: {error}")

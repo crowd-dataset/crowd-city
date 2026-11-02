@@ -136,6 +136,7 @@ class SegmentationPipeline:
             "windows_split": 0,
             "frames_camera_shift": 0,
             "camera_shift_unreadable": 0,
+            "camera_shifts_reused": 0,
             "rejected_turning_camera": 0,
             "rejected_unverifiable": 0,
         }
@@ -301,8 +302,15 @@ class SegmentationPipeline:
         """Return how far the background slides sideways between two detection frames.
 
         In image widths (see utils/segmentation/camera_shift.py), or None when
-        the video cannot be read.
+        the video cannot be read. A result is stored per segment, so a window
+        is streamed only once across reruns and later steps.
         """
+        key = f"{first_frame:.0f}-{last_frame:.0f}@{CAMERA_SHIFT_HZ:g}hz-{FRAME_WIDTH}x{FRAME_HEIGHT}"
+        with self._lock:
+            stored = self.store.camera_shifts(request.stem).get(key)
+        if stored is not None:
+            self._count("camera_shifts_reused", 1)
+            return stored
         source = request.video_path or self._video_source(request.video_id)
         if source is None:
             return None
@@ -325,7 +333,10 @@ class SegmentationPipeline:
             logger.warning(f"Could not read the camera motion of {request.stem}: {error}")
             return None
         self._count("frames_camera_shift", int(len(frames)))
-        return background_shift(frames)
+        shift = background_shift(frames)
+        with self._lock:
+            self.store.store_camera_shift(request.stem, key, shift)
+        return shift
 
     # ------------------------------------------------------------------
     # Segmentation
