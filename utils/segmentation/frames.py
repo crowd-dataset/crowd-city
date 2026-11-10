@@ -53,6 +53,14 @@ SERVER_OUTAGE_MAX_WAIT_SECONDS = 12 * 3600.0
 _server_lock = threading.Lock()
 _last_recovery_time = 0.0
 
+# A video whose windows keep failing while the server answers is broken on
+# the server (one long video once held a batch for 13 h, reading window after
+# window). After this many failed windows its later reads fail at once, for
+# the rest of the run; the next run tries it again.
+MAX_FAILED_WINDOWS_PER_VIDEO = 3
+_failed_windows: Dict[str, int] = {}
+_failed_lock = threading.Lock()
+
 
 def _server_responding(origin: str) -> bool:
     """Return whether the file server answers at all (any reply below 500)."""
@@ -415,6 +423,14 @@ def extract_window_frames(
         "-",
     ]
 
+    with _failed_lock:
+        failures = _failed_windows.get(str(source), 0)
+    if failures >= MAX_FAILED_WINDOWS_PER_VIDEO:
+        raise WindowReadError(
+            f"Skipped {window.duration_seconds:.1f}s at {window.start_seconds:.1f}s of {source}: "
+            f"{failures} of its windows could not be read in this run."
+        )
+
     completed = None
     failed_since = time.time()
     pauses = (0.0,) + READ_RETRY_PAUSES_SECONDS
@@ -451,6 +467,10 @@ def extract_window_frames(
             if wait_through_outage(str(source), failed_since):
                 schedule += list(enumerate(pauses))
     if completed is None:
+        with _failed_lock:
+            _failed_windows[str(source)] = _failed_windows.get(str(source), 0) + 1
+            if _failed_windows[str(source)] == MAX_FAILED_WINDOWS_PER_VIDEO:
+                logger.warning(f"Skipping the rest of {source} in this run: {MAX_FAILED_WINDOWS_PER_VIDEO} windows failed.")
         # Raised rather than returning no frames, so the segment counts as
         # failed and is never stored as if the window had nothing in it.
         raise WindowReadError(
