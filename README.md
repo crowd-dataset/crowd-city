@@ -308,10 +308,12 @@ Crossing speeds are reported in m/s by a speed model calibrated on the [Waymo Op
 
 **Current result** (640 px tracking, speed model trained on the CROWD detector's crossings):
 
-| | Tracks | MAE | RMSE | Bias | Within 0.50 m/s |
-|---|---|---|---|---|---|
-| Development, source-grouped cross-validation | 166 | 0.19 m/s | 0.26 m/s | −0.02 m/s | 95.18% |
-| Untouched validation | 27 | 0.13 m/s | 0.21 m/s | −0.05 m/s | 96.30% |
+| | Tracks | MAE | RMSE | Bias | Median error | Within 0.25 m/s | Within 0.50 m/s |
+|---|---|---|---|---|---|---|---|
+| Development, source-grouped cross-validation | 166 | 0.19 m/s | 0.26 m/s | −0.02 m/s | 0.13 m/s | 70.48% | 95.18% |
+| Untouched validation | 27 | 0.13 m/s | 0.21 m/s | −0.05 m/s | 0.07 m/s | 85.19% | 96.30% |
+
+These are the values the analysis logs when it loads the frozen model (`calibration_v32`, checked 2026-11-14).
 
 City averages are close to unbiased; individual crossings are typically off by 0.1–0.2 m/s, and estimates are compressed towards the mean (slow walkers read too fast, fast walkers too slow), so differences between cities are understated but their order is kept. With 27 validation tracks the validation MAE carries an uncertainty of about ±0.03–0.04 m/s.
 
