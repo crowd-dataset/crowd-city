@@ -52,31 +52,31 @@ Scripts that read video frames or their times use the timing helper of the CROWD
 
 ## Input files
 
-"Package" = will be in the data package of the paper (DOI to be added). "Provider" = fetch from the provider; the
+"On request" = available from the corresponding author. "Provider" = fetch from the provider; the
 licence of the provider applies. A `segment` (or `stem`) is `<video id>_<start second>_<frame rate>`; `loc`, `locality_id`
 and `id` are the `id` of `mapping.csv`; `_name_rate` marks speeds at the whole-number frame rate in the file name instead
 of the exact one.
 
 | File | Content and main columns | Source | Where |
 |---|---|---|---|
-| `localities/mapping.csv` | the localities and their footage at the time of the analysis: `id`, `locality`, `country`, `iso3`, `lat`, `lon`, `population_locality`, `videos`, `start_time`, `end_time`, `channel` | CROWD; the current version is `mapping.csv` in this repository | Package |
-| `localities/ghsl_match.csv` | urban centre of each locality: `match`, `ucdb_name`, `ucdb_pop`, `ucdb_area_km2`, `distance_km` | GHS-UCDB R2024A, European Commission, JRC, <https://doi.org/10.2905/1a338be6-7eaf-480c-9664-3a8ade88cbcd>; reuse with acknowledgement | Package |
-| `localities/gdp_per_head.csv`, `gdp_per_head_world_bank.csv` | GDP per head in the year of the footage: `gdp_pc_usd`, `gdp_pc_ppp2021`, `gdp_ppp_source` | World Bank (CC BY 4.0); IMF where the World Bank has no value | Package |
+| `localities/mapping.csv` | the localities and their footage at the time of the analysis: `id`, `locality`, `country`, `iso3`, `lat`, `lon`, `population_locality`, `videos`, `start_time`, `end_time`, `channel` | CROWD, [version of 28 October 2026](https://github.com/crowd-dataset/crowd/blob/b599b9679e6fcff2bef666e56c102c6210dfc0db/mapping.csv) | Provider |
+| `localities/ghsl_match.csv` | urban centre of each locality: `match`, `ucdb_name`, `ucdb_pop`, `ucdb_area_km2`, `distance_km` | GHS-UCDB R2024A, European Commission, JRC, <https://doi.org/10.2905/1a338be6-7eaf-480c-9664-3a8ade88cbcd>; reuse with acknowledgement | On request |
+| `localities/gdp_per_head.csv`, `gdp_per_head_world_bank.csv` | GDP per head in the year of the footage: `gdp_pc_usd`, `gdp_pc_ppp2021`, `gdp_ppp_source` | World Bank (CC BY 4.0); IMF where the World Bank has no value | On request |
 | `economy/NY.GDP.PCAP.*.json`, `world_bank_*.csv` | World Development Indicators as downloaded; income groups 2025 | World Bank, CC BY 4.0 | Provider |
 | `economy/imf_*` | World Economic Outlook, PPP GDP per head, and the filled values | IMF, its terms of use | Provider |
-| `crossings/picks*.csv.gz` | every crossing the road rule counted: `segment`, `track`, `city_key`, `valid`, `speed_P` (whole track), `speed_22` (on the road), `persons_per_min` | CROWD | Package |
-| `crossings/reliable_crossings*.csv.gz` | those with a reliable speed: `segment`, `track`, `locality_id`, `channel`, `speed`, `median_height`, `drive_hours` | CROWD | Package |
-| `crossings/crossings_on_road.csv.gz`, `exact_rate_replay.csv.gz`, `speed_by_locality.csv` | speed on the road; speeds at both frame rates; counts per locality | CROWD | Package |
-| `crossings/companions*.csv*` | `comp_primary`, `comp_strict`, `comp_loose`: walks with a companion under three rules | CROWD | Package |
-| `footage/*` | draw of footage, frame rates, frame ranges, segments left out, videos with a doubtful frame rate or playback speed, analysed localities | CROWD | Package |
-| `step_frequency/segment_stats_*.csv.gz`, `tracks_*.csv.gz` | step frequency per segment (`n_valid`, sums `c`, `c2`) and per track (`cad_hz`, `q`, `dur_s`, `med_h`, `crosser`) for the first (v1), chosen (v2) and strict definition | CROWD | Package |
-| `step_frequency/` other files | locality means, tables and results per definition; candidate definitions and their criteria; synthetic tracks; early box speeds | CROWD | Package |
+| `crossings/picks*.csv.gz` | every crossing the road rule counted: `segment`, `track`, `city_key`, `valid`, `speed_P` (whole track), `speed_22` (on the road), `persons_per_min` | CROWD | On request |
+| `crossings/reliable_crossings*.csv.gz` | those with a reliable speed: `segment`, `track`, `locality_id`, `channel`, `speed`, `median_height`, `drive_hours` | CROWD | On request |
+| `crossings/crossings_on_road.csv.gz`, `exact_rate_replay.csv.gz`, `speed_by_locality.csv` | speed on the road; speeds at both frame rates; counts per locality | CROWD | On request |
+| `crossings/companions*.csv*` | `comp_primary`, `comp_strict`, `comp_loose`: walks with a companion under three rules | CROWD | On request |
+| `footage/*` | draw of footage, frame rates, frame ranges, segments left out, videos with a doubtful frame rate or playback speed, analysed localities | CROWD | On request |
+| `step_frequency/segment_stats_*.csv.gz`, `tracks_*.csv.gz` | step frequency per segment (`n_valid`, sums `c`, `c2`) and per track (`cad_hz`, `q`, `dur_s`, `med_h`, `crosser`) for the first (v1), chosen (v2) and strict definition | CROWD | On request |
+| `step_frequency/` other files | locality means, tables and results per definition; candidate definitions and their criteria; synthetic tracks; early box speeds | CROWD | On request |
 | `step_frequency/waymo_tracks.csv` | step frequency (`cad`, `q`) and lidar speed (`ref`) of 193 tracks | Waymo Open Dataset, non-commercial licence | to be decided |
-| `city_size/*`, `wealth/*` | `rows_`, `localities_`, `composition_`, `controls_` and `results_` per measure; income rows | CROWD | Package |
+| `city_size/*`, `wealth/*` | `rows_`, `localities_`, `composition_`, `controls_` and `results_` per measure; income rows | CROWD | On request |
 | `lidar/waymo/*`, `lidar/waymo_*`, `lidar/lidar_response*` | Waymo tracks: boxes, features, estimates and lidar speeds; the frozen speed model; results | Waymo Open Dataset, non-commercial licence, <https://waymo.com/open/terms> | to be decided |
 | `lidar/av2/*`, `lidar/av2_*`, `lidar/comparison.json` | the same for Argoverse 2 | Argoverse 2 Sensor Dataset, CC BY-NC-SA 4.0 | to be decided |
-| `lidar/dashcam_*`, `lidar/conversion_constants.json` | response of the speed model on 21,441 crossings; conversion constants | CROWD | Package |
+| `lidar/dashcam_*`, `lidar/conversion_constants.json` | response of the speed model on 21,441 crossings; conversion constants | CROWD | On request |
 | `field/bornstein_1976.csv`, `wiseman_2006.csv`, `levine_1999.csv` | walking speeds measured in the field, typed from the sources named in each file | the publications and press reports | to be decided |
-| `field/` other files | matching of the field places to localities (made by hand before any comparison) and results | CROWD | Package |
+| `field/` other files | matching of the field places to localities (made by hand before any comparison) and results | CROWD | On request |
 
 The MIT licence of the code does not cover the input files.

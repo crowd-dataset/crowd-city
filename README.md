@@ -72,6 +72,8 @@ icacls "$env:LOCALAPPDATA\uv" /grant "$($env:UserName):(OI)(CI)F"
 
 For the pipeline, copy `default.config` to `config` and set the paths to your data. Every setting is explained in the [configuration guide](docs/configuration.md). Keys for external services go into a file `secret`, formatted like `default.secret`; never commit it.
 
+`mapping.csv` is a copy of the list in the [CROWD repository](https://github.com/crowd-dataset/crowd) (16 December 2026). The paper used the [version of 28 October 2026](https://github.com/crowd-dataset/crowd/blob/b599b9679e6fcff2bef666e56c102c6210dfc0db/mapping.csv), in which the localities have other `id` numbers.
+
 ## Documentation
 
 | Page | Content |

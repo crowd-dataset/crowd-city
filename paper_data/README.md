@@ -2,7 +2,7 @@
 
 Inputs of `utils/plotting/paper_figures.py` (`python -m utils.plotting.paper_figures` from the repository root).
 Every row is a locality, a class of localities, or one pedestrian track of a public lidar data set reduced to two
-numbers. There are no video, channel or recording identifiers.
+numbers. There are no channel or recording identifiers; only `segments_analysed.csv.gz` names videos.
 
 Names used in all files: `speed` is the crossing speed (model estimate, m/s), `step_frequency_crossers` and
 `step_frequency_footpath` the step frequency (Hz) of people crossing the road and of people on footpaths. `_lo` and
@@ -16,6 +16,7 @@ Names used in all files: `speed` is the crossing speed (model estimate, m/s), `s
 | `agreement_crossers.csv`, `agreement_footpath.csv` | localities with at least 50 tracks in both measures | locality means `speed` and `step_frequency` |
 | `lidar_speed_waymo.csv`, `lidar_speed_av2.csv` | pedestrian tracks | `lidar` speed from the lidar boxes and `model` estimate from the video (m/s) |
 | `lidar_step_frequency_waymo.csv`, `lidar_step_frequency_av2.csv` | pedestrian tracks | `lidar` speed (m/s) and `step_frequency` from the video (Hz) |
+| `segments_analysed.csv.gz` | footage drawn for the paper (not used by the figures) | `video_id` on YouTube; `start_s`, `end_s` the part of the video; `locality`, `country`; `processed` 0 for segments left out because processing failed (460; one more had no readable detection file and is not listed) |
 | `land_110m.csv` | vertices of the land outlines of the map | `ring`, `lon`, `lat` |
 | `results.json` | | summary estimates drawn or printed in the figures: conversion of the speed estimate to real units, exponent linking step frequency to speed, the classic relation (Bornstein and Bornstein 1976), agreement of the measures, and per measure the population classes, reliability, variance components and controls |
 
@@ -36,4 +37,4 @@ The MIT licence of the code does not cover the files below.
   © 2021 Argo AI, LLC, and shared under the same licence, CC BY-NC-SA 4.0
   (<https://creativecommons.org/licenses/by-nc-sa/4.0/>).
 - **All other values** are estimates of this project from the CROWD dataset; `population_locality` and the coordinates
-  are those of `mapping.csv`.
+  are those of CROWD's `mapping.csv`, [version of 28 October 2026](https://github.com/crowd-dataset/crowd/blob/b599b9679e6fcff2bef666e56c102c6210dfc0db/mapping.csv).
