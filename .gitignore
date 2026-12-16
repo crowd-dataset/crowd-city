@@ -13,6 +13,7 @@ data_country/
 data-bkp/
 source_videos/
 saved_snaps
+paper
 
 # Model files
 yolov8x.pt

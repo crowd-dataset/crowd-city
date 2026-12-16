@@ -56,7 +56,7 @@ class Stacked:
 
     def _add_mean_delta_row(self, fig, row, col, label_prefix, day_value,
                             night_value, marker_offset, label_suffix="",
-                            bar_colour=None):
+                            bar_colour=None, count=None):
         """Draw one category as a mean bar plus a day/night shift marker.
 
         Day and night were previously stacked, which made the bar length
@@ -74,6 +74,9 @@ class Stacked:
             label = f"{label_prefix} {label_suffix}"
         elif delta is not None:
             label = f"{label} ({delta:+.2f})"
+        if count is not None:
+            # Number of pedestrians behind this mean, so thin cities are visible.
+            label = f"{label}, n={int(count):,}"
 
         fig.add_trace(go.Bar(
             x=[mean_value],
@@ -106,6 +109,59 @@ class Stacked:
             hovertemplate=f"night - day = {delta:+.2f}<extra></extra>",
         ), row=row, col=col)
         return label
+
+    @staticmethod
+    def _add_reading_aids(fig, column_slices, column_domains, column_count, rows_per_column,
+                          total, values, metric, font_size):
+        """Help the eye on a page of ~200 bars.
+
+        Light bands every five rows let a label be followed to its bar, a dashed
+        line marks the median of all cities, and a line with a note marks where
+        each quarter of the ranking ends.
+        """
+        def row_domain(row):
+            axis_index = (row - 1) * column_count + 1
+            name = "yaxis" if axis_index == 1 else "yaxis%d" % axis_index
+            low, high = fig.layout[name].domain
+            return float(low), float(high)
+
+        for column_index, cities in enumerate(column_slices):
+            x0, x1 = column_domains[column_index]
+            for first in range(0, len(cities), 10):
+                last = min(first + 5, len(cities))
+                top = row_domain(first + 1)[1]
+                bottom = row_domain(last)[0]
+                fig.add_shape(type="rect", xref="paper", yref="paper", x0=x0, x1=x1, y0=bottom, y1=top,
+                              fillcolor="rgba(0,0,0,0.045)", line=dict(width=0), layer="below")
+
+        finite = sorted(float(v) for v in values if v and v > 0)
+        if finite:
+            half = len(finite) // 2
+            median = finite[half] if len(finite) % 2 else (finite[half - 1] + finite[half]) / 2
+            for column_index in range(column_count):
+                axis_ref = 'x' if column_index == 0 else 'x%d' % (column_index + 1)
+                fig.add_shape(type="line", xref=axis_ref, yref="paper", x0=median, x1=median, y0=0, y1=1,
+                              line=dict(color="rgba(0,0,0,0.55)", width=2, dash="dash"), layer="above")
+            unit = "m/s" if metric == "speed" else "s"
+            fig.add_annotation(x=column_domains[0][0], y=0.0, xref="paper", yref="paper", yanchor="top",
+                               xanchor="left", showarrow=False, yshift=-int(font_size * 1.6),
+                               text=f"Dashed line: median of all cities ({median:.2f} {unit})",
+                               font=dict(size=int(font_size * 0.95), color="black"))
+
+        word = "fastest" if metric == "speed" else "longest"
+        for quarter in (1, 2, 3):
+            rank = round(total * quarter / 4)
+            column_index, row = divmod(rank, rows_per_column)
+            if row == 0 or column_index >= column_count:
+                continue
+            x0, x1 = column_domains[column_index]
+            y = row_domain(row)[0]
+            fig.add_shape(type="line", xref="paper", yref="paper", x0=x0, x1=x1, y0=y, y1=y,
+                          line=dict(color="black", width=3), layer="above")
+            fig.add_annotation(x=x1, y=y, xref="paper", yref="paper", xanchor="right", yanchor="bottom",
+                               showarrow=False, text=f"<b>↑ {word} {quarter * 25}%</b>",
+                               font=dict(size=int(font_size * 0.95), color="black"),
+                               bgcolor="rgba(255,255,255,0.85)")
 
     @staticmethod
     def _country_label_suffix(mean_value, delta, day_value, night_value,
@@ -184,7 +240,7 @@ class Stacked:
 
     def stack_plot(self, df_mapping, order_by, metric, data_view, title_text, filename, analysis_level="locality",
                    font_size_captions=40, x_axis_title_height=110, legend_x=0.92, legend_y=0.015, legend_spacing=0.02,
-                   left_margin=10, right_margin=10, columns=3):
+                   left_margin=10, right_margin=10, columns=3, label_font_size=None):
         """
         Plots a stacked bar graph based on the provided data and configuration.
 
@@ -246,6 +302,16 @@ class Stacked:
             data_tuple = pickle.load(file)
 
         metric_data = data_tuple[metric_index_map[metric]]
+        # Per-crossing values of each locality and condition (all_time_locality,
+        # all_speed_locality), used only to print how many pedestrians each
+        # bar is based on.
+        samples = {}
+        if analysis_level == "locality" and len(data_tuple) > 37:
+            samples = data_tuple[{"speed": 36, "time": 37}[metric]] or {}
+
+        def sample_count(city_key, condition):
+            values = samples.get(f"{city_key}_{condition}") or []
+            return sum(1 for value in values if valid_metric_value(value))
 
         if metric_data is None:
             raise ValueError(f"'{metric}' returned None, please check the input data or calculations.")
@@ -411,13 +477,16 @@ class Stacked:
         # 58 px per row keeps the 22 px city label comfortable while the bars
         # still sit flush, so no white space separates neighbouring cities.
         # Adjust this single value to make the figure taller or shorter.
-        TALL_FIG_HEIGHT = max(
-            500,
-            min(20000, 220 + num_cities_per_col * 58),
-        )
         # Each column needs its own horizontal room, so the width follows the
         # column count rather than the old fixed two-column span.
         FIG_WIDTH = max(1200, min(4200, column_count * 1200))
+        # At least TALL_ASPECT times as tall as wide, so the figure fills a
+        # portrait page of the manuscript instead of a square on it.
+        TALL_ASPECT = 1.45
+        TALL_FIG_HEIGHT = max(
+            500,
+            min(20000, max(220 + num_cities_per_col * 58, int(TALL_ASPECT * FIG_WIDTH))),
+        )
         logger.info(
             f"Building {filename} for {len(cities_ordered)} cities "
             f"at {FIG_WIDTH}x{TALL_FIG_HEIGHT} pixels."
@@ -456,6 +525,11 @@ class Stacked:
                         iso_class.iso3_to_iso2(iso_code)
                     ) + " " + locality  # type: ignore
 
+                count = None
+                if samples:
+                    city_key = cities_ordered[offset + i]
+                    conditions = {"day": (0,), "night": (1,)}.get(data_view, (0, 1))
+                    count = sum(sample_count(city_key, condition) for condition in conditions)
                 self._add_mean_delta_row(
                     fig=fig,
                     row=i + 1,
@@ -465,6 +539,7 @@ class Stacked:
                     night_value=night_values[offset + i],
                     marker_offset=marker_offset,
                     bar_colour=bar_colour,
+                    count=count,
                 )
 
         # The x-axis spans the largest mean, not the largest day + night sum.
@@ -529,7 +604,8 @@ class Stacked:
 
         # Label the axis from zero. Without an explicit origin and step the
         # automatic ticks began partway along, leaving the low end unlabelled.
-        tick_step = self._tick_step(max_value)
+        # Initiation time spans a longer axis, so it gets fewer ticks and lines.
+        tick_step = self._tick_step(max_value, target_ticks=5 if metric == "time" else 8)
         if tick_step:
             fig.update_xaxes(tick0=0, dtick=tick_step)
 
@@ -550,7 +626,8 @@ class Stacked:
         if metric == "speed":
             grid_step = 0.5
         elif metric == "time":
-            grid_step = 1.0
+            # One line per labelled tick, not one per second.
+            grid_step = tick_step or 1.0
         else:
             grid_step = 1.0
 
@@ -592,9 +669,12 @@ class Stacked:
             for name in sorted(plotted_continents)
         ]
         if data_view == "combined":
+            # The triangle points to the larger value; for a waiting time that
+            # is the longer wait, not the faster one.
+            word = "longer" if metric == "time" else "faster"
             legend_items += [
-                {"name": "▶ night faster", "color": C.BAR_COLOR_2},
-                {"name": "◀ day faster", "color": C.BAR_COLOR_2},
+                {"name": f"▶ night {word}", "color": C.BAR_COLOR_2},
+                {"name": f"◀ day {word}", "color": C.BAR_COLOR_2},
             ]
 
         if legend_items:
@@ -612,7 +692,7 @@ class Stacked:
             )
             layout_class.add_vertical_legend_annotations(fig,
                                                          legend_items,
-                                                         x_position=min(legend_x, 0.80),
+                                                         x_position=min(legend_x, 0.90),
                                                          y_start=(
                                                              legend_y
                                                              + (len(legend_items) - 1)
@@ -640,6 +720,14 @@ class Stacked:
                 y1=0.0,
                 line=dict(color="black", width=2),
             )
+
+        if order_by == "average":
+            self._add_reading_aids(fig, column_slices, column_domains, column_count,
+                                   num_cities_per_col, len(cities_ordered),
+                                   [available_mean(city) if data_view == "combined" else
+                                    (day_values[k] if data_view == "day" else night_values[k])
+                                    for k, city in enumerate(cities_ordered)],
+                                   metric, font_size_captions)
 
         # Create an ordered list of unique countries based on the cities in final_dict
         country_locality_map = {}
@@ -683,7 +771,8 @@ class Stacked:
                     )
 
         fig.update_yaxes(
-            tickfont=dict(size=C.TEXT_SIZE, color="black"),
+            # label_font_size: size of the city labels inside the bars.
+            tickfont=dict(size=label_font_size or C.TEXT_SIZE, color="black"),
             showticklabels=True,  # Ensure locality names are visible
             ticklabelposition='inside',  # Move the tick labels inside the bars
             # Labels drawn inside the bars otherwise suppress any x-axis tick
@@ -703,7 +792,7 @@ class Stacked:
             l=80,
             r=80,
             t=x_axis_title_height,
-            b=max(10, font_size_captions + 30),
+            b=max(10, font_size_captions * 3),  # room for the median note
         ))
         plots_io_class.save_plotly_figure(fig=fig,
                                           filename=filename,

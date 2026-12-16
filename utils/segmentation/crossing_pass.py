@@ -436,8 +436,13 @@ def select_road_crossings(
     candidates: Mapping[str, Mapping[str, Any]],
     crossing_parameters: Mapping[str, Any],
     failure_totals: Optional[List[int]] = None,
+    failed_stems: Optional[set] = None,
 ) -> Dict[str, List[Any]]:
     """Return, per detection segment, the candidates that satisfy rule D.
+
+    ``failed_stems``, when given, receives the segments whose road surface
+    could not be read, so a caller can tell them from segments with no
+    crossing (and retry them later instead of storing the empty result).
 
     ``failure_totals``, when given, is a ``[failed, attempted]`` accumulator:
     failures are added to it instead of being checked here, so a caller that
@@ -559,6 +564,8 @@ def select_road_crossings(
         for stem, (kind, value) in _parallel_segments(select_one, pending, "Selecting road crossings"):
             if kind == "diagnostic":
                 diagnostics[value] += 1
+                if failed_stems is not None and value in ("segment_exception", "no_surface_timeline"):
+                    failed_stems.add(stem)
             elif value:
                 selected[stem] = value
     finally:

@@ -360,6 +360,39 @@ About 70% of the counted crossings get a speed; the speed model's reliability ga
 The remaining error comes mainly from the bounding boxes themselves (jitter, partial occlusion, and box height as a stand-in for distance). Further gains would likely need better boxes or a direct distance estimate, such as a monocular depth model, rather than parameter tuning.
 
 
+## Figures of the paper
+The six figures of the paper. They are clickable: each image opens its interactive version. They are drawn from the small tables in [`paper_data/`](paper_data/README.md), which also lists sources and licences, so no detection files are needed:
+
+```command line
+uv run python -m utils.plotting.paper_figures
+```
+
+This writes each figure to `figures/` as HTML, PNG and PDF; `--out` sets another folder.
+
+[![The localities of the dataset](figures/fig_sample.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_sample.html)
+*The localities with footage (a), their population (b) and the number of tracks per locality (c). Filled circles have at least 50 tracks with a crossing speed; open circles have at least 50 tracks with a step frequency only.*
+
+[![Validation of the two measures](figures/fig_validation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_validation.html)
+*Model speed against lidar speed (a), step frequency against lidar speed (b), agreement of the two measures across localities (c), and the effects of walking with a companion and of crowding within videos and localities (d).*
+
+[![Pace against city size](figures/fig_city_size.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_city_size.html)
+*Locality means of crossing speed (a), step frequency of crossers (b) and step frequency on footpaths (c) against urban-centre population, the means by population class (d), and the slopes as a share of the classic relation (e).*
+
+[![Variation between localities](figures/fig_variation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_variation.html)
+*Spread of the locality means next to the spread expected from sampling noise alone (a), shares of variance (b), and reliability of a locality mean against its number of tracks (c).*
+
+[![Pace by class of city size](figures/fig_ed_classes.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_ed_classes.html)
+*Difference from the overall mean in six classes of urban-centre population, for each measure.*
+
+[![Calibration of the speed model against lidar](figures/fig_ed_calibration.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_ed_calibration.html)
+*Model estimate against lidar speed on Waymo (a), Argoverse 2 (b) and both (c), with the slope in each speed bin.*
+
+### Lidar data in the figures
+Two figures (validation of the two measures, calibration of the speed model) and the `lidar_*` files in `paper_data/` contain values for individual pedestrians from the Waymo Open Dataset and Argoverse 2. Each pedestrian is reduced to two numbers (lidar speed, and the speed or step frequency estimated from the video); there are no images, positions, times or recording identifiers. The MIT License of the code does not cover these values, and they are for non-commercial use only:
+
+- **Waymo Open Dataset:** This dataset was made using the Waymo Open Dataset, provided by Waymo LLC under the Waymo Dataset License Agreement for Non-Commercial Use, available at [waymo.com/open/terms](https://waymo.com/open/terms), and your access and use of such work are governed by the terms and conditions therein.
+- **Argoverse 2:** derived from the Argoverse 2 Sensor Dataset, © 2021 Argo AI, LLC, and shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
 ## Results
 The figures below come from a run over the **100 cities with the most footage**, each analysed until **100 crossings** were counted (`n_cities: 100`, `target_crossings_per_city: 100`, `max_footage_hours_per_city: 100`, `vehicles_analyse: [0]`, `crossing_rule: road_crossing`, `segmentation_is_primary: true`). Each city's footage was taken in its fixed random order (`footage_sampling_seed: 42`), with the detection files fetched from the file server as needed (`fetch_detections_on_demand`). The run used 1,299 hours of footage (a median of 9.5 hours per city) and counted 11,101 crossings with the rule that is 100% precise on every hand-reviewed video (see [Manual verification of crossings](#manual-verification-of-crossings)). 95 cities reached 100 crossings. Ninh Binh (99) and Anchorage (83) ran out of footage or reached the 100-hour cap, while Oldenburg (14), Townsville (9) and Seattle (0) have little or no car footage with detections on the file server: they rank among the top 100 by total footage, which also counts other vehicle types and footage that was never run through YOLO. Every run writes its figures to `figures/` as interactive HTML and, with `save_images` enabled, as PNG and EPS; click any HTML file for hover details.
 
@@ -563,4 +596,4 @@ The figures below come from a run over the **100 cities with the most footage**,
 If you have any questions or suggestions, feel free to reach out to md_shadab_alam@outlook.com or pavlo.bazilinskyy@gmail.com.
 
 ## License
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the LICENSE file for details. The lidar data behind two figures of the paper have their own terms, see [Lidar data in the figures](#lidar-data-in-the-figures).

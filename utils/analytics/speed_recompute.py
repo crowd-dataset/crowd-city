@@ -27,6 +27,7 @@ from custom_logger import CustomLogger
 from utils.analytics.csv_parallel import initialise_csv_worker, process_csv_task
 from utils.analytics.io import IO
 from utils.analytics.parquet_store import configured_parquet_roots
+from utils.core import frame_rates
 from utils.core.metadata import MetaData
 from utils.crossing import metrics as crossing_metrics_module
 
@@ -82,7 +83,7 @@ def build_detection_tasks(
             try:
                 video_id, start_index_text, fps_text = filename_no_ext.rsplit("_", 2)
                 start_index = int(start_index_text)
-                fps = float(fps_text)
+                fps = frame_rates.segment_fps(filename_no_ext) or float(fps_text)
             except (TypeError, ValueError):
                 logger.warning(f"Unexpected filename format: {filename_no_ext}")
                 continue

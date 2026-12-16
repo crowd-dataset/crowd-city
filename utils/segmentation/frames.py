@@ -25,12 +25,11 @@ from custom_logger import CustomLogger
 
 logger = CustomLogger(__name__)
 
-# The video corpus lives in exactly these two shared folders on the file
-# server: tue4 holds roughly 41000 videos and tue5 roughly 30000. The other
-# aliases the server exposes (data, tuecoco) hold no crossing footage, and the
-# tue1 to tue3 aliases used elsewhere in this project no longer exist and
-# answer "Unknown folder alias".
-SERVER_ALIASES = ("tue4", "tue5")
+# The video folders on the file server. tue4 (~41000 videos) and tue5 (~30000)
+# hold most of the corpus and are tried first; crowd-jaywalking found videos
+# reported missing from those two in tue3 and tue2, so every alias is tried
+# (Shadab, 2026-12-04). A 404 on one alias just moves on to the next.
+SERVER_ALIASES = ("tue4", "tue5", "tue3", "tue2", "tuecoco")
 FFMPEG_BINARY = "ffmpeg"
 # The file server returns transient 5XX errors and timeouts under load, so a
 # failed read is retried after these pauses (seconds) before giving up.
@@ -336,7 +335,7 @@ def probe_video_fps(
     credentials: Optional[RemoteCredentials] = None,
     timeout: int = 60,
 ) -> Optional[float]:
-    """Return the true frame rate of ``source`` as reported by ffprobe, or None.
+    """Return the exact nominal frame rate (r_frame_rate) of ``source`` as reported by ffprobe, or None.
 
     The detection filenames carry the frame rate rounded to an integer, so a
     29.97 fps video is labelled 30. Mapping detection frames to video time with
@@ -373,10 +372,12 @@ def probe_video_fps(
         return None
     if not streams:
         return None
-    # The average rate is what frame index to time conversion needs; the
-    # nominal r_frame_rate is only a fallback when the container omits it.
-    return _parse_frame_rate(streams[0].get("avg_frame_rate")) or _parse_frame_rate(
-        streams[0].get("r_frame_rate")
+    # Row k of a CROWD box file is the upload's frame at segment_start + (k - 1) / r, with r the stream's exact
+    # nominal rate (r_frame_rate), as in the CROWD repo's utils/core/video_timing.clip_fps. The average rate
+    # (avg_frame_rate) differs from r on variable-rate uploads and moved the road labels off the box rows by up
+    # to a minute at the end of long segments; it is only a fallback when r is missing (Shadab, 2026-12-09).
+    return _parse_frame_rate(streams[0].get("r_frame_rate")) or _parse_frame_rate(
+        streams[0].get("avg_frame_rate")
     )
 
 
