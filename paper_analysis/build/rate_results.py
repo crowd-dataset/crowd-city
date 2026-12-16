@@ -421,9 +421,9 @@ if ECC:
     Lk["mean"] = vb + (Lu["mean"] - vb) * fac
     cc = {}
     for key, x, covs, fe in SPECS:
-        sub = (lambda L: L.dropna(subset=["lppp"]) if covs else L)
-        ru, rk = NS["row"](key, sub(Lu), x, covs=covs, fe=fe), NS["row"](key, sub(Lk), x, covs=covs, fe=fe)
-        vbar = sub(Lu).dropna(subset=["mean", x, *covs])["mean"].mean()
+        su, sk = (L.dropna(subset=["lppp"]) if covs else L for L in (Lu, Lk))
+        ru, rk = NS["row"](key, su, x, covs=covs, fe=fe), NS["row"](key, sk, x, covs=covs, fe=fe)
+        vbar = su.dropna(subset=["mean", x, *covs])["mean"].mean()
         sh = RNG.normal(rk["slope"], rk["se"], ND) / KBD / (vbar * LN10) / CLASSIC_BETA
         cc[key] = {"n_localities": rk["n_localities"],
                    "real_pct_uniform": 100 * ru["slope"] / KB / vbar, "real_pct_class": 100 * rk["slope"] / KB / vbar,

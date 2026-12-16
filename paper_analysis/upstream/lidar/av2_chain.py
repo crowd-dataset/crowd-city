@@ -82,10 +82,10 @@ def window_top(cy, H):
 
 def to_window(x, y, w, h, W, H, top):
     """Normalised full-frame box -> normalised window box (clipped); None when < half of it lies inside."""
-    l, r, t, b = (x - w / 2) * W, (x + w / 2) * W, (y - h / 2) * H, (y + h / 2) * H
+    le, r, t, b = (x - w / 2) * W, (x + w / 2) * W, (y - h / 2) * H, (y + h / 2) * H
     t2, b2 = max(t, top), min(b, top + WIN_H)
-    l2, r2 = max(l, 0.0), min(r, W)
-    if b2 <= t2 or r2 <= l2 or (b2 - t2) * (r2 - l2) < 0.5 * (b - t) * (r - l):
+    l2, r2 = max(le, 0.0), min(r, W)
+    if b2 <= t2 or r2 <= l2 or (b2 - t2) * (r2 - l2) < 0.5 * (b - t) * (r - le):
         return None
     return ((l2 + r2) / 2 / W, ((t2 + b2) / 2 - top) / WIN_H, (r2 - l2) / W, (b2 - t2) / WIN_H)
 
@@ -179,10 +179,10 @@ def prep_log(args):
                 continue
             u = K.fx_px * cam[:, 0] / cam[:, 2] + K.cx_px
             v = K.fy_px * cam[:, 1] / cam[:, 2] + K.cy_px
-            l, rr, tp, bt = max(u.min(), 0), min(u.max(), W), max(v.min(), 0), min(v.max(), H)
-            if rr - l < 2 or bt - tp < 2:
+            le, rr, tp, bt = max(u.min(), 0), min(u.max(), W), max(v.min(), 0), min(v.max(), H)
+            if rr - le < 2 or bt - tp < 2:
                 continue
-            x, y, w, h = (l + rr) / 2 / W, (tp + bt) / 2 / H, (rr - l) / W, (bt - tp) / H
+            x, y, w, h = (le + rr) / 2 / W, (tp + bt) / 2 / H, (rr - le) / W, (bt - tp) / H
             sp = speed.get((r.track_uuid, int(r.timestamp_ns)), "")
             base = {"source_id": log, "frame-count": fi, "timestamp_micros": int(r.timestamp_ns // 1000),
                     "ground_truth_track_id": r.track_uuid, "instantaneous_total_speed_mps": sp,

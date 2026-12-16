@@ -13,7 +13,7 @@ limit = analysis._normalise_city_limit(common.get_configs("n_cities"))
 df_all = analysis._select_cities_by_footage(pl.read_csv(common.get_configs("mapping")), limit)
 lookup = MetaData.segment_lookup(df_all)
 have = {int(v[0]) for v in lookup.values()}
-rows = [dict(id=int(i), locality=l, state=s, iso3=c) for i, l, s,
+rows = [dict(id=int(i), locality=loc, state=s, iso3=c) for i, loc, s,
         c in df_all.select(["id", "locality", "state", "iso3"]).iter_rows() if int(i) not in have]
 json.dump({"indexed": df_all.height, "with_segments": len(have), "without": rows},
           open(remade("footage/localities_without_segments.json"), "w"), indent=1)

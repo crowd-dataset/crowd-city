@@ -368,7 +368,8 @@ class IsolatedSurfaceSegmenter:
                 return  # Cannot tell; restart right away as before.
             if free >= WORKER_GPU_MEMORY_MIB:
                 if reported:
-                    logger.info(f"{free:.0f} MiB of GPU memory free after {(time.time() - started) / 60:.0f} min; restarting the segmentation worker.")
+                    logger.info(f"{free:.0f} MiB of GPU memory free after "
+                                f"{(time.time() - started) / 60:.0f} min; restarting the segmentation worker.")
                 return
             if not reported:
                 logger.warning(
