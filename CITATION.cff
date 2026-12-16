@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the paper below."
+type: software
+title: "CROWD-city: walking pace in cities worldwide"
+abstract: >-
+  Pipeline that detects road crossings in dashcam video and measures walking
+  pace, and the code behind the figures, tables and numbers of the paper
+  "Walking pace barely changes with city size".
+authors:
+  - family-names: Alam
+    given-names: Md Shadab
+    affiliation: Eindhoven University of Technology
+  - family-names: Ebel
+    given-names: Patrick
+    affiliation: "ScaDS.AI, Leipzig University"
+  - family-names: Martens
+    given-names: Marieke H.
+    affiliation: "Eindhoven University of Technology; TNO"
+  - family-names: Bazilinskyy
+    given-names: Pavlo
+    affiliation: Eindhoven University of Technology
+repository-code: "https://github.com/crowd-dataset/crowd-city"
+license: MIT
+keywords:
+  - walking speed
+  - pedestrians
+  - cities
+  - urban scaling
+  - dashcam video
+preferred-citation:
+  type: unpublished
+  title: "Walking pace barely changes with city size"
+  authors:
+    - family-names: Alam
+      given-names: Md Shadab
+    - family-names: Ebel
+      given-names: Patrick
+    - family-names: Martens
+      given-names: Marieke H.
+    - family-names: Bazilinskyy
+      given-names: Pavlo
+  year: 2026
+  status: in-preparation
+  url: "https://github.com/crowd-dataset/crowd-city"
+references:
+  - type: article
+    title: "A Global Dataset of Continuous Urban Dashcam Driving"
+    authors:
+      - family-names: Alam
+        given-names: Md Shadab
+      - family-names: Bazilinska
+        given-names: Olena
+      - family-names: Bazilinskyy
+        given-names: Pavlo
+    year: 2026
+    journal: "arXiv preprint arXiv:2604.01044"
+    doi: 10.48550/arXiv.2604.01044

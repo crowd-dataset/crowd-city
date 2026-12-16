@@ -471,7 +471,8 @@ def extract_window_frames(
         with _failed_lock:
             _failed_windows[str(source)] = _failed_windows.get(str(source), 0) + 1
             if _failed_windows[str(source)] == MAX_FAILED_WINDOWS_PER_VIDEO:
-                logger.warning(f"Skipping the rest of {source} in this run: {MAX_FAILED_WINDOWS_PER_VIDEO} windows failed.")
+                logger.warning(f"Skipping the rest of {source} in this run: "
+                               f"{MAX_FAILED_WINDOWS_PER_VIDEO} windows failed.")
         # Raised rather than returning no frames, so the segment counts as
         # failed and is never stored as if the window had nothing in it.
         raise WindowReadError(

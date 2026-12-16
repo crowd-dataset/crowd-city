@@ -1,7 +1,7 @@
 [project]
 name = "crowd-city"
 version = "0.1.0"
-description = "Add your description here"
+description = "Walking pace in cities worldwide, measured in dashcam video"
 readme = "README.md"
 requires-python = "==3.10.18"
 dependencies = [

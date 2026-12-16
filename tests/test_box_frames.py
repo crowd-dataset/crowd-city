@@ -35,7 +35,8 @@ SEGMENTS = [(2.01, 4.0), (20.01, 26.0), (33.5, 34.5), (40.0, 41.5)]
 # Segments with the gap inside them. MoviePy 1.0.3 (imageio-ffmpeg 0.6.0, ffmpeg 7.1) shows the frame before the
 # 12-frame gap in all 12 slots; the CROWD helper of 2026-12-09 (uncommitted) shows the frame after it in the last slot.
 # Reported to the CROWD session 2026-12-09 and accepted there as a known limit (Shadab's decision: one frame at the
-# edge of a long gap is not worth more work); kept here as expected failures. The helper is not patched from crowd-city.
+# edge of a long gap is not worth more work); kept here as expected failures.
+# The helper is not patched from crowd-city.
 KNOWN_DIFFERENCES = [("variable", 30.0, 36.0), ("variable", 32.01, 35.0)]
 
 needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None,
