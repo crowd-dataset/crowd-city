@@ -57,6 +57,9 @@ logger = CustomLogger(__name__)
 # the road-crossing selection stops. Failed segments would simply lose their
 # crossings, biasing the cities they belong to, so beyond this the run stops.
 MAXIMUM_FAILED_SEGMENT_SHARE = 0.05
+# Camera-shift windows of one segment read at once, on top of the
+# segmentation_parallel_videos segments in flight.
+CAMERA_SHIFT_READS_PER_SEGMENT = 4
 grouping = Grouping()
 
 
@@ -433,8 +436,13 @@ def select_road_crossings(
     candidates: Mapping[str, Mapping[str, Any]],
     crossing_parameters: Mapping[str, Any],
     failure_totals: Optional[List[int]] = None,
+    failed_stems: Optional[set] = None,
 ) -> Dict[str, List[Any]]:
     """Return, per detection segment, the candidates that satisfy rule D.
+
+    ``failed_stems``, when given, receives the segments whose road surface
+    could not be read, so a caller can tell them from segments with no
+    crossing (and retry them later instead of storing the empty result).
 
     ``failure_totals``, when given, is a ``[failed, attempted]`` accumulator:
     failures are added to it instead of being checked here, so a caller that
@@ -503,7 +511,7 @@ def select_road_crossings(
         intervals = road_intervals_for_tracks(timelines)
         rates = {str(key): value for key, value in (payload.get("size_rates") or {}).items()}
         request = _segment_request(task, stem, effective_fps, first_source_frame, tracks)
-        selected_ids = []
+        passing = []
         for track_id in payload["ids"]:
             track = tracks.get(str(track_id))
             if track is None:
@@ -515,24 +523,33 @@ def select_road_crossings(
                 aspect_ratio=aspect_ratio,
                 camera_strip=camera_strip,
             )
-            if not flags["road_crossing"]:
-                continue
-            # Only tracks that pass every other check are measured, since this
-            # reads the video once more. A window that cannot be read is not
-            # counted rather than counted unchecked.
-            ordered = track.sort("frame-count")
+            if flags["road_crossing"]:
+                passing.append((track_id, track, track.sort("frame-count"), flags))
+
+        # Only tracks that pass every other check are measured, since this
+        # reads the video once more; their windows are read together. A
+        # window that cannot be read is not counted rather than counted
+        # unchecked.
+        def shift_of(ordered: pl.DataFrame) -> Optional[float]:
             frames = ordered.get_column("frame-count")
             try:
-                shift = pipeline.camera_shift(request, float(frames.min()), float(frames.max()))
+                return pipeline.camera_shift(request, float(frames.min()), float(frames.max()))
             except Exception as error:
                 _raise_if_gpu_failure(error)
-                shift = None
+                return None
+
+        with ThreadPoolExecutor(max_workers=CAMERA_SHIFT_READS_PER_SEGMENT) as readers:
+            shifts = list(readers.map(shift_of, [ordered for _, _, ordered, _ in passing]))
+
+        selected_ids = []
+        for (track_id, track, ordered, flags), shift in zip(passing, shifts):
             if shift is None:
                 pipeline._count("camera_shift_unreadable", 1)
                 continue
             if swept_by_turning_camera(ordered.get_column("x-center").to_list(), shift):
                 pipeline._count("rejected_turning_camera", 1)
                 continue
+            frames = ordered.get_column("frame-count")
             window = detections.filter(pl.col("frame-count").is_between(frames.min(), frames.max()))
             speed = flags.get("walking_speed_mps")
             if unverifiable_crossing(track, window, track_id, float(effective_fps), shift, speed):
@@ -547,6 +564,8 @@ def select_road_crossings(
         for stem, (kind, value) in _parallel_segments(select_one, pending, "Selecting road crossings"):
             if kind == "diagnostic":
                 diagnostics[value] += 1
+                if failed_stems is not None and value in ("segment_exception", "no_surface_timeline"):
+                    failed_stems.add(stem)
             elif value:
                 selected[stem] = value
     finally:

@@ -9,6 +9,8 @@ coordinates map linearly onto it.
 from __future__ import annotations
 
 import os
+import subprocess
+import time
 from typing import Optional, Tuple
 
 import numpy as np
@@ -175,6 +177,14 @@ WORKER_CHUNK_FRAMES = 64
 WORKER_CALL_TIMEOUT_SECONDS = 300.0
 # Restarts allowed in one process before the failure is treated as permanent.
 MAXIMUM_WORKER_RESTARTS = 25
+# Other jobs share the GPU, and when they fill it the worker dies of an out of
+# memory error, and so does every restart while the memory is still taken (26
+# quick failures stopped a run this way). A restart therefore first waits until
+# this much GPU memory is free, polling every GPU_MEMORY_POLL_SECONDS for at most
+# GPU_MEMORY_MAX_WAIT_SECONDS; only restarts with the memory free count as failures.
+WORKER_GPU_MEMORY_MIB = 9000
+GPU_MEMORY_POLL_SECONDS = 60.0
+GPU_MEMORY_MAX_WAIT_SECONDS = 6 * 3600.0
 
 
 def _segmenter_worker(read_fd: int, write_fd: int, settings_json: str) -> None:
@@ -342,6 +352,33 @@ class IsolatedSurfaceSegmenter:
             raise RuntimeError(payload)
         return payload
 
+    def _wait_for_gpu_memory(self) -> None:
+        """Wait until the GPU has room for a new worker (see WORKER_GPU_MEMORY_MIB)."""
+        device = os.environ.get("CUDA_VISIBLE_DEVICES", "0").split(",")[0] or "0"
+        started = time.time()
+        reported = False
+        while time.time() - started < GPU_MEMORY_MAX_WAIT_SECONDS:
+            try:
+                answer = subprocess.run(
+                    ["nvidia-smi", "-i", device, "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+                    capture_output=True, text=True, timeout=30, check=True,
+                )
+                free = float(answer.stdout.strip().splitlines()[0])
+            except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+                return  # Cannot tell; restart right away as before.
+            if free >= WORKER_GPU_MEMORY_MIB:
+                if reported:
+                    logger.info(f"{free:.0f} MiB of GPU memory free after {(time.time() - started) / 60:.0f} min; restarting the segmentation worker.")
+                return
+            if not reported:
+                logger.warning(
+                    f"Only {free:.0f} MiB of GPU memory free; waiting for {WORKER_GPU_MEMORY_MIB} MiB "
+                    f"before restarting the segmentation worker (at most {GPU_MEMORY_MAX_WAIT_SECONDS / 3600:.0f} h)."
+                )
+                reported = True
+            time.sleep(GPU_MEMORY_POLL_SECONDS)
+        logger.warning("GPU memory did not free up in time; restarting the segmentation worker anyway.")
+
     def _call_with_restart(self, frames: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
         try:
             return self._call(frames)
@@ -349,6 +386,7 @@ class IsolatedSurfaceSegmenter:
             if "CUDA" not in str(error):
                 raise
             self._kill()
+            self._wait_for_gpu_memory()
             self.restarts += 1
             if self.restarts > MAXIMUM_WORKER_RESTARTS:
                 raise RuntimeError(

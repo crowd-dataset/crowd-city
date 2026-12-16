@@ -17,7 +17,7 @@ import shutil
 import sys
 import warnings
 import multiprocessing
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from typing import Set, Optional, Dict
 
 import polars as pl
@@ -35,6 +35,7 @@ from utils.analytics.mapping_enrichment import Mapping_Enrich
 from utils.analytics.metrics_cache import MetricsCache
 from utils.analytics.structure import analyse_structure
 from utils.analytics import remote_detections, speed_recompute
+from utils.core import frame_rates
 from utils.segmentation import crossing_pass as segmentation_pass
 from utils.segmentation.store import INDEX_SCHEMA as SEGMENTATION_INDEX_SCHEMA
 from utils.analytics.parquet_store import (
@@ -2399,7 +2400,7 @@ def _build_integrated_speed_sources(
         try:
             video_id, start_text, fps_text = str(source_id).rsplit("_", 2)
             start_index = int(float(start_text))
-            fps = float(fps_text)
+            fps = frame_rates.segment_fps(str(source_id)) or float(fps_text)
         except (TypeError, ValueError):
             logger.warning(
                 f"Crossing motion report expected video_start_fps but received {source_id}; skipping."
@@ -2649,6 +2650,164 @@ def _process_until_target(
         "the others used all their footage."
     )
     return processed
+
+
+# Segments per batch when detection files are fetched on demand without a crossing target.
+FETCH_BATCH_SIZE = 200
+
+
+def _process_in_batches(tasks: list, prepare, process, batch_size: int = FETCH_BATCH_SIZE) -> list:
+    """Process ``tasks`` in batches, preparing the next batch while this one is processed.
+
+    ``prepare`` fetches a batch's detection files (network-bound) and returns the
+    tasks that can be processed; ``process`` analyses and segments them (CPU and
+    GPU). Overlapping the two keeps the GPU busy during the downloads instead of
+    leaving it idle until every file is local. Returns the tasks processed.
+    """
+    batches = [tasks[start:start + batch_size] for start in range(0, len(tasks), batch_size)]
+    processed: list = []
+    if not batches:
+        return processed
+    with ThreadPoolExecutor(max_workers=1) as fetcher:
+        upcoming = fetcher.submit(prepare, batches[0])
+        for number in range(1, len(batches) + 1):
+            batch = upcoming.result()
+            if number < len(batches):
+                upcoming = fetcher.submit(prepare, batches[number])
+            logger.info(f"Detection batch {number} of {len(batches)}: {len(batch)} segment(s).")
+            if batch:
+                process(batch)
+                processed.extend(batch)
+    return processed
+
+
+# Settings that only choose which segments a run uses; they do not change a
+# segment's own detection or road-crossing result, so the batch checkpoint
+# leaves them out and a later step reuses the segments it shares with this one.
+_SELECTION_ONLY_KEYS = frozenset({
+    "countries_analyse",
+    "n_cities",
+    "max_footage_hours_per_city",
+    "target_crossings_per_city",
+    "cities_analyse",
+    "fetch_detections_on_demand",
+    "footage_sampling_seed",
+    "footage_selection",
+})
+# Bump when a stored segment result stops being valid for a reason the
+# fingerprint does not capture (a change to the detection worker or rule D).
+BATCH_CHECKPOINT_VERSION = 1
+
+
+class _BatchCheckpoint:
+    """Per-segment results of finished detection batches, kept on disk.
+
+    The run-level results.pickle is only written when the whole analysis ends,
+    so a run stopped in batch 143 of 197 (a reboot, say) used to redo every
+    batch. Each finished batch now writes its segments' worker results and
+    road-crossing picks to one pickle in a directory named after a fingerprint
+    of the settings that produced them; a rerun reuses every stored segment
+    whose task is unchanged (same stem, locality and clipped duration) and only
+    analyses the rest. Segments whose worker failed or whose road surface could
+    not be read are not stored, so they are retried. The directory is
+    ``CROWD_BATCH_CHECKPOINTS`` (default ``_output/batch_checkpoints``);
+    ``CROWD_BATCH_CHECKPOINTS=off`` switches it off.
+    """
+
+    def __init__(self, directory: str) -> None:
+        self.directory = directory
+        self.entries: Dict[str, dict] = {}
+        os.makedirs(directory, exist_ok=True)
+        for name in sorted(os.listdir(directory)):
+            if not name.endswith(".pickle"):
+                continue
+            try:
+                with open(os.path.join(directory, name), "rb") as file:
+                    self.entries.update(pickle.load(file))
+            except Exception as error:  # a file cut short by a crash is simply redone
+                logger.warning(f"Batch checkpoint {name} could not be read ({error}); its segments are redone.")
+        logger.info(f"Batch checkpoint {directory}: {len(self.entries)} stored segment(s).")
+
+    @staticmethod
+    def open(fingerprint: Dict[str, object]) -> Optional["_BatchCheckpoint"]:
+        root = os.environ.get("CROWD_BATCH_CHECKPOINTS", "").strip() or os.path.join(
+            common.root_dir, "_output", "batch_checkpoints"
+        )
+        if root.lower() in ("off", "0", "false", "none"):
+            return None
+        import hashlib
+        import json
+
+        text = json.dumps(fingerprint, sort_keys=True, default=repr)
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+        directory = os.path.join(os.path.expanduser(root), digest)
+        checkpoint = _BatchCheckpoint(directory)
+        with open(os.path.join(directory, "fingerprint.json"), "w", encoding="utf-8") as file:
+            file.write(text)
+        return checkpoint
+
+    @staticmethod
+    def task_key(task: dict) -> tuple:
+        stem = str(task["filename_no_ext"])
+        key = (
+            stem,
+            int(task["video_locality_id"]),
+            round(float(task.get("time_video", 0.0) or 0.0), 3),
+        )
+        # A segment analysed at a rate other than the one in its name gets its
+        # own key, so a result made with the rounded rate is not reused for it.
+        fps = float(task.get("fps") or 0.0)
+        if fps and abs(fps - (frame_rates.name_fps(stem) or fps)) > 1e-6:
+            key += (round(fps, 6),)
+        return key
+
+    def lookup(self, task: dict) -> Optional[dict]:
+        entry = self.entries.get(str(task["filename_no_ext"]))
+        if entry is None or entry.get("key") != self.task_key(task):
+            return None
+        return entry
+
+    def save(self, entries: Dict[str, dict]) -> None:
+        if not entries:
+            return
+        import hashlib
+
+        name = hashlib.sha256("\n".join(sorted(entries)).encode("utf-8")).hexdigest()[:20]
+        path = os.path.join(self.directory, f"batch_{name}.pickle")
+        temporary = f"{path}.tmp"
+        with open(temporary, "wb") as file:
+            pickle.dump(entries, file, protocol=pickle.HIGHEST_PROTOCOL)
+            file.flush()
+            os.fsync(file.fileno())
+        os.replace(temporary, path)
+        self.entries.update(entries)
+
+
+def _batch_checkpoint_fingerprint(worker_init_args: tuple) -> Dict[str, object]:
+    """Everything that decides one segment's worker result and rule-D picks."""
+    import hashlib
+
+    fingerprint: Dict[str, object] = {
+        key: value for key, value in _current_cache_config().items() if key not in _SELECTION_ONLY_KEYS
+    }
+    _, crossing_parameters, min_conf, left, right, pipeline_model, speed_model = worker_init_args
+    mapping_path = common.get_configs("mapping")
+    try:
+        with open(mapping_path, "rb") as file:
+            mapping_digest = hashlib.sha256(file.read()).hexdigest()
+    except (OSError, TypeError):
+        mapping_digest = str(mapping_path)
+    fingerprint.update({
+        "batch_checkpoint_version": BATCH_CHECKPOINT_VERSION,
+        "crossing_parameters": crossing_parameters,
+        "min_confidence": min_conf,
+        "boundaries": [left, right],
+        "pipeline_model": pipeline_model,
+        "speed_model": speed_model,
+        "mapping_sha256": mapping_digest,
+        "bbox_aspect_ratio": os.environ.get("CROWD_BBOX_ASPECT_RATIO"),
+    })
+    return fingerprint
 
 
 def _crossing_rule() -> str:
@@ -3622,7 +3781,7 @@ if __name__ == "__main__":
                         filename_no_ext.rsplit("_", 2)
                     )
                     start_index = int(start_index_text)
-                    fps = float(fps_text)
+                    fps = frame_rates.segment_fps(filename_no_ext) or float(fps_text)
                 except (TypeError, ValueError):
                     logger.warning(
                         f"Unexpected filename format: {filename_no_ext}"
@@ -3695,7 +3854,7 @@ if __name__ == "__main__":
                         "filename_no_ext": stem,
                         "video_id": video_id,
                         "start_index": int(start_index),
-                        "fps": float(stem.rsplit("_", 1)[1]),
+                        "fps": frame_rates.segment_fps(stem) or float(stem.rsplit("_", 1)[1]),
                         "video_locality_id": int(segment_meta[0]),
                         "time_video": float(segment_meta[1]),
                         "is_bbox_stream": True,
@@ -3717,6 +3876,17 @@ if __name__ == "__main__":
 
         csv_workers = min(csv_workers, len(csv_tasks)) if csv_tasks else 1
 
+        unrecorded = sum(
+            frame_rates.recorded_fps(task["filename_no_ext"]) is None
+            for task in csv_tasks
+        )
+        if unrecorded:
+            logger.warning(
+                f"{unrecorded} of {len(csv_tasks)} segment(s) have no exact frame rate on record yet; "
+                "the rounded rate of the file name is used. The segmentation pass records the exact rate, "
+                "so a rerun uses it (or list the rates in the CSV named by CROWD_FRAME_RATES)."
+            )
+
         logger.info(
             f"Analysing {len(csv_tasks)} detection files with "
             f"{csv_workers} worker process"
@@ -3724,6 +3894,9 @@ if __name__ == "__main__":
         )
 
         aggregate_by_locality = {}
+        # Unique objects per class and footage seconds of every segment, so
+        # traffic density can be related to the crossings in that segment.
+        segment_objects: Dict[str, dict] = {}
         # Rule-D candidates per detection segment, and the locality each
         # segment belongs to (used only when crossing_rule is road_crossing).
         road_candidates: Dict[str, dict] = {}
@@ -3788,6 +3961,10 @@ if __name__ == "__main__":
                     "ids": ids,
                     "id_bounds": id_bounds,
                 }
+                segment_objects[filename_no_ext] = {
+                    "objects": dict(result["object_counts"]),
+                    "seconds": float(result["time_video"] or 0),
+                }
                 pedestrian_crossing_count_all[filename_no_ext] = {
                     "ids": all_ids
                 }
@@ -3813,15 +3990,18 @@ if __name__ == "__main__":
         # whole run, not to each (possibly tiny) round.
         road_failures = [0, 0]
 
-        def run_detection(tasks: list, executor) -> None:
+        def run_detection(tasks: list, executor) -> list:
             if executor is None:
                 results = (process_csv_task(task) for task in tasks)
             else:
                 results = executor.map(process_csv_task, tasks, chunksize=1)
+            merged = []
             for result in tqdm(results, total=len(tasks), desc="Analysing detection files"):
                 merge_worker_result(result)
+                merged.append(result)
+            return merged
 
-        def select_crossings(tasks: list) -> None:
+        def select_crossings(tasks: list, failed_stems: Optional[set] = None) -> None:
             # Rule D decides the crossings from the road surface under each
             # candidate's feet, so it runs before any count, speed or waiting
             # time is aggregated from the detector's picks.
@@ -3835,8 +4015,53 @@ if __name__ == "__main__":
                     {stem: road_candidates[stem] for stem in stems if stem in road_candidates},
                     waymo_crossing_parameters,
                     failure_totals=road_failures,
+                    failed_stems=failed_stems,
                 )
             )
+
+        checkpoint = _BatchCheckpoint.open(_batch_checkpoint_fingerprint(worker_init_args))
+
+        def process_batch(tasks: list, executor) -> None:
+            # Reuse the stored segments of this batch, analyse the others and
+            # store them, so an interrupted run resumes from its last batch.
+            if checkpoint is None:
+                run_detection(tasks, executor)
+                select_crossings(tasks)
+                return
+            fresh = []
+            reused = 0
+            for task in tasks:
+                entry = checkpoint.lookup(task)
+                if entry is None:
+                    fresh.append(task)
+                    continue
+                merge_worker_result(entry["result"])
+                stem = str(task["filename_no_ext"])
+                if entry["selected"]:
+                    road_selected[stem] = list(entry["selected"])
+                if entry["attempted"]:
+                    road_failures[1] += 1
+                reused += 1
+            if reused:
+                logger.info(f"Batch checkpoint: reused {reused} of {len(tasks)} segment(s).")
+            if not fresh:
+                return
+            results = run_detection(fresh, executor)
+            failed: set = set()
+            select_crossings(fresh, failed)
+            stored: Dict[str, dict] = {}
+            for task, result in zip(fresh, results):
+                stem = str(task["filename_no_ext"])
+                if result.get("status") != "ok" or stem in failed or result.get("filename_no_ext", stem) != stem:
+                    continue
+                candidates = road_candidates.get(stem) or {}
+                stored[stem] = {
+                    "key": _BatchCheckpoint.task_key(task),
+                    "result": result,
+                    "selected": list(road_selected.get(stem, [])),
+                    "attempted": crossing_rule == "road_crossing" and bool(candidates.get("ids")),
+                }
+            checkpoint.save(stored)
 
         def crossings_found(task: dict) -> int:
             stem = str(task["filename_no_ext"])
@@ -3855,17 +4080,20 @@ if __name__ == "__main__":
                 initargs=worker_init_args,
             )
         with executor_context as executor:
-            if target_crossings is None:
-                if remote_detections.enabled():
-                    csv_tasks = remote_detections.fetch_tasks(csv_tasks)
-                run_detection(csv_tasks, executor)
-                select_crossings(csv_tasks)
+            if target_crossings is None and remote_detections.enabled():
+                csv_tasks = _process_in_batches(
+                    csv_tasks,
+                    remote_detections.fetch_tasks,
+                    lambda tasks: process_batch(tasks, executor),
+                )
+            elif target_crossings is None:
+                process_batch(csv_tasks, executor)
             else:
                 csv_tasks = _process_until_target(
                     csv_tasks,
                     MetaData.segment_draw_order(df_mapping),
                     int(target_crossings),
-                    lambda tasks: (run_detection(tasks, executor), select_crossings(tasks)),
+                    lambda tasks: process_batch(tasks, executor),
                     crossings_found,
                     prepare=remote_detections.fetch_tasks if remote_detections.enabled() else None,
                 )
@@ -4041,6 +4269,11 @@ if __name__ == "__main__":
                 "all_time_locality": all_seg_time_locality,
                 "all_time_country": all_seg_time_country,
                 "diagnostics": dict(segmentation_output["diagnostics"]),
+                # Per segment ({city: {stem: {track: value}}}), so estimates
+                # can be weighted or modelled by video and channel.
+                "segment_speed": seg_speed,
+                "segment_time": seg_time,
+                "segment_objects": segment_objects,
             }
 
             logger.info(
@@ -6610,4 +6843,14 @@ if __name__ == "__main__":
                     f"total_time: {min_row['total_time']}, "
                     f"total_videos: {min_row['total_videos']}"
                 )
+        # The figures of the paper, from the tables in paper_data/ (not from this
+        # run's results, which depend on the cities chosen in the config).
+        try:
+            from utils.plotting.paper_figures import write_paper_figures
+
+            written = write_paper_figures()
+            logger.info(f"Wrote {len(written)} files with the figures of the paper.")
+        except Exception as error:
+            logger.warning(f"The figures of the paper could not be written: {error}")
+
         logger.info("Analysis complete.")

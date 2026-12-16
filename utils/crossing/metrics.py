@@ -26,6 +26,7 @@ import numpy as np
 import polars as pl
 
 import common
+from utils.core.frame_rates import segment_fps
 from utils.core.grouping import Grouping
 from utils.core.metadata import MetaData
 
@@ -258,7 +259,7 @@ class Metrics:
             return None
         try:
             _video_id, _start, fps_text = str(source_id).rsplit("_", 2)
-            fps = float(fps_text)
+            fps = segment_fps(str(source_id)) or float(fps_text)
         except (TypeError, ValueError):
             fps = self._resolve_fps(df_mapping, source_id)
         if fps is None or fps <= 0:
@@ -1890,6 +1891,7 @@ def predict_relative_bbox_rows(
             "proxy_role": role,
             "speed_interpretation": "within-video bbox motion only; not metres per second",
             "comparable_tracks": len(eligible),
+            "fps": fps,
         }
         row.update(asdict(features))
         reliability_reason = reliability_rejection_reason(features)
@@ -1914,7 +1916,13 @@ def _quantile(values: Sequence[float], fraction: float) -> Optional[float]:
     return float(np.quantile(np.asarray(values, dtype=float), fraction)) if values else None
 
 
-def _source_cache_is_current(cache_path: Path, input_path: Path) -> bool:
+def _made_at_rate(rows: Sequence[Mapping[str, Any]], fps: float) -> bool:
+    """True when stored rows were computed at ``fps`` (rows of an older layout carry no rate)."""
+    rate = safe_float(rows[0].get("fps")) if rows else fps
+    return rate is not None and abs(rate - fps) < 1e-6
+
+
+def _source_cache_is_current(cache_path: Path, input_path: Path, fps: float) -> bool:
     try:
         if not (
             cache_path.is_file()
@@ -1922,8 +1930,14 @@ def _source_cache_is_current(cache_path: Path, input_path: Path) -> bool:
         ):
             return False
         with cache_path.open("r", encoding="utf-8-sig") as handle:
-            header = handle.readline()
-        return "source_relative_log_q_proxy" in header
+            reader = csv.DictReader(handle)
+            first = next(reader, None)
+            fields = reader.fieldnames or []
+        return (
+            "source_relative_log_q_proxy" in fields
+            and "fps" in fields
+            and _made_at_rate([first] if first else [], fps)
+        )
     except OSError:
         return False
 
@@ -1968,10 +1982,12 @@ def analyse_crowd_sources(
         cache_path = cache_root / f"{safe_name(source_id)}_relative_motion.csv"
         try:
             memory_result = None if force else _RELATIVE_MEMORY_CACHE.get(source_id)
+            if memory_result is not None and not _made_at_rate(memory_result[0], fps):
+                memory_result = None
             if memory_result is not None:
                 relative_rows, person_track_count = memory_result
                 write_dict_csv(cache_path, relative_rows)
-            elif force or not _source_cache_is_current(cache_path, bbox_path):
+            elif force or not _source_cache_is_current(cache_path, bbox_path, fps):
                 relative_rows, person_track_count = predict_relative_rows(
                     bbox_path, fps, source_id, aspect_ratio
                 )
@@ -3034,7 +3050,7 @@ def _ensure_waymo_relative_rows(
                 continue
             cache_path = cache_root / f"{safe_name(source_id)}_relative_motion.csv"
             try:
-                if force or not _source_cache_is_current(cache_path, bbox_path):
+                if force or not _source_cache_is_current(cache_path, bbox_path, fps):
                     relative_rows, _ = predict_relative_rows(bbox_path, fps, source_id, aspect)
                     write_dict_csv(cache_path, relative_rows)
                 else:
