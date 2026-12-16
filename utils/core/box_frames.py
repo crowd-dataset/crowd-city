@@ -2,7 +2,7 @@
 
 Every frame that shows a CROWD box goes through the timing helper of the CROWD repo, ``utils/core/video_timing.py`` of
 crowd-dataset/crowd, pinned at commit 696d5487 (2026-12-09) or later, imported from a checkout of that repo: crowd-city keeps no copy of it
-and no timing formula of its own (Shadab, 2026-12-09). The checkout is ``$CROWD_REPO``, else
+and no timing formula of its own. The checkout is ``$CROWD_REPO``, else
 ``~/Repos/pedestrians-in-youtube``.
 
 Row k of a box file is the upload's frame ``video_timing.detection_time(segment_start, k, r)`` with r the exact rate
@@ -28,7 +28,7 @@ from typing import Iterable, Iterator, Optional, Tuple
 _HELPER = None
 # The CROWD commit whose helper this module needs: first_frame_at as MoviePy cuts early starts, ffmpeg 7.0/7.1 gap
 # filling, FrameReader(path, rate=, offset=) and one start measurement per segment start (pinned 2026-12-09 at the CROWD session's request). Within one frame is
-# good enough for the analyses (Shadab's decision); the last slot of a long gap can be one frame off (known limit).
+# good enough for the analyses; the last slot of a long gap can be one frame off (known limit).
 PINNED_COMMIT = "696d5487"
 
 

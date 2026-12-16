@@ -27,8 +27,8 @@ logger = CustomLogger(__name__)
 
 # The video folders on the file server. tue4 (~41000 videos) and tue5 (~30000)
 # hold most of the corpus and are tried first; crowd-jaywalking found videos
-# reported missing from those two in tue3 and tue2, so every alias is tried
-# (Shadab, 2026-12-04). A 404 on one alias just moves on to the next.
+# reported missing from those two in tue3 and tue2, so every alias is tried.
+# A 404 on one alias just moves on to the next.
 SERVER_ALIASES = ("tue4", "tue5", "tue3", "tue2", "tuecoco")
 FFMPEG_BINARY = "ffmpeg"
 # The file server returns transient 5XX errors and timeouts under load, so a
@@ -375,7 +375,7 @@ def probe_video_fps(
     # Row k of a CROWD box file is the upload's frame at segment_start + (k - 1) / r, with r the stream's exact
     # nominal rate (r_frame_rate), as in the CROWD repo's utils/core/video_timing.clip_fps. The average rate
     # (avg_frame_rate) differs from r on variable-rate uploads and moved the road labels off the box rows by up
-    # to a minute at the end of long segments; it is only a fallback when r is missing (Shadab, 2026-12-09).
+    # to a minute at the end of long segments; it is only a fallback when r is missing.
     return _parse_frame_rate(streams[0].get("r_frame_rate")) or _parse_frame_rate(
         streams[0].get("avg_frame_rate")
     )

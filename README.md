@@ -393,6 +393,13 @@ Two figures (validation of the two measures, calibration of the speed model) and
 - **Waymo Open Dataset:** This dataset was made using the Waymo Open Dataset, provided by Waymo LLC under the Waymo Dataset License Agreement for Non-Commercial Use, available at [waymo.com/open/terms](https://waymo.com/open/terms), and your access and use of such work are governed by the terms and conditions therein.
 - **Argoverse 2:** derived from the Argoverse 2 Sensor Dataset, © 2021 Argo AI, LLC, and shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
+## Numbers and tables of the paper
+The scripts that calculate every number and table of the paper are in [`paper_analysis/`](paper_analysis/README.md), with the list of the input files they need:
+
+```command line
+uv run python paper_analysis/run_all.py
+```
+
 ## Results
 The figures below come from a run over the **100 cities with the most footage**, each analysed until **100 crossings** were counted (`n_cities: 100`, `target_crossings_per_city: 100`, `max_footage_hours_per_city: 100`, `vehicles_analyse: [0]`, `crossing_rule: road_crossing`, `segmentation_is_primary: true`). Each city's footage was taken in its fixed random order (`footage_sampling_seed: 42`), with the detection files fetched from the file server as needed (`fetch_detections_on_demand`). The run used 1,299 hours of footage (a median of 9.5 hours per city) and counted 11,101 crossings with the rule that is 100% precise on every hand-reviewed video (see [Manual verification of crossings](#manual-verification-of-crossings)). 95 cities reached 100 crossings. Ninh Binh (99) and Anchorage (83) ran out of footage or reached the 100-hour cap, while Oldenburg (14), Townsville (9) and Seattle (0) have little or no car footage with detections on the file server: they rank among the top 100 by total footage, which also counts other vehicle types and footage that was never run through YOLO. Every run writes its figures to `figures/` as interactive HTML and, with `save_images` enabled, as PNG and EPS; click any HTML file for hover details.
 
