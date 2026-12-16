@@ -15,7 +15,7 @@ from typing import Any, Dict, Optional, Tuple
 
 import polars as pl
 
-import common
+from utils.core import common
 from utils.crossing.detection import Detection
 from utils.crossing.metrics import Metrics
 import utils.crossing.metrics as crossing_metrics_module

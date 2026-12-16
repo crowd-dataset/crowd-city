@@ -25,7 +25,7 @@ from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Seque
 import numpy as np
 import polars as pl
 
-import common
+from utils.core import common
 from utils.core.frame_rates import segment_fps
 from utils.core.grouping import Grouping
 from utils.core.metadata import MetaData
@@ -2320,7 +2320,7 @@ def _waymo_export_is_ready(
 
 def _current_tracking_settings() -> Dict[str, Any]:
     """Return the tracking settings from the harness, which reads config."""
-    import speed_estimation_harness
+    from tools import speed_estimation_harness
 
     return speed_estimation_harness.current_tracking_settings()
 
@@ -2330,7 +2330,7 @@ def _waymo_tracking_is_ready(
     processed_split_root: Path,
 ) -> bool:
     """Every exported video needs a prediction CSV made with the current settings."""
-    import speed_estimation_harness
+    from tools import speed_estimation_harness
 
     index_path = processed_split_root / "waymo_sequence_index.csv"
     if not index_path.is_file():
@@ -2388,7 +2388,7 @@ def _docker_waymo_export(
     output_container_path = Path("/waymo_source") / output_relative
     export_command = " ".join(
         [
-            "python3 speed_estimation_harness.py waymo_export",
+            "python3 -m tools.speed_estimation_harness waymo_export",
             shlex.quote(str(raw_container_path)),
             shlex.quote(str(output_container_path)),
             "FRONT 10 0 false",
@@ -2506,7 +2506,8 @@ def _native_waymo_export(
     _run_checked(
         [
             str(python),
-            str(repository_root / "speed_estimation_harness.py"),
+            "-m",
+            "tools.speed_estimation_harness",
             "waymo_export",
             str(raw_dataset_root / split_name),
             str(processed_split_root),
@@ -2783,10 +2784,10 @@ def ensure_waymo_processed(
         logger(f"Waymo raw dataset path does not exist: {raw_root}")
         return []
 
-    harness_path = repository / "speed_estimation_harness.py"
+    harness_path = repository / "tools" / "speed_estimation_harness.py"
     if not harness_path.is_file():
         logger(
-            "Waymo preprocessing cannot start because speed_estimation_harness.py "
+            "Waymo preprocessing cannot start because tools/speed_estimation_harness.py "
             f"is not present in {repository}"
         )
         return []
@@ -2829,7 +2830,8 @@ def ensure_waymo_processed(
             _run_checked(
                 [
                     sys.executable,
-                    str(harness_path),
+                    "-m",
+                    "tools.speed_estimation_harness",
                     "track_index",
                     str(index_path),
                     "auto",
@@ -2884,7 +2886,8 @@ def ensure_waymo_processed(
             _run_checked(
                 [
                     sys.executable,
-                    str(harness_path),
+                    "-m",
+                    "tools.speed_estimation_harness",
                     "calibrate_waymo_pipeline",
                     str(split_roots["training"] / "waymo_sequence_index.csv"),
                     str(split_roots["validation"] / "waymo_sequence_index.csv"),

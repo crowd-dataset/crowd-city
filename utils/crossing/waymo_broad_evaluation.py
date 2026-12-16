@@ -37,7 +37,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 import numpy as np
 
-import common
+from utils.core import common
 import utils.crossing.metrics as crossing_metrics
 from utils.crossing.detection import Detection
 from utils.crossing.waymo_calibration import (
@@ -192,7 +192,7 @@ def _evaluate_split(
 
 def build_broad_speed_evaluation(processed_root: Optional[Path] = None) -> Dict[str, Any]:
     """Write per-track results and a summary for both evaluation roles."""
-    import speed_estimation_harness as harness
+    from tools import speed_estimation_harness as harness
 
     if processed_root is None:
         processed_root = Path(str(common.get_configs("waymo_dataset_path"))).expanduser() / "waymo_processed"

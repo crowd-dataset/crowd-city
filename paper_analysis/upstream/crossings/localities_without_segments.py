@@ -7,7 +7,7 @@ import polars as pl
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from paths import remade  # noqa: E402
 import analysis  # noqa: E402
-import common  # noqa: E402
+from utils.core import common  # noqa: E402
 from utils.core.metadata import MetaData  # noqa: E402
 limit = analysis._normalise_city_limit(common.get_configs("n_cities"))
 df_all = analysis._select_cities_by_footage(pl.read_csv(common.get_configs("mapping")), limit)

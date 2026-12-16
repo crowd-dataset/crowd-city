@@ -37,7 +37,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence
 import numpy as np
 import polars as pl
 
-import common
+from utils.core import common
 import utils.crossing.metrics as crossing_metrics
 from utils.crossing.detection import Detection
 from utils.crossing.road_metrics import road_intervals_for_tracks, road_restricted_speed
@@ -240,7 +240,7 @@ def _summary(rows: Sequence[Mapping[str, Any]], real_crossers: int) -> Dict[str,
 
 
 def evaluate(splits: Sequence[str] = ("training", "validation")) -> Dict[str, Any]:
-    import speed_estimation_harness as harness
+    from tools import speed_estimation_harness as harness
 
     processed_root = Path(str(common.get_configs("waymo_dataset_path"))).expanduser() / "waymo_processed"
     calibration_root = processed_root / CALIBRATION_FOLDER

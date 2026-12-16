@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 import polars as pl
 
-import common
+from utils.core import common
 import utils.crossing.metrics as crossing_metrics
 from utils.crossing.road_metrics import road_intervals_for_tracks
 from utils.segmentation.pipeline import SegmentationPipeline, SegmentRequest

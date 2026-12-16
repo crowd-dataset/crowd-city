@@ -403,7 +403,7 @@ TRACKING_SETTINGS_SUFFIX = ".tracking.json"
 
 def current_tracking_settings() -> Dict[str, Any]:
     """Return the YOLO settings that determine a tracking CSV, from config."""
-    import common
+    from utils.core import common
 
     return {
         "yolo_model": CROWD_YOLO_MODEL,
@@ -7589,40 +7589,40 @@ predict_metric can use a person-only CSV. predict_relative and predict need
 all object classes for bbox scene-motion and within-video context estimation.
 
 Commands:
-  python3 speed_estimation_harness.py build_info
+  python3 -m tools.speed_estimation_harness build_info
 
-  python3 speed_estimation_harness.py self_test_metric
+  python3 -m tools.speed_estimation_harness self_test_metric
 
-  python3 speed_estimation_harness.py make_ground_calibration_template \\
+  python3 -m tools.speed_estimation_harness make_ground_calibration_template \\
     <static|moving> <frame-width> <frame-height> <output-calibration.json>
 
-  python3 speed_estimation_harness.py validate_ground_calibration \\
+  python3 -m tools.speed_estimation_harness validate_ground_calibration \\
     <calibration.json>
 
-  python3 speed_estimation_harness.py predict_metric \\
+  python3 -m tools.speed_estimation_harness predict_metric \\
     <CROWD-bbox.csv> <fps> <calibration.json> <output-speed.csv> \\
     [source-id=CSV-stem]
 
   For a moving dashcam, calibration.json must provide a per-frame
   image-to-world homography in one common metric coordinate frame.
 
-  python3 speed_estimation_harness.py predict_metric_index \\
+  python3 -m tools.speed_estimation_harness predict_metric_index \\
     <CROWD-index.csv> <output-directory>
 
   The metric index requires source_id,bbox_csv,fps,calibration_json.
 
-  python3 speed_estimation_harness.py predict_relative \\
+  python3 -m tools.speed_estimation_harness predict_relative \\
     <CROWD-bbox.csv> <fps> <output-score.csv> \\
     [source-id=CSV-stem] [aspect-ratio={DEFAULT_ASPECT_RATIO:.6f}]
 
   predict_relative is CSV only. Its output is a within-video motion score,
   never a speed in metres per second.
 
-  python3 speed_estimation_harness.py waymo_export \\
+  python3 -m tools.speed_estimation_harness waymo_export \\
     <Waymo TFRecord file-or-directory> <output-directory> \\
     [camera=FRONT] [fps=10] [max-segments=0] [overwrite=false]
 
-  python3 speed_estimation_harness.py waymo_relabel_crosswalk_axis \\
+  python3 -m tools.speed_estimation_harness waymo_relabel_crosswalk_axis \\
     <Waymo TFRecord file-or-directory> <existing-export-directory> \\
     [camera=FRONT] [max-existing-segments=0] [overwrite=false]
 
@@ -7630,46 +7630,46 @@ Commands:
   CSV files. It reads TFRecord trajectories and maps only and does not rerun
   video export or tracking.
 
-  python3 speed_estimation_harness.py nuscenes_export \\
+  python3 -m tools.speed_estimation_harness nuscenes_export \\
     <nuScenes-dataroot> <version> <output-directory> [scenes=all] [max-scenes=0]
 
-  python3 speed_estimation_harness.py track_video \\
+  python3 -m tools.speed_estimation_harness track_video \\
     <video.mp4> <output-bbox.csv> [device=auto] [tracker-yaml-or-=auto]
 
-  python3 speed_estimation_harness.py track_index \\
+  python3 -m tools.speed_estimation_harness track_index \\
     <Waymo-or-nuScenes-index.csv> [device=auto] [max-sequences=0] \
     [overwrite=false] [include-all-sequences=false]
 
-  python3 speed_estimation_harness.py calibrate_waymo_pipeline \
+  python3 -m tools.speed_estimation_harness calibrate_waymo_pipeline \
     <training-index.csv> <validation-index.csv> <output-directory>
 
-  python3 speed_estimation_harness.py match \\
+  python3 -m tools.speed_estimation_harness match \\
     <source-id> <prediction-bbox.csv> <Waymo-GT-bbox.csv> <fps> <output-manifest.csv> \\
     [split=blank] [aspect-ratio={DEFAULT_ASPECT_RATIO:.6f}]
 
-  python3 speed_estimation_harness.py match_index \\
+  python3 -m tools.speed_estimation_harness match_index \\
     <Waymo-or-nuScenes-index.csv> <combined-manifest.csv> [max-sequences=0]
 
-  python3 speed_estimation_harness.py merge \\
+  python3 -m tools.speed_estimation_harness merge \\
     <output-manifest.csv> <manifest-1.csv> [manifest-2.csv ...]
 
-  python3 speed_estimation_harness.py assign_splits \\
+  python3 -m tools.speed_estimation_harness assign_splits \\
     <input-manifest.csv> <output-manifest.csv>
 
-  python3 speed_estimation_harness.py make_development_manifest \\
+  python3 -m tools.speed_estimation_harness make_development_manifest \\
     <examined-manifest.csv> <development-manifest.csv>
 
-  python3 speed_estimation_harness.py make_external_test_manifest \\
+  python3 -m tools.speed_estimation_harness make_external_test_manifest \\
     <full-manifest-with-new-sources.csv> <development-manifest.csv> \\
     <external-test-manifest.csv>
 
-  python3 speed_estimation_harness.py fit \\
+  python3 -m tools.speed_estimation_harness fit \\
     <split-manifest.csv> <candidate-model.json> <output-directory>
 
-  python3 speed_estimation_harness.py evaluate \\
+  python3 -m tools.speed_estimation_harness evaluate \\
     <manifest.csv> <candidate-model.json> <output-directory> [split=test|validation|train|all]
 
-  python3 speed_estimation_harness.py diagnose_speed_information \\
+  python3 -m tools.speed_estimation_harness diagnose_speed_information \\
     <cross-validation-or-evaluation.csv> <output-directory> \\
     [role=development_diagnostic]
 
@@ -7680,14 +7680,14 @@ Commands:
   A test evaluation writes <output-directory>/production_model.json only when
   source grouped calibration and the untouched external test both pass.
 
-  python3 speed_estimation_harness.py predict \\
+  python3 -m tools.speed_estimation_harness predict \\
     <CROWD-bbox.csv> <fps> <production-model.json> <output-speed.csv> \\
     [source-id=CSV-stem] [aspect-ratio={DEFAULT_ASPECT_RATIO:.6f}]
 
-  python3 speed_estimation_harness.py predict_index \\
+  python3 -m tools.speed_estimation_harness predict_index \\
     <CROWD-index.csv> <production-model.json> <output-directory>
 
-  python3 speed_estimation_harness.py features \\
+  python3 -m tools.speed_estimation_harness features \\
     <bbox.csv> <fps> <output-features.csv> [source-id=CSV-stem] \\
     [aspect-ratio={DEFAULT_ASPECT_RATIO:.6f}]
 """

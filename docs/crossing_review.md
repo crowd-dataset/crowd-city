@@ -7,13 +7,13 @@ Every crossing the pipeline counts feeds the city averages, so the crossing algo
 **What counts as a crossing.** A pedestrian who walks across the road *in front of the camera*, from one side to the other (or who steps out in front of the camera and walks to one side). Feet on the road alone, walking along the road, crossing a side street, cyclists and other riders do not count.
 
 ## The review set
-The test uses a fixed set of daytime videos filmed from a car, about one hour each, listed with their video ids in [`crossing_review_set.json`](../crossing_review_set.json): Los Angeles, Amsterdam, Seoul, Sydney and Cairo, chosen before they were reviewed and never used to tune the rule, and Paris, a busy video whose first 12 minutes were used while tuning. The ids are fixed so that every change to the rule is judged on the same footage. A video is only usable when its YOLO detection file covers the whole video; two first choices were replaced for that reason (Sydney `JMUROQ59kAQ`, whose file holds only the first second, and Amsterdam `iVJGEW1st8c`, whose file covers only its last 13 minutes).
+The test uses a fixed set of daytime videos filmed from a car, about one hour each, listed with their video ids in [`crossing_review_set.json`](../tools/crossing_review_set.json): Los Angeles, Amsterdam, Seoul, Sydney and Cairo, chosen before they were reviewed and never used to tune the rule, and Paris, a busy video whose first 12 minutes were used while tuning. The ids are fixed so that every change to the rule is judged on the same footage. A video is only usable when its YOLO detection file covers the whole video; two first choices were replaced for that reason (Sydney `JMUROQ59kAQ`, whose file holds only the first second, and Amsterdam `iVJGEW1st8c`, whose file covers only its last 13 minutes).
 
 ## The review tool
-`crossing_review.py` (with its page `crossing_review.html`) is a small local web tool for this. Start it and open the address it prints (`--port` changes the port, 8770 by default; `--no-browser` stops it opening a browser):
+`tools/crossing_review.py` (with its page `crossing_review.html`) is a small local web tool for this. Start it and open the address it prints (`--port` changes the port, 8770 by default; `--no-browser` stops it opening a browser):
 
 ```bash
-uv run python crossing_review.py
+uv run python -m tools.crossing_review
 ```
 
 ![The manual verification tool](images/crossing_review_tool.jpg)

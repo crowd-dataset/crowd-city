@@ -11,7 +11,7 @@ import numpy as np
 import polars as pl
 import requests
 
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 from utils.segmentation.camera_shift import CAMERA_SHIFT_HZ, FRAME_HEIGHT, FRAME_WIDTH, background_shift
 from utils.segmentation.frames import (
     FrameClock,

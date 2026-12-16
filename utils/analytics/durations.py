@@ -1,4 +1,4 @@
-import common
+from utils.core import common
 import os
 import re
 import ast
@@ -7,8 +7,8 @@ from collections import defaultdict
 
 import polars as pl
 
-from helper_script import Youtube_Helper
-from custom_logger import CustomLogger
+from utils.core.helper_script import Youtube_Helper
+from utils.core.custom_logger import CustomLogger
 from utils.core.metadata import MetaData
 
 metadata_class = MetaData()

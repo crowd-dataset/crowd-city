@@ -12,7 +12,7 @@ Configuration of the project is defined in `config`. Every value is read from `c
 - **`waymo_dataset_path`**: Location of the raw Waymo Open Dataset used to calibrate the crossing detector and the metric speed model.
 - **`process_waymo_if_missing`**: When `true`, the processed Waymo data is generated from `waymo_dataset_path` if it does not exist yet.
 - **`min_max_videos`**: Number of fastest and slowest crossings for which video snippets are produced; `0` disables this.
-- **`bbox_tracker`**: Tracker configuration file for YOLO tracking, used by `helper_script.py`.
+- **`bbox_tracker`**: Tracker configuration file for YOLO tracking, used by `utils/core/helper_script.py`.
 - **`yolo_imgsz`**: Input size in pixels YOLO resizes each frame to when tracking the Waymo calibration videos (640). Each tracking CSV records the size it was made with, and changing this re-tracks the videos and rebuilds the speed model, since a speed model only fits tracks made with the same settings. 1280 finds more small, distant pedestrians, but its speed model failed the untouched validation test, so 640 is used.
 - **`cpu_worker`**: Number of worker processes used to analyse detection files in parallel (also overridable with the `CROWD_CSV_WORKERS` environment variable).
 - **`reanalyse_waiting_time`**: Recompute the crossing initiation time aggregates from the cached per-track values, for example after changing `min_waiting_time` or `max_waiting_time`.
@@ -45,11 +45,11 @@ Configuration of the project is defined in `config`. Every value is read from `c
 - **`plotly_template`**: Plotly template used for the figures.
 - **`logger_level`**: Level of console output: `debug`, `info`, `warning` or `error`.
 - **`ftp_base_url`**: Base URL of the file server that hosts the videos. Used by the segmentation pass, the segmentation sample renderer and the crossing validation tool.
-- **`display_frame_tracking`**: Read by `helper_script.py` but currently has no effect.
-- **`save_annoted_img`**: Read by `helper_script.py` but currently has no effect.
-- **`save_tracked_img`**: Read by `helper_script.py` but currently has no effect.
-- **`delete_labels`**: Read by `helper_script.py` but currently has no effect.
-- **`delete_frames`**: Read by `helper_script.py` but currently has no effect.
+- **`display_frame_tracking`**: Read by `utils/core/helper_script.py` but currently has no effect.
+- **`save_annoted_img`**: Read by `utils/core/helper_script.py` but currently has no effect.
+- **`save_tracked_img`**: Read by `utils/core/helper_script.py` but currently has no effect.
+- **`delete_labels`**: Read by `utils/core/helper_script.py` but currently has no effect.
+- **`delete_frames`**: Read by `utils/core/helper_script.py` but currently has no effect.
 - **`save_images`**: Whether to export PNG and EPS alongside the interactive HTML. Raster export goes through kaleido, which launches a headless Chromium and is prone to hanging indefinitely on Windows. Set this to `false` to keep only the HTML, which carries the same data, when a run stalls on "Saving png file for ...".
 
 # Choosing which cities to analyse
@@ -97,7 +97,7 @@ Video is never downloaded in full: ffmpeg seeks over HTTP range requests and dec
 To render sample clips from your own run, with the surface overlay and the boxes labelled by track id (the clips are written to `_output/segmentation_samples/`):
 
 ```bash
-uv run python visualize_segmentation_samples.py --samples 8
+uv run python -m tools.visualize_segmentation_samples --samples 8
 ```
 
 - **`crossing_rule`**: Decides which pedestrians count as crossing, for every count, speed, waiting time and figure. `detector` uses the CROWD crossing detector alone: the track must pass through the vertical strip between `boundary_left` and `boundary_right` and survive its motion filters. `road_crossing` uses the road surface instead, and is tuned for precision first: whenever it counts a crossing, that should really be a pedestrian walking across the road in front of the camera. Broken YOLO tracks of sideways-walking pedestrians are first joined (`utils/crossing/track_joining.py`); a pedestrian then counts only when the track passes the centre of the image (in front of the camera) or, first seen inside the centre strip, walks out of it steadily (at least 0.3 m/s, without slowing to under a quarter of its starting speed), is not a cyclist or rider, moves independently of the camera (both relative to static objects and, from the picture itself, relative to the background when the car turns), is not a small distant figure moving at a rider's speed, can be verified when the camera moves (see below), has its feet on the road while moving across at least `min_crossing_x_range` of the image with a slowly changing box size (which rejects people walking along the road), and walks at a plausible pace that does not speed up sharply. On every reviewed test, Waymo and hand-checked CROWD footage, its precision is 100%, at a recall of about a third (see [Manual verification of crossings](crossing_review.md)). It requires `use_segmentation` and the video file server: candidates are first found from the boxes alone, then segmented, and the run stops if the road surface cannot be read for more than 5% of segments rather than undercounting crossings. The rules are defined in `utils/crossing/road_crossing.py`.

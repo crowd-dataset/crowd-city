@@ -17,8 +17,8 @@ from typing import Any, Callable, Dict, Iterator, List, Mapping, Optional, Seque
 import polars as pl
 from tqdm import tqdm
 
-import common
-from custom_logger import CustomLogger
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
 import utils.analytics.csv_parallel as csv_parallel
 import utils.crossing.metrics as crossing_metrics
 from utils.crossing.track_joining import join_track_pieces

@@ -20,10 +20,10 @@ import sys
 
 import pycountry
 
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 
 
-root_dir = os.path.dirname(__file__)
+root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 cache_dir = os.path.join(root_dir, '_cache')
 log_dir = os.path.join(root_dir, '_logs')
 output_dir = os.path.join(root_dir, '_output')

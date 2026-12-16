@@ -1,6 +1,6 @@
 """Local web tool for counting crossings by hand and comparing them with the algorithm.
 
-Run ``python crossing_review.py`` and open the address it prints. Enter a
+Run ``python -m tools.crossing_review`` and open the address it prints. Enter a
 video id and press **Process video**. That does all the slow work once, before
 any reviewing starts, so nothing lags afterwards:
 
@@ -46,9 +46,9 @@ from urllib.parse import parse_qs, urlsplit
 import polars as pl
 import requests
 
-import common
-from custom_logger import CustomLogger
-from logmod import logs
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
+from utils.core.logmod import logs
 
 logger = CustomLogger(__name__)
 
@@ -141,7 +141,7 @@ def _local_parquet(video_id: str, start: int) -> Optional[Path]:
 
 
 def _credentials():
-    from visualize_segmentation_samples import _load_credentials
+    from tools.visualize_segmentation_samples import _load_credentials
 
     return _load_credentials()
 

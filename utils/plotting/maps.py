@@ -5,10 +5,10 @@ import numpy as np
 import plotly.graph_objects as go
 import plotly.express as px
 from PIL import Image, ImageFont, ImageDraw, ImageColor
-import common
+from utils.core import common
 from utils.plotting.io import IO
 import warnings
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 
 # Suppress a specific FutureWarning emitted by plotly.
 warnings.filterwarnings("ignore", category=FutureWarning, module="plotly")

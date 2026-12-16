@@ -28,8 +28,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import polars as pl
 
-import common
-from custom_logger import CustomLogger
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
 
 
 logger = CustomLogger(__name__)

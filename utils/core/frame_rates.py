@@ -19,7 +19,7 @@ import os
 from functools import lru_cache
 from typing import Dict, Optional, Tuple
 
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 
 logger = CustomLogger(__name__)
 

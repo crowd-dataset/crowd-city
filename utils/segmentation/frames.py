@@ -20,7 +20,7 @@ from urllib.parse import urljoin, urlsplit
 import numpy as np
 import requests
 
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 
 
 logger = CustomLogger(__name__)

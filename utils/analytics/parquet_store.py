@@ -23,8 +23,8 @@ from typing import Dict, List, Sequence, Tuple
 import polars as pl
 from tqdm import tqdm
 
-import common
-from custom_logger import CustomLogger
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
 
 
 logger = CustomLogger(__name__)

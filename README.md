@@ -8,7 +8,7 @@
 
 Do people walk faster in larger cities? This repository measures walking pace in dashcam video from the [CROWD dataset](https://github.com/crowd-dataset/crowd) and compares it with city size. It holds the pipeline that detects road crossings and measures pace, and the code behind every figure, table and number of the paper *Walking pace barely changes with city size*.
 
-[![Walking pace against city size](figures/fig_city_size.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_city_size.html)
+[![Walking pace against city size](figures/paper/fig_city_size.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_city_size.html)
 *Walking pace against city size. Dots are localities; the dashed line is the classic relation from the 1970s. **a**, crossing speed; **b**, **c**, step frequency of people crossing and of people on footpaths; **d**, mean pace by class of city size; **e**, measured slopes as a share of the classic relation. Click a figure to open its interactive version.*
 
 **Main findings**
@@ -68,7 +68,7 @@ icacls "$env:LOCALAPPDATA\uv" /grant "$($env:UserName):(OI)(CI)F"
 | Draw the figures of the paper | `uv run python -m utils.plotting.paper_figures` | nothing more; the data are in [`paper_data/`](paper_data/README.md) |
 | Calculate the numbers and tables of the paper | `uv run python paper_analysis/run_all.py` | the input files listed in [`paper_analysis/`](paper_analysis/README.md) |
 | Run the pipeline on the footage | `uv run python analysis.py` | `mapping.csv`, the detection files and a `config` file |
-| Review crossings by hand | `uv run python crossing_review.py` | access to the video file server |
+| Review crossings by hand | `uv run python -m tools.crossing_review` | access to the video file server |
 
 For the pipeline, copy `default.config` to `config` and set the paths to your data. Every setting is explained in the [configuration guide](docs/configuration.md). Keys for external services go into a file `secret`, formatted like `default.secret`; never commit it.
 
@@ -90,22 +90,22 @@ For the pipeline, copy `default.config` to `config` and set the paths to your da
 
 Click a figure to open its interactive version.
 
-[![The localities of the dataset](figures/fig_sample.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_sample.html)
+[![The localities of the dataset](figures/paper/fig_sample.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_sample.html)
 *The localities with footage (**a**), their population (**b**) and the number of tracks per locality (**c**). Filled circles have at least 50 tracks with a crossing speed; open circles have at least 50 tracks with a step frequency only.*
 
-[![Validation of the two measures](figures/fig_validation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_validation.html)
+[![Validation of the two measures](figures/paper/fig_validation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_validation.html)
 *Model speed against lidar speed (**a**), step frequency against lidar speed (**b**), agreement of the two measures across localities (**c**), and the effects of walking with a companion and of crowding (**d**).*
 
-[![Variation between localities](figures/fig_variation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_variation.html)
+[![Variation between localities](figures/paper/fig_variation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_variation.html)
 *Spread of the locality means next to the spread expected from sampling noise alone (**a**), shares of variance (**b**), and reliability of a locality mean against its number of tracks (**c**).*
 
 <details>
 <summary><b>Further figures:</b> pace by class of city size, calibration of the speed model</summary>
 
-[![Pace by class of city size](figures/fig_ed_classes.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_ed_classes.html)
+[![Pace by class of city size](figures/paper/fig_ed_classes.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_ed_classes.html)
 *Difference from the overall mean in six classes of urban-centre population, for each measure.*
 
-[![Calibration of the speed model against lidar](figures/fig_ed_calibration.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/fig_ed_calibration.html)
+[![Calibration of the speed model against lidar](figures/paper/fig_ed_calibration.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_ed_calibration.html)
 *Model estimate against lidar speed on Waymo (**a**), Argoverse 2 (**b**) and both (**c**), with the slope in each speed bin.*
 
 </details>
@@ -120,11 +120,14 @@ Two figures (validation of the two measures, calibration of the speed model) and
 
 ```text
 analysis.py         the pipeline: crossings, speeds and city averages
+mapping.csv         localities, their footage and indicators
+default.config      template of the settings (default.secret: of the keys)
 utils/              detection, segmentation, speed model and plots
-crossing_review.py  web tool for checking crossings by hand
+tools/              separate programs: crossing review, samples, calibration
+reference_data/     small tables on countries
 paper_analysis/     scripts for the numbers and tables of the paper
 paper_data/         data behind the figures of the paper
-figures/            all figures (interactive HTML, PNG, PDF or EPS)
+figures/            paper/, pipeline/ and speed_calibration/
 docs/               documentation
 tests/              tests (uv run --with pytest python -m pytest tests)
 ```

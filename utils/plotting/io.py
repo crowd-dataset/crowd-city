@@ -2,9 +2,9 @@ import os
 import shutil
 import subprocess
 
-import common
+from utils.core import common
 import plotly as py
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 
 logger = CustomLogger(__name__)  # use custom logger
 
@@ -36,7 +36,7 @@ class IO:
             save_eps = False
 
         # Create directory if it doesn't exist
-        output_final = os.path.join(common.root_dir, 'figures')
+        output_final = os.path.join(common.root_dir, 'figures', 'pipeline')
         os.makedirs(common.output_dir, exist_ok=True)
         os.makedirs(output_final, exist_ok=True)
 

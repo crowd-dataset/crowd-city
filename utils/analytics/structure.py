@@ -36,7 +36,7 @@ import numpy as np
 import polars as pl
 from scipy import stats
 
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 
 
 logger = CustomLogger(__name__)

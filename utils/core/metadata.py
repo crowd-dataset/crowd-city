@@ -7,8 +7,8 @@ from typing import Any, ClassVar
 
 import polars as pl
 
-import common
-from custom_logger import CustomLogger
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
 
 logger = CustomLogger(__name__)  # use custom logger
 

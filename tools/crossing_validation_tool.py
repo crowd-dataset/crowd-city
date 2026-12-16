@@ -14,11 +14,11 @@ What it does
 
 Run from project root:
 
-    python3 crossing_validation_tool.py
+    python3 -m tools.crossing_validation_tool
 
 or override the video id:
 
-    python3 crossing_validation_tool.py AdqE7mFQ7Y4
+    python3 -m tools.crossing_validation_tool AdqE7mFQ7Y4
 """
 
 import csv
@@ -40,9 +40,9 @@ import requests
 from bs4 import BeautifulSoup
 from tqdm import tqdm
 
-import common
-from custom_logger import CustomLogger
-from logmod import logs
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
+from utils.core.logmod import logs
 from utils.core.metadata import MetaData
 from utils.crossing.detection import Detection
 from utils.segmentation.frames import SERVER_ALIASES

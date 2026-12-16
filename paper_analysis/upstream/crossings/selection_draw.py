@@ -14,7 +14,7 @@ os.chdir(REPO)
 import pandas as pd  # noqa: E402
 import polars as pl  # noqa: E402
 
-import common  # noqa: E402
+from utils.core import common  # noqa: E402
 
 CFG = {"max_footage_hours_per_city": 200.0, "footage_sampling_seed": 42, "target_crossings_per_city": None,
        "vehicles_analyse": [0], "n_cities": 1000}

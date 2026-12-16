@@ -3,7 +3,7 @@ import ast
 from datetime import datetime
 from geopy.geocoders import Nominatim
 from geopy.exc import GeocoderTimedOut, GeocoderUnavailable
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 
 logger = CustomLogger(__name__)  # use custom logger
 

@@ -1463,7 +1463,7 @@ def _write_waymo_figures(
 def _mirror_waymo_diagnostic_outputs(paths: Sequence[str]) -> List[str]:
     """Mirror diagnostics into the standard repository figure locations."""
     repository_root = Path(__file__).resolve().parents[2]
-    final_figure_root = repository_root / "figures"
+    final_figure_root = repository_root / "figures" / "speed_calibration"
     analysis_output_root = repository_root / "_output"
     final_figure_root.mkdir(parents=True, exist_ok=True)
     analysis_output_root.mkdir(parents=True, exist_ok=True)
@@ -1637,7 +1637,7 @@ def calibrate_waymo_pipeline(
     """Fit speed on algorithm selected training crossings and test validation."""
     output_root = Path(output_directory).expanduser().resolve()
     output_root.mkdir(parents=True, exist_ok=True)
-    import common
+    from utils.core import common
 
     # Always the value in config: no hard-coded fallback.
     minimum_confidence = float(common.get_configs("min_confidence"))

@@ -1,4 +1,4 @@
-import common
+from utils.core import common
 from tqdm import tqdm
 import polars as pl
 from utils.core.metadata import MetaData

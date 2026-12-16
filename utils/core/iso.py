@@ -1,8 +1,8 @@
-import common
+from utils.core import common
 import os
 import pandas as pd
 import pycountry
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 
 
 logger = CustomLogger(__name__)  # use custom logger
@@ -36,7 +36,7 @@ class ISO:
         iso2 = iso2.upper()
 
         # Load the CSV - ideally, you should cache this in self.flag_data!
-        flag_data = pd.read_csv(os.path.join(common.root_dir, 'countries.csv'), dtype=str)
+        flag_data = pd.read_csv(os.path.join(common.root_dir, 'reference_data', 'countries.csv'), dtype=str)
 
         # Ensure column names are stripped of whitespace
         flag_data.columns = flag_data.columns.str.strip()

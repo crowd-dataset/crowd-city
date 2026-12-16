@@ -213,7 +213,8 @@ def track_log(args):
     env = dict(os.environ, OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", CUDA_VISIBLE_DEVICES="")
     r = subprocess.run([sys.executable, "-c", "import cv2; cv2.setNumThreads(1); import torch; "
                         "torch.set_num_threads(2); torch.set_num_interop_threads(1); "
-                        "import speed_estimation_harness as h; " f"h.mode_track_video({str(out / 'av2_front.mp4')!r}, "
+                        "from tools import speed_estimation_harness as h; "
+                        f"h.mode_track_video({str(out / 'av2_front.mp4')!r}, "
                         f"{str(csvp)!r}, 'cpu', '-')"], env=env, capture_output=True, text=True)
     if r.returncode != 0 or not csvp.exists():
         (out / "track_error.txt").write_text(r.stdout[-3000:] + r.stderr[-3000:])
@@ -265,8 +266,8 @@ def estimates(pred_path, fps, aspect, source_id, min_conf, metrics):
 
 
 def pick(geometry, iou_shift=0.0, rate=10):
-    import common
-    import speed_estimation_harness as harness
+    from utils.core import common
+    from tools import speed_estimation_harness as harness
     from utils.crossing import metrics, waymo_calibration as wc
     from utils.crossing.detection import Detection
     metrics.load_tuned_pipeline_model(PIPE_MODEL)
@@ -343,7 +344,7 @@ CITY = {}
 # ----------------------------------------------------------------------------------------------------------- r20
 def r20_pairs():
     """10 Hz picked tracks -> 20 Hz track of the same pedestrian (box IoU on shared images) and its estimates."""
-    import common
+    from utils.core import common
     from utils.crossing import metrics
     metrics.load_tuned_pipeline_model(PIPE_MODEL)
     min_conf = float(common.get_configs("min_confidence"))

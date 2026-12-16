@@ -3,7 +3,7 @@
 write_paper_figures() writes every figure as HTML (Plotly embedded), PNG and PDF; no detection files are needed.
 From the repository root:
 
-    python -m utils.plotting.paper_figures [--data paper_data] [--out figures]
+    python -m utils.plotting.paper_figures [--data paper_data] [--out figures/paper]
 
 Figures are 180 mm wide (680 px = 510 pt; 1 px is 0.75 pt in the PDF) with 6-7 pt sans-serif text. Colours are
 colour-blind safe (Okabe-Ito) and the same in every figure: speed blue, step frequency of crossers vermillion, step
@@ -687,11 +687,11 @@ def write_paper_figures(data_dir=None, out_dir=None, names=None):
     """Write the figures of the paper and return the written paths.
 
     data_dir: folder with the input tables (default paper_data/ of this repository).
-    out_dir: output folder (default figures/ of this repository); made if missing.
+    out_dir: output folder (default figures/paper/ of this repository); made if missing.
     names: which figures (keys of FIGURES); default all six.
     """
     data = PaperData(data_dir or ROOT / "paper_data")
-    out = Path(out_dir or ROOT / "figures")
+    out = Path(out_dir or ROOT / "figures" / "paper")
     out.mkdir(parents=True, exist_ok=True)
     paths = []
     mathjax = pio.kaleido.scope.mathjax
@@ -712,7 +712,7 @@ def write_paper_figures(data_dir=None, out_dir=None, names=None):
 def main():
     parser = argparse.ArgumentParser(description="Write the figures of the paper (HTML, PNG, PDF).")
     parser.add_argument("--data", help="folder with the input tables (default: paper_data)")
-    parser.add_argument("--out", help="output folder (default: figures)")
+    parser.add_argument("--out", help="output folder (default: figures/paper)")
     args = parser.parse_args()
     for path in write_paper_figures(args.data, args.out):
         print(path)

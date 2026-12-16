@@ -150,7 +150,7 @@ add("mBinLow", e1, 1, "average derivative: first bin boundary (m/s)", AVT)
 add("mBinHigh", e2, 1, "average derivative: second bin boundary (m/s)", AVT)
 WCS = "upstream/lidar/waymo_calibration.py"
 add("mBootN", const(WCS, "B"), 0, "bootstrap resamples (calibration)", WCS)
-add("mMatchIoU", const("speed_estimation_harness.py", "CALIBRATION_MATCH_SETTINGS", "minimum_mean_iou"), 2,
+add("mMatchIoU", const("tools/speed_estimation_harness.py", "CALIBRATION_MATCH_SETTINGS", "minimum_mean_iou"), 2,
     "minimum mean IoU for association", "speed_estimation_harness.py CALIBRATION_MATCH_SETTINGS")
 add("mStatureLo", rx(WCS, r"for k in \(([\d.]+), ([\d.]+)\):", 1), 2, "stature perturbation, lower factor", WCS)
 add("mStatureHi", rx(WCS, r"for k in \(([\d.]+), ([\d.]+)\):", 2), 2, "stature perturbation, upper factor", WCS)

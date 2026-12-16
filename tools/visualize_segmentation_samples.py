@@ -10,8 +10,8 @@ the road/footpath overlay plus the pedestrian bounding box(es), so the
 segmentation quality can be checked by eye instead of trusted blindly.
 
 Usage:
-    python visualize_segmentation_samples.py --samples 5
-    python visualize_segmentation_samples.py --stems VIDEOID_40_29 --output-dir out/
+    python -m tools.visualize_segmentation_samples --samples 5
+    python -m tools.visualize_segmentation_samples --stems VIDEOID_40_29 --output-dir out/
 """
 
 from __future__ import annotations
@@ -27,9 +27,9 @@ import imageio.v2 as imageio
 import numpy as np
 import polars as pl
 
-import common
-from custom_logger import CustomLogger
-from logmod import logs
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
+from utils.core.logmod import logs
 from utils.analytics.parquet_store import configured_parquet_roots
 from utils.crossing.metrics import ensure_waymo_processed, tuned_crossing_parameters
 from utils.crossing.road_metrics import road_intervals_for_tracks

@@ -28,8 +28,8 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 import requests
 
-import common
-from custom_logger import CustomLogger
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
 
 logger = CustomLogger(__name__)
 
@@ -67,7 +67,7 @@ def _base_url() -> str:
 
 
 def _credentials():
-    from visualize_segmentation_samples import _load_credentials
+    from tools.visualize_segmentation_samples import _load_credentials
 
     return _load_credentials()
 

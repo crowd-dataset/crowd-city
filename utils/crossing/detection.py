@@ -1,7 +1,7 @@
 import numpy as np
 import polars as pl
 from utils.core.metadata import MetaData
-from helper_script import Youtube_Helper
+from utils.core.helper_script import Youtube_Helper
 from typing import Tuple, List, Any, Optional, Dict
 
 metadata = MetaData()

@@ -5,7 +5,7 @@ from typing import List, Optional
 
 import polars as pl
 
-import common
+from utils.core import common
 from utils.core.metadata import MetaData
 
 

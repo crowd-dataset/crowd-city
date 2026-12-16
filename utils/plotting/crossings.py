@@ -6,8 +6,8 @@ import statistics
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-import common
-from custom_logger import CustomLogger
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
 from utils.core.dataset_stats import Dataset_Stats
 from utils.core.iso import ISO
 from utils.core.metadata import MetaData

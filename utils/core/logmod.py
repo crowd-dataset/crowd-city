@@ -4,7 +4,7 @@ import sys
 import os
 import datetime as dt
 from typing import Union, Optional
-import common
+from utils.core import common
 
 
 def logs(

@@ -11,66 +11,66 @@ The figures below come from a run over the **100 cities with the most footage**,
 
 ## Crossing speed and initiation time
 
-[![Distribution of crossing speed](../figures/hist_speed.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/hist_speed.html)
+[![Distribution of crossing speed](../figures/pipeline/hist_speed.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/hist_speed.html)
 *Crossing speed of every counted crossing with a reliable speed, in m/s (median 1.34 m/s, mean 1.34 m/s). The violin above the histogram shows the same distribution. Speeds are the road-restricted estimate from the Waymo-calibrated speed model; on Waymo they are off by 0.12 m/s on average (see [Waymo calibration](speed_calibration.md)).*
 
-[![Distribution of crossing speed within the speed limits](../figures/hist_speed_filtered.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/hist_speed_filtered.html)
+[![Distribution of crossing speed within the speed limits](../figures/pipeline/hist_speed_filtered.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/hist_speed_filtered.html)
 *The same distribution restricted to `min_speed_limit` to `max_speed_limit` (0.3 to 3.5 m/s), the range used for every average: median 1.35 m/s, mean 1.34 m/s. Almost no crossing falls outside it.*
 
-[![Distribution of crossing initiation time](../figures/hist_time.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/hist_time.html)
+[![Distribution of crossing initiation time](../figures/pipeline/hist_time.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/hist_time.html)
 *Crossing initiation time: how long a pedestrian waits at the kerb before stepping onto the road (median 1.67 s, mean 2.29 s). It is only measured for pedestrians seen standing at the kerb before they cross; most step onto the road without stopping, or are already on it when first seen.*
 
-[![Distribution of crossing initiation time within the limits](../figures/hist_time_filtered.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/hist_time_filtered.html)
+[![Distribution of crossing initiation time within the limits](../figures/pipeline/hist_time_filtered.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/hist_time_filtered.html)
 *The same distribution restricted to `min_waiting_time` to `max_waiting_time`, the range used for every average.*
 
-[![Initiation time and its measurement floor](../figures/structure_time_floor.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/structure_time_floor.html)
+[![Initiation time and its measurement floor](../figures/pipeline/structure_time_floor.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/structure_time_floor.html)
 *Initiation times of all 3,895 analysed tracks. The estimator cannot measure a wait shorter than its floor of 1.0 s (three stationary checks of `check_per_sec_time`; 9.2% of tracks sit at it), and values come in steps of one third of a second. Short waits are therefore rounded up, which is why the distribution starts with a peak.*
 
 ## Cities and continents
 
-[![Countries covered](../figures/world_map.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/world_map.html)
+[![Countries covered](../figures/pipeline/world_map.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/world_map.html)
 *Countries with at least one analysed city (orange).*
 
-[![Analysed cities](../figures/mapbox_map.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/mapbox_map.html)
+[![Analysed cities](../figures/pipeline/mapbox_map.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/mapbox_map.html)
 *The analysed cities, coloured by continent. The companion map `mapbox_map_time` (city footage on a map) needs a map-tile API key to render its background, so it is not shown here.*
 
-[![Distributions per continent](../figures/structure_continent_distributions.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/structure_continent_distributions.html)
+[![Distributions per continent](../figures/pipeline/structure_continent_distributions.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/structure_continent_distributions.html)
 *City averages per continent: crossing speed (left), initiation time (middle) and the share of crossings made where there are no traffic signals (right), each with a Kruskal-Wallis test across continents. Speeds differ between continents (H = 9.7, p = 0.02), initiation times do not (p = 0.21), and the share of crossings without traffic signals differs strongly (p < 0.001), being highest in Asia and Africa. Africa and South America have only a few cities among the top 100, so their boxes are uncertain.*
 
-[![Day against night](../figures/structure_day_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/structure_day_night.html)
+[![Day against night](../figures/pipeline/structure_day_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/structure_day_night.html)
 *Day against night in the same cities: mean crossing speed (left, for cities with at least 1 and at least 10 tracks in both conditions) and mean initiation time (right). None of the differences is significant (paired tests, p = 0.71 to 0.90); most footage is from daytime, so night-time averages rest on fewer crossings.*
 
-[![Crossings with traffic equipment](../figures/crossings_with_traffic_equipment_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/crossings_with_traffic_equipment_avg.html)
+[![Crossings with traffic equipment](../figures/pipeline/crossings_with_traffic_equipment_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/crossings_with_traffic_equipment_avg.html)
 *Crossings per city made at traffic signals, normalised by footage, sorted from most to fewest (Hong Kong and London highest), with daytime (red) and night-time (blue) stacked.*
 
-[![Crossings without traffic equipment](../figures/crossings_without_traffic_equipment_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/crossings_without_traffic_equipment_avg.html)
+[![Crossings without traffic equipment](../figures/pipeline/crossings_without_traffic_equipment_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/crossings_without_traffic_equipment_avg.html)
 *The same for crossings made away from traffic signals.*
 
-[![Crossings with against without traffic lights](../figures/scatter_with_trf_light_norm-without_trf_light_norm.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_with_trf_light_norm-without_trf_light_norm.html)
+[![Crossings with against without traffic lights](../figures/pipeline/scatter_with_trf_light_norm-without_trf_light_norm.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_with_trf_light_norm-without_trf_light_norm.html)
 *Per city, crossings with traffic lights against crossings without them, both normalised by footage, coloured by continent. Cities far up the vertical axis, such as Sylhet and Samarkand, cross mostly away from signals.*
 
-[![Footage against pedestrians detected](../figures/scatter_total_time-person.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_total_time-person.html)
+[![Footage against pedestrians detected](../figures/pipeline/scatter_total_time-person.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_total_time-person.html)
 *Per city, the footage analysed (seconds) against the number of pedestrians detected in it. Cities on the far right needed long stretches of footage to reach 100 crossings (Sacramento, Anchorage).*
 
 <details>
 <summary><b>Crossing speed per city (bar charts)</b></summary>
 
-[![speed crossing avg](../figures/speed_crossing_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/speed_crossing_avg.html)
+[![speed crossing avg](../figures/pipeline/speed_crossing_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/speed_crossing_avg.html)
 *Mean crossing speed per city, day and night combined, sorted from fastest to slowest and coloured by continent.*
 
-[![speed crossing avg day](../figures/speed_crossing_avg_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/speed_crossing_avg_day.html)
+[![speed crossing avg day](../figures/pipeline/speed_crossing_avg_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/speed_crossing_avg_day.html)
 *The same for daytime crossings.*
 
-[![speed crossing avg night](../figures/speed_crossing_avg_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/speed_crossing_avg_night.html)
+[![speed crossing avg night](../figures/pipeline/speed_crossing_avg_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/speed_crossing_avg_night.html)
 *The same for night-time crossings; fewer cities have enough night footage.*
 
-[![speed crossing alphabetical](../figures/speed_crossing_alphabetical.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/speed_crossing_alphabetical.html)
+[![speed crossing alphabetical](../figures/pipeline/speed_crossing_alphabetical.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/speed_crossing_alphabetical.html)
 *Mean crossing speed per city, day and night combined, in alphabetical order, to look up a city.*
 
-[![speed crossing alphabetical day](../figures/speed_crossing_alphabetical_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/speed_crossing_alphabetical_day.html)
+[![speed crossing alphabetical day](../figures/pipeline/speed_crossing_alphabetical_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/speed_crossing_alphabetical_day.html)
 *The same for daytime crossings.*
 
-[![speed crossing alphabetical night](../figures/speed_crossing_alphabetical_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/speed_crossing_alphabetical_night.html)
+[![speed crossing alphabetical night](../figures/pipeline/speed_crossing_alphabetical_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/speed_crossing_alphabetical_night.html)
 *The same for night-time crossings.*
 
 </details>
@@ -78,86 +78,86 @@ The figures below come from a run over the **100 cities with the most footage**,
 <details>
 <summary><b>Crossing initiation time per city (bar charts)</b></summary>
 
-[![time crossing avg](../figures/time_crossing_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/time_crossing_avg.html)
+[![time crossing avg](../figures/pipeline/time_crossing_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/time_crossing_avg.html)
 *Mean crossing initiation time per city, day and night combined, sorted from longest to shortest wait.*
 
-[![time crossing avg day](../figures/time_crossing_avg_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/time_crossing_avg_day.html)
+[![time crossing avg day](../figures/pipeline/time_crossing_avg_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/time_crossing_avg_day.html)
 *The same for daytime crossings.*
 
-[![time crossing avg night](../figures/time_crossing_avg_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/time_crossing_avg_night.html)
+[![time crossing avg night](../figures/pipeline/time_crossing_avg_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/time_crossing_avg_night.html)
 *The same for night-time crossings.*
 
-[![time crossing alphabetical](../figures/time_crossing_alphabetical.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/time_crossing_alphabetical.html)
+[![time crossing alphabetical](../figures/pipeline/time_crossing_alphabetical.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/time_crossing_alphabetical.html)
 *Mean crossing initiation time per city in alphabetical order.*
 
-[![time crossing alphabetical day](../figures/time_crossing_alphabetical_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/time_crossing_alphabetical_day.html)
+[![time crossing alphabetical day](../figures/pipeline/time_crossing_alphabetical_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/time_crossing_alphabetical_day.html)
 *The same for daytime crossings.*
 
-[![time crossing alphabetical night](../figures/time_crossing_alphabetical_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/time_crossing_alphabetical_night.html)
+[![time crossing alphabetical night](../figures/pipeline/time_crossing_alphabetical_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/time_crossing_alphabetical_night.html)
 *The same for night-time crossings.*
 
 </details>
 
 ## What explains the differences between cities
 
-[![Correlations with city indicators](../figures/structure_gradient_correlations.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/structure_gradient_correlations.html)
+[![Correlations with city indicators](../figures/pipeline/structure_gradient_correlations.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/structure_gradient_correlations.html)
 *Spearman correlation of each city's mean crossing speed (left) and initiation time (right) with city indicators. Only average height (rho = 0.29, p < 0.01) and median age (p < 0.05) relate to speed; nothing relates significantly to initiation time. The indicators are correlated with each other, so these are pointers rather than separate effects.*
 
-[![Principal components of the city averages](../figures/structure_pca_cloud.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/structure_pca_cloud.html)
+[![Principal components of the city averages](../figures/pipeline/structure_pca_cloud.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/structure_pca_cloud.html)
 *Cities on the first two principal components of speed, initiation time, crossings per hour and share of unsignalised crossings, coloured by continent, with each variable's direction as an arrow. The cities form one continuum rather than distinct groups (Hopkins statistic 0.47, close to random; best silhouette 0.27).*
 
-[![Cluster diagnostics](../figures/structure_cluster_diagnostics.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/structure_cluster_diagnostics.html)
+[![Cluster diagnostics](../figures/pipeline/structure_cluster_diagnostics.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/structure_cluster_diagnostics.html)
 *Silhouette score and gap statistic for 2 to 6 clusters. Both stay low, confirming that the cities do not split into distinct types.*
 
-[![Reliability of city averages](../figures/structure_reliability.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/structure_reliability.html)
+[![Reliability of city averages](../figures/pipeline/structure_reliability.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/structure_reliability.html)
 *Split-half reliability of the city averages against the minimum number of analysed tracks per city. City mean speeds are fairly reliable (about 0.63, rising to 0.76 with 50 tracks per city), city mean initiation times much less so (0.23 to 0.52): with 100 crossings per city, of which only some have a measurable wait, waiting times are noisy per city.*
 
 <details>
 <summary><b>Speed and initiation time against city indicators (scatter plots)</b></summary>
 
-[![Speed against mobile phone use](../figures/scatter_speed_crossing_day_night_locality_avg-cellphone_normalised.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_speed_crossing_day_night_locality_avg-cellphone_normalised.html)
+[![Speed against mobile phone use](../figures/pipeline/scatter_speed_crossing_day_night_locality_avg-cellphone_normalised.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_speed_crossing_day_night_locality_avg-cellphone_normalised.html)
 *City mean crossing speed against mobile phone use, coloured by continent; outlying cities are labelled.*
 
-[![Initiation time against mobile phone use](../figures/scatter_time_crossing_day_night_locality_avg-cellphone_normalised.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_time_crossing_day_night_locality_avg-cellphone_normalised.html)
+[![Initiation time against mobile phone use](../figures/pipeline/scatter_time_crossing_day_night_locality_avg-cellphone_normalised.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_time_crossing_day_night_locality_avg-cellphone_normalised.html)
 *City mean initiation time against mobile phone use.*
 
-[![Speed against the Gini coefficient of income inequality](../figures/scatter_speed_crossing_day_night_locality_avg-gini.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_speed_crossing_day_night_locality_avg-gini.html)
+[![Speed against the Gini coefficient of income inequality](../figures/pipeline/scatter_speed_crossing_day_night_locality_avg-gini.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_speed_crossing_day_night_locality_avg-gini.html)
 *City mean crossing speed against the Gini coefficient of income inequality, coloured by continent; outlying cities are labelled.*
 
-[![Initiation time against the Gini coefficient of income inequality](../figures/scatter_time_crossing_day_night_locality_avg-gini.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_time_crossing_day_night_locality_avg-gini.html)
+[![Initiation time against the Gini coefficient of income inequality](../figures/pipeline/scatter_time_crossing_day_night_locality_avg-gini.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_time_crossing_day_night_locality_avg-gini.html)
 *City mean initiation time against the Gini coefficient of income inequality.*
 
-[![Speed against the literacy rate](../figures/scatter_speed_crossing_day_night_locality_avg-literacy_rate.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_speed_crossing_day_night_locality_avg-literacy_rate.html)
+[![Speed against the literacy rate](../figures/pipeline/scatter_speed_crossing_day_night_locality_avg-literacy_rate.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_speed_crossing_day_night_locality_avg-literacy_rate.html)
 *City mean crossing speed against the literacy rate, coloured by continent; outlying cities are labelled.*
 
-[![Initiation time against the literacy rate](../figures/scatter_time_crossing_day_night_locality_avg-literacy_rate.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_time_crossing_day_night_locality_avg-literacy_rate.html)
+[![Initiation time against the literacy rate](../figures/pipeline/scatter_time_crossing_day_night_locality_avg-literacy_rate.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_time_crossing_day_night_locality_avg-literacy_rate.html)
 *City mean initiation time against the literacy rate.*
 
-[![Speed against the city's population](../figures/scatter_speed_crossing_day_night_locality_avg-population_locality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_speed_crossing_day_night_locality_avg-population_locality.html)
+[![Speed against the city's population](../figures/pipeline/scatter_speed_crossing_day_night_locality_avg-population_locality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_speed_crossing_day_night_locality_avg-population_locality.html)
 *City mean crossing speed against the city's population, coloured by continent; outlying cities are labelled.*
 
-[![Initiation time against the city's population](../figures/scatter_time_crossing_day_night_locality_avg-population_locality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_time_crossing_day_night_locality_avg-population_locality.html)
+[![Initiation time against the city's population](../figures/pipeline/scatter_time_crossing_day_night_locality_avg-population_locality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_time_crossing_day_night_locality_avg-population_locality.html)
 *City mean initiation time against the city's population.*
 
-[![Speed against the traffic index](../figures/scatter_speed_crossing_day_night_locality_avg-traffic_index.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_speed_crossing_day_night_locality_avg-traffic_index.html)
+[![Speed against the traffic index](../figures/pipeline/scatter_speed_crossing_day_night_locality_avg-traffic_index.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_speed_crossing_day_night_locality_avg-traffic_index.html)
 *City mean crossing speed against the traffic index, coloured by continent; outlying cities are labelled.*
 
-[![Initiation time against the traffic index](../figures/scatter_time_crossing_day_night_locality_avg-traffic_index.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_time_crossing_day_night_locality_avg-traffic_index.html)
+[![Initiation time against the traffic index](../figures/pipeline/scatter_time_crossing_day_night_locality_avg-traffic_index.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_time_crossing_day_night_locality_avg-traffic_index.html)
 *City mean initiation time against the traffic index.*
 
-[![Speed against traffic mortality per 100,000 people](../figures/scatter_speed_crossing_day_night_locality_avg-traffic_mortality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_speed_crossing_day_night_locality_avg-traffic_mortality.html)
+[![Speed against traffic mortality per 100,000 people](../figures/pipeline/scatter_speed_crossing_day_night_locality_avg-traffic_mortality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_speed_crossing_day_night_locality_avg-traffic_mortality.html)
 *City mean crossing speed against traffic mortality per 100,000 people, coloured by continent; outlying cities are labelled.*
 
-[![Initiation time against traffic mortality per 100,000 people](../figures/scatter_time_crossing_day_night_locality_avg-traffic_mortality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_time_crossing_day_night_locality_avg-traffic_mortality.html)
+[![Initiation time against traffic mortality per 100,000 people](../figures/pipeline/scatter_time_crossing_day_night_locality_avg-traffic_mortality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_time_crossing_day_night_locality_avg-traffic_mortality.html)
 *City mean initiation time against traffic mortality per 100,000 people.*
 
-[![Speed against initiation time](../figures/scatter_speed_crossing_day_night_locality_avg-time_crossing_day_night_locality_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_speed_crossing_day_night_locality_avg-time_crossing_day_night_locality_avg.html)
+[![Speed against initiation time](../figures/pipeline/scatter_speed_crossing_day_night_locality_avg-time_crossing_day_night_locality_avg.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_speed_crossing_day_night_locality_avg-time_crossing_day_night_locality_avg.html)
 *City mean crossing speed against mean initiation time, day and night combined. The two are unrelated: cities that wait longer do not cross faster or slower.*
 
-[![Speed against initiation time by day](../figures/scatter_speed_crossing_day_locality-time_crossing_day_locality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_speed_crossing_day_locality-time_crossing_day_locality.html)
+[![Speed against initiation time by day](../figures/pipeline/scatter_speed_crossing_day_locality-time_crossing_day_locality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_speed_crossing_day_locality-time_crossing_day_locality.html)
 *The same for daytime crossings.*
 
-[![Speed against initiation time by night](../figures/scatter_speed_crossing_night_locality-time_crossing_night_locality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/scatter_speed_crossing_night_locality-time_crossing_night_locality.html)
+[![Speed against initiation time by night](../figures/pipeline/scatter_speed_crossing_night_locality-time_crossing_night_locality.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/scatter_speed_crossing_night_locality-time_crossing_night_locality.html)
 *The same for night-time crossings.*
 
 </details>
@@ -165,31 +165,31 @@ The figures below come from a run over the **100 cities with the most footage**,
 <details>
 <summary><b>Correlation matrices</b></summary>
 
-[![Correlation matrix, all cities](../figures/correlation_matrix_heatmap_averaged.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/correlation_matrix_heatmap_averaged.html)
+[![Correlation matrix, all cities](../figures/pipeline/correlation_matrix_heatmap_averaged.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/correlation_matrix_heatmap_averaged.html)
 *Spearman correlations between every city variable (crossing counts, detected objects, speed, initiation time and city indicators) over all cities, day and night combined.*
 
-[![Correlation matrix, day](../figures/correlation_matrix_heatmap_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/correlation_matrix_heatmap_day.html)
+[![Correlation matrix, day](../figures/pipeline/correlation_matrix_heatmap_day.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/correlation_matrix_heatmap_day.html)
 *The same for daytime values.*
 
-[![Correlation matrix, night](../figures/correlation_matrix_heatmap_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/correlation_matrix_heatmap_night.html)
+[![Correlation matrix, night](../figures/pipeline/correlation_matrix_heatmap_night.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/correlation_matrix_heatmap_night.html)
 *The same for night-time values.*
 
-[![Correlation matrix, Asia](../figures/correlation_matrix_heatmap_Asia.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/correlation_matrix_heatmap_Asia.html)
+[![Correlation matrix, Asia](../figures/pipeline/correlation_matrix_heatmap_Asia.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/correlation_matrix_heatmap_Asia.html)
 *The same over the cities in Asia.*
 
-[![Correlation matrix, Europe](../figures/correlation_matrix_heatmap_Europe.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/correlation_matrix_heatmap_Europe.html)
+[![Correlation matrix, Europe](../figures/pipeline/correlation_matrix_heatmap_Europe.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/correlation_matrix_heatmap_Europe.html)
 *The same over the cities in Europe.*
 
-[![Correlation matrix, North America](../figures/correlation_matrix_heatmap_North%20America.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/correlation_matrix_heatmap_North%20America.html)
+[![Correlation matrix, North America](../figures/pipeline/correlation_matrix_heatmap_North%20America.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/correlation_matrix_heatmap_North%20America.html)
 *The same over the cities in North America.*
 
-[![Correlation matrix, South America](../figures/correlation_matrix_heatmap_South%20America.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/correlation_matrix_heatmap_South%20America.html)
+[![Correlation matrix, South America](../figures/pipeline/correlation_matrix_heatmap_South%20America.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/correlation_matrix_heatmap_South%20America.html)
 *The same over the cities in South America. Few cities, so read with care.*
 
-[![Correlation matrix, Oceania](../figures/correlation_matrix_heatmap_Oceania.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/correlation_matrix_heatmap_Oceania.html)
+[![Correlation matrix, Oceania](../figures/pipeline/correlation_matrix_heatmap_Oceania.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/correlation_matrix_heatmap_Oceania.html)
 *The same over the cities in Oceania. Few cities, so read with care.*
 
-[![Correlation matrix, Africa](../figures/correlation_matrix_heatmap_Africa.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/correlation_matrix_heatmap_Africa.html)
+[![Correlation matrix, Africa](../figures/pipeline/correlation_matrix_heatmap_Africa.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/pipeline/correlation_matrix_heatmap_Africa.html)
 *The same over the cities in Africa. With only a few cities in Africa, nearly every correlation is ±1 and carries no information.*
 
 </details>

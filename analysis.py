@@ -23,9 +23,9 @@ from typing import Set, Optional, Dict
 import polars as pl
 from tqdm import tqdm
 
-import common
-from custom_logger import CustomLogger
-from logmod import logs
+from utils.core import common
+from utils.core.custom_logger import CustomLogger
+from utils.core.logmod import logs
 from utils.analytics.aggregation import Aggregation
 from utils.analytics.durations import Duration
 from utils.analytics.events import Events

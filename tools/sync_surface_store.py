@@ -4,8 +4,8 @@ Both projects keep their labels in the same format (utils/segmentation/store.py,
 one shared folder on a server. Entries are merged, never overwritten: a segment's entry collects the
 tracks either side has segmented, so neither segments them again.
 
-    python sync_surface_store.py pull --remote "$SHARED" --key ~/.ssh/id_mesh
-    python sync_surface_store.py push --remote "$SHARED" --key ~/.ssh/id_mesh
+    python -m tools.sync_surface_store pull --remote "$SHARED" --key ~/.ssh/id_mesh
+    python -m tools.sync_surface_store push --remote "$SHARED" --key ~/.ssh/id_mesh
 
 with, for the CROWD machines, SHARED=salam@100.80.227.26:/media/salam/crowd-tue-3/pedestrians_in-youtube/seg
 (lin4080's drive, where crowd-jaywalking also syncs).

@@ -20,7 +20,7 @@ import numpy as np
 import polars as pl
 
 import utils.crossing.metrics as crossing_metrics
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 from utils.segmentation.surface import RoadInterval, road_interval
 
 

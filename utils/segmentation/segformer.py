@@ -15,7 +15,7 @@ from typing import Optional, Tuple
 
 import numpy as np
 
-from custom_logger import CustomLogger
+from utils.core.custom_logger import CustomLogger
 
 
 logger = CustomLogger(__name__)

@@ -4,8 +4,8 @@ from moviepy.video.io.VideoFileClip import VideoFileClip
 import cv2
 from typing import Optional, Set
 import pandas as pd
-from custom_logger import CustomLogger
-import common
+from utils.core.custom_logger import CustomLogger
+from utils.core import common
 import subprocess
 import logging
 from tqdm import tqdm
