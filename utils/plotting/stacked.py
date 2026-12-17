@@ -481,7 +481,7 @@ class Stacked:
         # column count rather than the old fixed two-column span.
         FIG_WIDTH = max(1200, min(4200, column_count * 1200))
         # At least TALL_ASPECT times as tall as wide, so the figure fills a
-        # portrait page of the manuscript instead of a square on it.
+        # portrait page instead of a square on it.
         TALL_ASPECT = 1.45
         TALL_FIG_HEIGHT = max(
             500,
@@ -1335,7 +1335,7 @@ class Stacked:
                                       r=right_margin,
                                       t=top_margin,
                                       b=max(bottom_margin, font_size_captions + 30)))
-        # Speed (main text)
+        # Speed
         # fig.add_annotation(
         #     text="0.5",
         #     xref="paper", yref="paper",
@@ -1358,7 +1358,7 @@ class Stacked:
         #     )
         # )
 
-        # Time (main text)
+        # Time
         fig.add_annotation(
             text="2",
             xref="paper", yref="paper",

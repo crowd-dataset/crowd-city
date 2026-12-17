@@ -1,0 +1,56 @@
+{
+ "selection_hours": {
+  "value": 200,
+  "unit": "h",
+  "description": "most footage taken per locality",
+  "source": "setting of the selection of footage; also in footage/selection_draw.json"
+ },
+ "localities_other_vehicles": {
+  "value": 8,
+  "unit": "localities",
+  "description": "listed localities without an analysed segment: filmed only from vehicles other than cars",
+  "source": "check of the 17 listed localities without a segment"
+ },
+ "localities_no_detection_file": {
+  "value": 9,
+  "unit": "localities",
+  "description": "listed localities without an analysed segment: car footage without a detection file when the analysis started",
+  "source": "check of the 17 listed localities without a segment"
+ },
+ "candidate_segments": {
+  "value": 28025,
+  "unit": "segments",
+  "description": "segments with crossing candidates, all parts of the run together",
+  "source": "count of the candidate lists of the run"
+ },
+ "segments_left_out": {
+  "value": 461,
+  "unit": "segments",
+  "description": "segments with candidates left out because processing failed",
+  "source": "the segments are listed in footage/segments_left_out.txt"
+ },
+ "reviewed_videos": {
+  "value": 6,
+  "unit": "videos",
+  "description": "CROWD videos watched in full to check the crossing rule",
+  "source": "hand review of the crossing rule"
+ },
+ "reviewed_counted": {
+  "value": 244,
+  "unit": "crossings",
+  "description": "crossings that the rule counted in these videos",
+  "source": "hand review of the crossing rule"
+ },
+ "reviewed_real": {
+  "value": 244,
+  "unit": "crossings",
+  "description": "of those, real crossings of the road",
+  "source": "hand review of the crossing rule"
+ },
+ "ghsl_match_rule_pct": {
+  "value": 90,
+  "unit": "%",
+  "description": "the GHSL population is the main city size if at least this share of the localities is matched",
+  "source": "rule fixed before the matching was run"
+ }
+}

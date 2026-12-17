@@ -1,0 +1,33 @@
+{
+ "feature_names": [
+  "compensated_robust_speed_proxy_mps",
+  "raw_speed_proxy_mps",
+  "q_speed_proxy_mps",
+  "robust_speed_proxy_mps",
+  "source_relative_log_raw_proxy",
+  "source_relative_log_q_proxy",
+  "source_relative_log_robust_proxy",
+  "source_relative_log_compensated_robust_proxy",
+  "source_compensated_robust_percentile",
+  "q_fit_r2",
+  "duration_seconds",
+  "height_ratio"
+ ],
+ "extra_trees_n_estimators": 80,
+ "variance_expansion_factor": 1.25,
+ "variance_correction_cap_mps": 0.06,
+ "development_tracks": 166,
+ "development_sources": 61,
+ "reliability_gates": {
+  "minimum_duration_seconds": 2.0,
+  "minimum_x_fit_r2": 0.9
+ },
+ "test_tracks": 27,
+ "training_sequences": 798,
+ "crossing_parameters": {
+  "boundary_left": 0.45,
+  "boundary_right": 0.55,
+  "min_crossing_x_range": 0.14
+ },
+ "detector_image_size": 640
+}

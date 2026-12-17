@@ -4,8 +4,8 @@ type: software
 title: "CROWD-city: walking pace in cities worldwide"
 abstract: >-
   Pipeline that detects road crossings in dashcam video and measures walking
-  pace, and the code behind the figures, tables and numbers of the paper
-  "Walking pace barely changes with city size".
+  pace, and the code that compares walking pace with city size and writes all
+  figures, tables and values.
 authors:
   - family-names: Alam
     given-names: Md Shadab

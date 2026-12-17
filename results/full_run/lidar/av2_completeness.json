@@ -1,0 +1,68 @@
+{
+ "listing_logs": 850,
+ "listing_split": {
+  "train": 700,
+  "val": 150
+ },
+ "logs_with_ped3s": 743,
+ "ped3s_tracks": 7279,
+ "r10": {
+  "logs": 743,
+  "prep_done": 743,
+  "track_done": 743,
+  "track_error_files": 0,
+  "frames_csv_eq_meta": 743,
+  "video_frames_eq_frames": 743,
+  "video_frames_ne": [],
+  "audit_frames_eq": 743,
+  "audit_models": {
+   "yolo11x.pt": 743
+  },
+  "audit_ultra": {
+   "8.4.6": 743
+  },
+  "images_missing_total": 0,
+  "frames_total": 116847,
+  "bbox_files": 743,
+  "bbox_window_files": 743,
+  "logs_zero_person_tracks": 119,
+  "person_tracks_total": 3929,
+  "person_tracks_window_total": 3929,
+  "sweeps_eq_frames": 743,
+  "max_cam_lidar_gap_ms": {
+   "median": 10.729785,
+   "max": 3509.63479
+  },
+  "dup_image_logs": 2,
+  "gt_full_files": 743,
+  "gt_window_files": 743,
+  "gt_full_tracks": 9924,
+  "gt_window_tracks": 9924,
+  "gt_full_rows": 686126,
+  "gt_window_rows": 686125,
+  "gt_speed_share_median": 0.9627659574468085
+ },
+ "r20": {
+  "logs": 66,
+  "prep_done": 66,
+  "track_done": 66,
+  "track_error_files": 0,
+  "frames_csv_eq_meta": 66,
+  "video_frames_eq_frames": 66,
+  "video_frames_ne": [],
+  "audit_frames_eq": 66,
+  "audit_models": {
+   "yolo11x.pt": 66
+  },
+  "audit_ultra": {
+   "8.4.6": 66
+  },
+  "images_missing_total": 0,
+  "frames_total": 20684,
+  "bbox_files": 66,
+  "bbox_window_files": 66,
+  "logs_zero_person_tracks": 0,
+  "person_tracks_total": 675,
+  "person_tracks_window_total": 675
+ }
+}

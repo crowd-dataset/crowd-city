@@ -3472,7 +3472,7 @@ def write_figures(
             fig.write_html(
                 str(html_path),
                 include_plotlyjs="cdn",
-                auto_open=True,
+                auto_open=False,
             )
             written.append(str(html_path))
             write_static_formats(
@@ -3503,7 +3503,7 @@ def write_figures(
             fig.write_html(
                 str(html_path),
                 include_plotlyjs="cdn",
-                auto_open=True,
+                auto_open=False,
             )
             written.append(str(html_path))
             write_static_formats(

@@ -483,8 +483,8 @@ class Distributions:
             violinmode='group'  # Group violins side-by-side if multiple categories
         )
 
-        # Display the plot
-        fig.show()
+        # Save the plot; it is not opened in a browser
+        io_class.save_plotly_figure(fig, file_name or f"violin_{name}", save_final=save_final)
 
     def bar(self, df, y: list, y_legend=None, x=None, stacked=False, pretty_text=False, orientation='v',
             xaxis_title=None, yaxis_title=None, show_all_xticks=False, show_all_yticks=False, show_text_labels=False,

@@ -1,0 +1,192 @@
+{
+ "waymo": {
+  "elasticity_n": 193,
+  "elasticity": -0.3551384136818078,
+  "elasticity_ci95": [
+   -0.41556177790189897,
+   -0.2983894562881102
+  ],
+  "sf": {
+   "v1": {
+    "n_pop": 193,
+    "n_valid": 149,
+    "valid_rate": 0.772020725388601,
+    "rho": 0.4590578405573839,
+    "rho_ci": [
+     0.2924383707506001,
+     0.5864458823687745
+    ]
+   },
+   "v2": {
+    "n_pop": 193,
+    "n_valid": 121,
+    "valid_rate": 0.6269430051813472,
+    "rho": 0.5181837419501154,
+    "rho_ci": [
+     0.36330072515677864,
+     0.6571321845218099
+    ]
+   }
+  }
+ },
+ "av2_window": {
+  "funnel": {
+   "picks": 126,
+   "associated": 96,
+   "reliable": 37,
+   "reliable_ref_0.1_3.5": 37,
+   "final_population": 30,
+   "reject_reasons_associated": {
+    "insufficient_scene_motion_references": 36,
+    "horizontal_fit_below_reliable_minimum": 10,
+    "track_too_fragmented": 6,
+    "nonlinear_or_unstable_motion": 3,
+    "duration_below_reliable_minimum": 2,
+    "too_few_rows": 1,
+    "out_of_calibration_distribution": 1
+   },
+   "logs": 24,
+   "cities": {
+    "PIT": 21,
+    "MIA": 7,
+    "WDC": 1,
+    "ATX": 1
+   }
+  },
+  "sf_consistency_with_chain": {
+   "n": 30,
+   "max_abs_cad_diff": 0.030000000000000027,
+   "max_abs_q_diff": 109.03194214526047,
+   "v1_valid_agree": 1.0
+  },
+  "sf": {
+   "v1": {
+    "n_pop": 30,
+    "n_valid": 22,
+    "valid_rate": 0.7333333333333333,
+    "rho": 0.4895315315966171,
+    "rho_ci": [
+     0.04102746449975132,
+     0.7650929630869405
+    ]
+   },
+   "v2": {
+    "n_pop": 30,
+    "n_valid": 21,
+    "valid_rate": 0.7,
+    "rho": 0.47981933532765303,
+    "rho_ci": [
+     0.0012449511090247322,
+     0.7709488160092228
+    ]
+   }
+  },
+  "model_check": {
+   "n": 30,
+   "max_abs_diff_vs_estimate": 1.1102230246251565e-15
+  },
+  "elasticity_n": 30,
+  "elasticity": -0.3944833775507125,
+  "elasticity_ci95": [
+   -0.5144573017754588,
+   -0.25080977979082103
+  ],
+  "regression_elasticity_n_cuboid": 30,
+  "cuboid_height_median": 1.6831765174865723
+ },
+ "av2_full": {
+  "funnel": {
+   "picks": 115,
+   "associated": 87,
+   "reliable": 47,
+   "reliable_ref_0.1_3.5": 46,
+   "final_population": 46,
+   "reject_reasons_associated": {
+    "insufficient_scene_motion_references": 19,
+    "track_too_fragmented": 7,
+    "horizontal_fit_below_reliable_minimum": 7,
+    "duration_below_reliable_minimum": 3,
+    "nonlinear_or_unstable_motion": 2,
+    "too_few_rows": 1,
+    "out_of_calibration_distribution": 1
+   },
+   "logs": 35,
+   "cities": {
+    "PIT": 30,
+    "MIA": 13,
+    "ATX": 2,
+    "WDC": 1
+   }
+  },
+  "sf_consistency_with_chain": {
+   "n": 46,
+   "max_abs_cad_diff": 0.8300000000000003,
+   "max_abs_q_diff": 109.0319421452592,
+   "v1_valid_agree": 1.0
+  },
+  "sf": {
+   "v1": {
+    "n_pop": 46,
+    "n_valid": 27,
+    "valid_rate": 0.5869565217391305,
+    "rho": 0.29772303879768364,
+    "rho_ci": [
+     -0.10354796792101083,
+     0.6141290271093649
+    ]
+   },
+   "v2": {
+    "n_pop": 46,
+    "n_valid": 24,
+    "valid_rate": 0.5217391304347826,
+    "rho": 0.3306475532227696,
+    "rho_ci": [
+     -0.0729269294828814,
+     0.6462679608393375
+    ]
+   }
+  },
+  "model_check": {
+   "n": 46,
+   "max_abs_diff_vs_estimate": 1.1102230246251565e-15
+  },
+  "elasticity_n": 46,
+  "elasticity": -0.40188408942021187,
+  "elasticity_ci95": [
+   -0.5019137288695242,
+   -0.2935138984337079
+  ],
+  "regression_elasticity_n_cuboid": 46,
+  "cuboid_height_median": 1.6842865943908691
+ },
+ "pooled_window": {
+  "sf": {
+   "v1": {
+    "n_pop": 223,
+    "n_valid": 171,
+    "valid_rate": 0.7668161434977578,
+    "rho": 0.4621446289005969,
+    "rho_ci": [
+     0.32039437070277665,
+     0.5845670373636607
+    ]
+   },
+   "v2": {
+    "n_pop": 223,
+    "n_valid": 142,
+    "valid_rate": 0.6367713004484304,
+    "rho": 0.5115219024744804,
+    "rho_ci": [
+     0.3735553431698227,
+     0.6405251725871868
+    ]
+   }
+  },
+  "elasticity_n": 223,
+  "elasticity": -0.3604314581484766,
+  "elasticity_ci95": [
+   -0.41680366422318155,
+   -0.3072507127326677
+  ]
+ }
+}

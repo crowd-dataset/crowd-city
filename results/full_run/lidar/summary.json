@@ -1,0 +1,104 @@
+{
+ "recordings": {
+  "waymo": 75,
+  "av2": 24
+ },
+ "waymo_elasticity": {
+  "n": 121,
+  "recordings": 58,
+  "spearman": 0.5181837419501154,
+  "pearson_log": 0.6078795989246241,
+  "eps_reverse": 3.2697323749016793,
+  "eps_reverse_ci": [
+   2.737065151734378,
+   4.359134298720707
+  ],
+  "slope_lnf_on_lnv": 0.3058354279010587,
+  "slope_lnf_on_lnv_ci": [
+   0.22940334752397018,
+   0.365354850175035
+  ],
+  "eps_direct_attenuated": 1.2082236820134011,
+  "eps_direct_ci": [
+   0.8159692228902568,
+   1.5734733892809407
+  ],
+  "eps_geometric_mean": 1.9876036046460897,
+  "share_boot_slope_fv_le_0": 0.0,
+  "method": "1 / slope of ln(step frequency) on ln(lidar speed), tracks with a valid step frequency; 95 % CI from 2,000 bootstrap resamples of recordings"
+ },
+ "lidar_elasticity": {
+  "n": 142,
+  "n_waymo": 121,
+  "n_av2": 21,
+  "logs": 73,
+  "spearman": 0.5115219024744804,
+  "eps_reverse": 3.400575770077667,
+  "eps_reverse_ci": [
+   2.8407143277839046,
+   4.5346198372765905
+  ],
+  "slope_lnf_on_lnv": 0.2940678483917918,
+  "slope_lnf_on_lnv_ci": [
+   0.22052568981594534,
+   0.35202413592774573
+  ],
+  "eps_direct_attenuated": 1.1886677606189189,
+  "eps_direct_ci": [
+   0.822629249808183,
+   1.545234181691255
+  ],
+  "share_boot_slope_fv_le_0": 0.0,
+  "av2_alone_eps_reverse": 5.196815208618725,
+  "av2_alone_slope_lnf_on_lnv": 0.1924255452342306,
+  "method": "as waymo_elasticity, with the Waymo and the Argoverse 2 tracks pooled; bootstrap over Waymo recordings and Argoverse 2 logs"
+ },
+ "individual_variation": {
+  "sd_pooled": {
+   "value": 0.2946900273711329,
+   "ci95": [
+    0.2524169655267583,
+    0.33668008589402665
+   ]
+  },
+  "sd_within": {
+   "value": 0.23249264110448473,
+   "ci95": [
+    0.1913178582038861,
+    0.2723473962544021
+   ]
+  },
+  "err_share_r2": {
+   "value": 0.6836776254520119,
+   "ci95": [
+    0.5698204165121952,
+    0.7905870540444704
+   ]
+  },
+  "err_share_ad": {
+   "value": 0.6958838506105572,
+   "ci95": [
+    0.5721832735865829,
+    0.8397545968881495
+   ]
+  },
+  "var_err_r2": {
+   "value": 0.02979586505262635,
+   "ci95": [
+    0.02279962629275796,
+    0.037077893303753925
+   ]
+  },
+  "var_model": {
+   "value": 0.043581746635231594,
+   "ci95": [
+    0.03600103531925935,
+    0.05075166351627358
+   ]
+  },
+  "n": 223,
+  "recordings": 99,
+  "recordings_multi": 43,
+  "bootstrap": 2000
+ }
+}

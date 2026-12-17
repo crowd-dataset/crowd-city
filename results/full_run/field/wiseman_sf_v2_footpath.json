@@ -1,0 +1,20 @@
+{
+ "measure": "sf_v2_footpath",
+ "studies": {
+  "Wiseman 2006": 32
+ },
+ "Wiseman 2006": {
+  "n": 29,
+  "rho": 0.2172413793103448,
+  "p_one_sided_positive": 0.12424378781060946,
+  "ci95": [
+   -0.1738351080097602,
+   0.5726346970479463
+  ],
+  "matched_by": {
+   "locality": 27,
+   "none": 3,
+   "country": 2
+  }
+ }
+}

@@ -1,0 +1,39 @@
+measure,spec,n_localities,n_countries,slope_hz,lo,hi,se,pct,pct_lo,pct_hi,country_var_ratio,moves_more_than_se
+crossers,"primary: log10 population, OLS country-clustered",433,109,0.007034,-0.0050444,0.019112,0.0061625,0.37377,-0.26805,1.0156,,
+crossers,within-country (country random intercept),433,109,0.012828,0.0059686,0.019687,0.0034996,0.68164,0.31716,1.0461,1.7398,False
+crossers,inverse-variance weighted,433,109,0.020556,0.011103,0.030009,0.004823,1.0923,0.58999,1.5946,,True
+crossers,threshold 20,544,121,0.0061174,-0.0048851,0.01712,0.0056135,0.3253,-0.25977,0.91036,,False
+crossers,threshold 50,328,98,0.0080707,-0.0040363,0.020178,0.0061771,0.42871,-0.21441,1.0718,,False
+crossers,log10 GDP pc PPP 2021$ (OLS clustered),428,105,0.051898,0.019842,0.083954,0.016355,2.7571,1.0541,4.4601,,
+crossers,"log10 GDP pc PPP, within-country",428,105,0.06979,0.049001,0.090579,0.010607,3.7077,2.6032,4.8121,0.96343,
+crossers,log10 GDP pc current USD (robustness),430,106,0.024162,0.00043206,0.047892,0.012107,1.284,0.022959,2.5449,,
+crossers,population + log10 GDP PPP,428,105,0.0183,0.0065863,0.030015,0.0059766,0.97223,0.34991,1.5946,,True
+crossers,(a) rate class fps<=25,96,52,0.0016927,-0.022075,0.025461,0.012127,0.089527,-1.1675,1.3466,,False
+crossers,(a) rate class fps 26-30,378,103,0.0090118,-0.0038373,0.021861,0.0065557,0.47865,-0.20382,1.1611,,False
+crossers,(a) rate class fps>30,70,28,0.011084,-0.0068561,0.029025,0.0091533,0.59034,-0.36514,1.5458,,False
+crossers,(b) car videos only,433,109,0.007027,-0.0050539,0.019108,0.0061637,0.3734,-0.26855,1.0153,,False
+crossers,(d) without tracks <= 1.35 Hz (octave superset),433,109,0.007034,-0.0050444,0.019112,0.0061625,0.37377,-0.26805,1.0156,,False
+crossers,(e) + night share + upload year,433,109,0.0075887,-0.0046394,0.019817,0.0062389,0.40325,-0.24653,1.053,,False
+crossers,(f) + mean height (mapping avg_height),433,109,0.018612,0.0074669,0.029758,0.0056865,0.98901,0.39677,1.5813,,True
+crossers,(g) without frame-timing and playback-list videos,425,108,0.0075306,-0.0049387,0.02,0.0063619,0.40009,-0.26239,1.0626,,False
+crossers,(c) valid-track share (not Hz) on log10 population,394,118,-0.027516,-0.067539,0.012507,0.02042,-7.4843,-18.37,3.4018,,
+crossers,(h) + locality valid share,433,109,0.018883,0.01212,0.025647,0.0034509,1.0034,0.644,1.3628,,True
+other,"primary: log10 population, OLS country-clustered",183,82,0.011981,-0.0029126,0.026874,0.0075985,0.66927,-0.16271,1.5012,,
+other,within-country (country random intercept),183,82,0.018471,0.0083564,0.028586,0.0051607,1.0319,0.46681,1.5969,1.6096,False
+other,inverse-variance weighted,183,82,0.020023,0.0075583,0.032488,0.0063597,1.1186,0.42223,1.8149,,True
+other,threshold 50,307,103,0.0080985,-0.0021836,0.018381,0.005246,0.45404,-0.12242,1.0305,,False
+other,threshold 200,112,66,0.013086,-0.0033322,0.029504,0.0083765,0.73196,-0.18639,1.6503,,False
+other,log10 GDP pc PPP 2021$ (OLS clustered),180,79,0.050276,0.026962,0.073589,0.011895,2.8073,1.5055,4.1091,,
+other,"log10 GDP pc PPP, within-country",180,79,0.062093,0.041174,0.083013,0.010673,3.4672,2.2991,4.6353,0.7207,
+other,log10 GDP pc current USD (robustness),182,81,0.026507,0.0097452,0.043268,0.0085518,1.4806,0.54435,2.4169,,
+other,population + log10 GDP PPP,180,79,0.018913,0.0046123,0.033214,0.0072964,1.0561,0.25754,1.8546,,False
+other,(a) rate class fps<=25,25,23,0.013878,-0.020119,0.047875,0.017345,0.77232,-1.1196,2.6643,,False
+other,(a) rate class fps 26-30,158,77,0.014114,-0.00090325,0.029131,0.0076618,0.78995,-0.050554,1.6305,,False
+other,(a) rate class fps>30,17,10,0.024535,-0.020103,0.069173,0.022774,1.368,-1.1209,3.8569,,True
+other,(b) car videos only,183,82,0.011988,-0.0028995,0.026876,0.0075959,0.66971,-0.16198,1.5014,,False
+other,(d) without tracks <= 1.35 Hz (octave superset),183,82,0.011981,-0.0029126,0.026874,0.0075985,0.66927,-0.16271,1.5012,,False
+other,(e) + night share + upload year,183,82,0.0090395,-0.0073621,0.025441,0.0083682,0.50498,-0.41127,1.4212,,False
+other,(f) + mean height (mapping avg_height),183,82,0.022478,0.010937,0.034019,0.0058885,1.2557,0.61095,1.9004,,True
+other,(g) without frame-timing and playback-list videos,180,81,0.012094,-0.0034583,0.027647,0.007935,0.67545,-0.19315,1.5441,,False
+other,(c) valid-track share (not Hz) on log10 population,791,145,-0.0040905,-0.0081454,-3.5668e-05,0.0020688,-6.2668,-12.479,-0.054643,,
+other,(h) + locality valid share,183,82,0.022522,0.010648,0.034396,0.0060581,1.2581,0.59482,1.9215,,True

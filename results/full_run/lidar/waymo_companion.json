@@ -1,0 +1,57 @@
+{
+ "boxes": "raw",
+ "tracks": 193,
+ "found_in_joined_boxes": 193,
+ "id_match": {
+  "raw": 193,
+  "joined": 193
+ },
+ "primary": {
+  "accompanied": 31,
+  "alone": 162,
+  "recordings_with_accompanied": 17,
+  "mean_err_accompanied": 0.003885872489379349,
+  "mean_err_alone": -0.03277803546148973,
+  "diff": 0.03666390795086908,
+  "ci95": [
+   -0.04397861811161168,
+   0.1287693176024158
+  ],
+  "ref_speed_accompanied": 1.324206549252305,
+  "ref_speed_alone": 1.4192195387750408,
+  "void": false,
+  "underpowered": false
+ },
+ "strict": {
+  "accompanied": 2,
+  "alone": 191,
+  "recordings_with_accompanied": 2,
+  "mean_err_accompanied": 0.11656381351503176,
+  "mean_err_alone": -0.02839113782523895,
+  "diff": 0.1449549513402707,
+  "ci95": [
+   0.07900765818777883,
+   0.2110400338975158
+  ],
+  "ref_speed_accompanied": 1.1619179951307839,
+  "ref_speed_alone": 1.4064928393618668,
+  "void": true,
+  "underpowered": true
+ },
+ "loose": {
+  "accompanied": 89,
+  "alone": 104,
+  "recordings_with_accompanied": 30,
+  "mean_err_accompanied": -0.004166515240046457,
+  "mean_err_alone": -0.04633422924256195,
+  "diff": 0.04216771400251549,
+  "ci95": [
+   -0.042949314978524854,
+   0.1270045060342051
+  ],
+  "ref_speed_accompanied": 1.3686917779238208,
+  "ref_speed_alone": 1.4341384622419042,
+  "void": false,
+  "underpowered": false
+ }
+}

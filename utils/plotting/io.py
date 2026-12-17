@@ -42,7 +42,7 @@ class IO:
 
         # Save as HTML
         logger.info(f"Saving html file for {filename}.")
-        py.offline.plot(fig, filename=os.path.join(common.output_dir, filename + ".html"))
+        py.offline.plot(fig, filename=os.path.join(common.output_dir, filename + ".html"), auto_open=False)
         # also save the final figure
         if save_final:
             py.offline.plot(fig, filename=os.path.join(output_final, filename + ".html"),  auto_open=False)

@@ -1,0 +1,108 @@
+{
+ "indexed": 1000,
+ "with_segments": 983,
+ "without": [
+  {
+   "id": 47,
+   "locality": "D\u00fcsseldorf",
+   "state": null,
+   "iso3": "DEU"
+  },
+  {
+   "id": 69,
+   "locality": "Frankfurt",
+   "state": null,
+   "iso3": "DEU"
+  },
+  {
+   "id": 92,
+   "locality": "Jilin City",
+   "state": "Jilin",
+   "iso3": "CHN"
+  },
+  {
+   "id": 97,
+   "locality": "Lanzhou",
+   "state": "Gansu",
+   "iso3": "CHN"
+  },
+  {
+   "id": 1213,
+   "locality": "Kenema",
+   "state": null,
+   "iso3": "SLE"
+  },
+  {
+   "id": 1238,
+   "locality": "Waterloo",
+   "state": null,
+   "iso3": "SLE"
+  },
+  {
+   "id": 3029,
+   "locality": "Ben Tre",
+   "state": null,
+   "iso3": "VNM"
+  },
+  {
+   "id": 3964,
+   "locality": "Penza",
+   "state": "Penza oblast",
+   "iso3": "RUS"
+  },
+  {
+   "id": 7285,
+   "locality": "Huludao",
+   "state": "Liaoning",
+   "iso3": "CHN"
+  },
+  {
+   "id": 7288,
+   "locality": "Tangshan",
+   "state": "Hebei",
+   "iso3": "CHN"
+  },
+  {
+   "id": 7290,
+   "locality": "Linyi",
+   "state": "Shandong",
+   "iso3": "CHN"
+  },
+  {
+   "id": 9140,
+   "locality": "Amritsar",
+   "state": "PB",
+   "iso3": "IND"
+  },
+  {
+   "id": 9781,
+   "locality": "Middletown",
+   "state": "NY",
+   "iso3": "USA"
+  },
+  {
+   "id": 9870,
+   "locality": "Columbia",
+   "state": "MD",
+   "iso3": "USA"
+  },
+  {
+   "id": 10321,
+   "locality": "Lutherville",
+   "state": "MD",
+   "iso3": "USA"
+  },
+  {
+   "id": 10322,
+   "locality": "Towson",
+   "state": "MD",
+   "iso3": "USA"
+  },
+  {
+   "id": 10411,
+   "locality": "New Taipei",
+   "state": null,
+   "iso3": "TWN"
+  }
+ ]
+}

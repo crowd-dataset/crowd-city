@@ -393,7 +393,7 @@ WAYMO_CROSSING_SETTINGS: Dict[str, float] = {
     "centre_margin_fraction": 0.05,
 }
 
-# Exact settings used by the CROWD paper/code.  track_buffer is filled from FPS.
+# Exact settings used by the CROWD code.  track_buffer is filled from FPS.
 CROWD_YOLO_MODEL = "yolo11x.pt"
 CROWD_YOLO_CONFIDENCE = 0.0
 # Written beside every tracking CSV so a CSV produced with other settings (for

@@ -1,0 +1,116 @@
+{
+ "reliability_and_checks": {
+  "crossers": {
+   "localities": 512,
+   "localities_split": 508,
+   "split_half_sb_mean": 0.7425389984112747,
+   "split_half_sb_2_5": 0.7001435030744708,
+   "split_half_sb_97_5": 0.7823594557725037,
+   "shares_locality_video_track": {
+    "locality": 0.0872557602417089,
+    "group": 0.07523778876175628,
+    "track": 0.8375064509965348,
+    "total_var": 0.03372982079821503,
+    "converged": true
+   },
+   "shares_locality_segment_track": {
+    "locality": 0.08866224931684996,
+    "group": 0.07865329587057118,
+    "track": 0.8326844548125788,
+    "total_var": 0.033801330457151904,
+    "converged": true
+   },
+   "segment_share_by_vehicle": {
+    "car": {
+     "segments": 21526,
+     "tracks": 174504,
+     "locality": 0.08871482300709381,
+     "group": 0.07865345757440653,
+     "track": 0.8326317194184997
+    }
+   },
+   "vehicle_minus_car_within_locality_hz": {},
+   "segment_cadence_vs_fps_within_locality_hz_per_fps": 0.0001804484065079142,
+   "within_video_cadence_per_box_height": -0.1586153452852953,
+   "within_video_valid_share_per_box_height": -0.10793112159500592,
+   "lowcad_share_by_locality": {
+    "median": 0.0,
+    "p95": 0.0,
+    "overall": 2.865247414114209e-05
+   }
+  },
+  "other": {
+   "localities": 304,
+   "localities_split": 304,
+   "split_half_sb_mean": 0.8658211978112561,
+   "split_half_sb_2_5": 0.8328109696215817,
+   "split_half_sb_97_5": 0.8885102992305102,
+   "shares_locality_video_track": {
+    "locality": 0.0629349296899744,
+    "group": 0.06314479678403079,
+    "track": 0.8739202735259949,
+    "total_var": 0.03935199459439919,
+    "converged": true
+   },
+   "shares_locality_segment_track": {
+    "locality": 0.06339765585549857,
+    "group": 0.06554703727518364,
+    "track": 0.8710553068693178,
+    "total_var": 0.0393744649322284,
+    "converged": true
+   },
+   "segment_share_by_vehicle": {
+    "car": {
+     "segments": 23639,
+     "tracks": 199404,
+     "locality": 0.06338636526827747,
+     "group": 0.06555133002291046,
+     "track": 0.871062304708812
+    }
+   },
+   "vehicle_minus_car_within_locality_hz": {},
+   "segment_cadence_vs_fps_within_locality_hz_per_fps": 0.0004775301220345676,
+   "within_video_cadence_per_box_height": -0.25639436467617455,
+   "within_video_valid_share_per_box_height": 0.3434955613094395,
+   "lowcad_share_by_locality": {
+    "median": 0.0,
+    "p95": 0.0004560226467879156,
+    "overall": 0.00012035685808421971
+   }
+  }
+ },
+ "agreement": {
+  "crossers_vs_footpath": {
+   "n": 302,
+   "pearson": 0.8466837387816714,
+   "spearman": 0.8436366353407249,
+   "mean_diff_hz": 0.09897305986342929
+  },
+  "crossers_vs_box_speed_interim": {
+   "n": 169,
+   "pearson": 0.358706947129352,
+   "spearman": 0.39212371339068175
+  },
+  "other_vs_box_speed_interim": {
+   "n": 162,
+   "pearson": 0.28834081355897145,
+   "spearman": 0.3588103212002918
+  }
+ },
+ "counts": {
+  "crossers": {
+   "localities_included": 512,
+   "countries": 122,
+   "valid_tracks_included": 174505,
+   "grand_mean_hz": 1.8701839638310531,
+   "sd_locality_means_hz": 0.06092073952421534
+  },
+  "other": {
+   "localities_included": 304,
+   "countries": 103,
+   "valid_tracks_included": 199407,
+   "grand_mean_hz": 1.7623551722689126,
+   "sd_locality_means_hz": 0.05396529932678962
+  }
+ }
+}

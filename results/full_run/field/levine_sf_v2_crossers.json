@@ -1,0 +1,51 @@
+{
+ "measure": "sf_v2_crossers",
+ "studies": {
+  "Wiseman 2006": 32,
+  "Levine 1999": 31
+ },
+ "seed_per_test": 20261215,
+ "matching_sha256": "e17fc743ddeeadbf6fadf56e6f2903043e9b4e8cb41323ca3545eae683d98581",
+ "Levine 1999": {
+  "n": 30,
+  "rho": 0.11658694031427061,
+  "p_one_sided_positive": 0.27803609819509023,
+  "ci95": [
+   -0.3097625286464685,
+   0.4969848673674576
+  ],
+  "matched_by": {
+   "locality": 29,
+   "country": 1,
+   "none": 1
+  }
+ },
+ "Wiseman 2006": {
+  "n": 30,
+  "rho": 0.21112347052280311,
+  "p_one_sided_positive": 0.12674366281685917,
+  "ci95": [
+   -0.18951883403543193,
+   0.56068156424581
+  ],
+  "matched_by": {
+   "locality": 28,
+   "country": 2,
+   "none": 2
+  }
+ },
+ "pooled_within_study_ranks": {
+  "n": 60,
+  "rho": 0.16290096079215385,
+  "p_one_sided_positive": 0.10974451277436129,
+  "ci95": [
+   -0.11154458948177658,
+   0.41697314227150434
+  ],
+  "matched_by": {
+   "locality": 57,
+   "country": 3,
+   "none": 3
+  }
+ }
+}

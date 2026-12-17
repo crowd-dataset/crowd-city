@@ -6,9 +6,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE)
 [![Dataset: CROWD](https://img.shields.io/badge/dataset-CROWD-orange)](https://github.com/crowd-dataset/crowd)
 
-Do people walk faster in larger cities? This repository measures walking pace in dashcam video from the [CROWD dataset](https://github.com/crowd-dataset/crowd) and compares it with city size. It holds the pipeline that detects road crossings and measures pace, and the code behind every figure, table and number of the paper *Walking pace barely changes with city size*.
+Do people walk faster in larger cities? This repository measures walking pace in dashcam video from the [CROWD dataset](https://github.com/crowd-dataset/crowd) and compares it with city size. It holds the pipeline that detects road crossings and measures pace, and the analysis that compares pace with city size.
 
-[![Walking pace against city size](figures/paper/fig_city_size.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_city_size.html)
+[![Walking pace against city size](figures/city_size/fig_city_size.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_city_size.html)
 *Walking pace against city size. Dots are localities; the dashed line is the classic relation from the 1970s. **a**, crossing speed; **b**, **c**, step frequency of people crossing and of people on footpaths; **d**, mean pace by class of city size; **e**, measured slopes as a share of the classic relation. Click a figure to open its interactive version.*
 
 **Main findings**
@@ -65,14 +65,21 @@ icacls "$env:LOCALAPPDATA\uv" /grant "$($env:UserName):(OI)(CI)F"
 
 | To | Run | Needs |
 |---|---|---|
-| Draw the figures of the paper | `uv run python -m utils.plotting.paper_figures` | nothing more; the data are in [`paper_data/`](paper_data/README.md) |
-| Calculate the numbers and tables of the paper | `uv run python paper_analysis/run_all.py` | the input files listed in [`paper_analysis/`](paper_analysis/README.md) |
-| Run the pipeline on the footage | `uv run python analysis.py` | `mapping.csv`, the detection files and a `config` file |
+| Run the full analysis: all figures, tables and values | `cp default.config config`, then `uv run python analysis.py` | nothing more (about two minutes); without detection files it uses the [stored results](results/full_run/README.md) of the full run |
+| Analyse footage | the same command | the CROWD detection files, with their folder in `config` |
 | Review crossings by hand | `uv run python -m tools.crossing_review` | access to the video file server |
 
-For the pipeline, copy `default.config` to `config` and set the paths to your data. Every setting is explained in the [configuration guide](docs/configuration.md). Keys for external services go into a file `secret`, formatted like `default.secret`; never commit it.
+`analysis.py` ends with the analysis of walking pace and city size:
 
-`mapping.csv` is a copy of the list in the [CROWD repository](https://github.com/crowd-dataset/crowd) (16 December 2026). The paper used the [version of 28 October 2026](https://github.com/crowd-dataset/crowd/blob/b599b9679e6fcff2bef666e56c102c6210dfc0db/mapping.csv), in which the localities have other `id` numbers.
+- **Log** (terminal and `_logs/`): every table in full, and every value, grouped by topic, with its name, its 95% confidence interval and its source. For each part the log says whether it comes from this run's detections or was read from stored results, and from which file.
+- **`_output/city_size/`**: the same as files: `values.csv`, `tables/` (CSV, text and LaTeX) and `checks.csv`.
+- **`figures/city_size/`**: the figures as HTML, PNG and PDF; the data behind them, with the estimates for every locality with at least 50 tracks, are in [`source_data/`](figures/city_size/source_data/README.md).
+
+With detection files, the run calculates crossing speed, step frequency and companions of every pedestrian and compares them with the stored full run (`_output/city_size/this_run/`). The slopes across cities use the run's own values once it holds all 981 analysed localities, else the stored ones. Results that need the lidar datasets or other sources are always read from the stored results.
+
+To analyse footage, set the paths to your data in `config`. Step frequency and companions also need the timing helper of the CROWD repository: set the environment variable `CROWD_REPO` to a checkout of it. Every setting is explained in the [configuration guide](docs/configuration.md). Keys for external services go into a file `secret`, formatted like `default.secret`; never commit it.
+
+`mapping.csv` is a copy of the list in the [CROWD repository](https://github.com/crowd-dataset/crowd) (16 December 2026). The analysis used the [version of 28 October 2026](https://github.com/crowd-dataset/crowd/blob/b599b9679e6fcff2bef666e56c102c6210dfc0db/mapping.csv), in which the localities have other `id` numbers.
 
 ## Documentation
 
@@ -81,8 +88,8 @@ For the pipeline, copy `default.config` to `config` and set the paths to your da
 | [Configuration](docs/configuration.md) | all settings, choosing cities, road-surface segmentation |
 | [Manual verification of crossings](docs/crossing_review.md) | the review tool, the test videos and the precision of the crossing rule |
 | [Calibration of the speed model](docs/speed_calibration.md) | accuracy against lidar and what was tried |
-| [Numbers and tables of the paper](paper_analysis/README.md) | order of the scripts and the input files |
-| [Data behind the figures](paper_data/README.md) | columns, sources and licences |
+| [Stored results of the full run](results/full_run/README.md) | files, columns, sources and licences |
+| [Programs of the full run](tools/full_run/README.md) | how the stored results were made from the detections, the lidar data and public statistics |
 | [Results for 100 cities](docs/results_100_cities.md) | the pipeline's standard figures from an earlier run |
 
 ![Crossings found by the pipeline](docs/images/crossing_samples_good.jpg)
@@ -92,28 +99,28 @@ For the pipeline, copy `default.config` to `config` and set the paths to your da
 
 Click a figure to open its interactive version.
 
-[![The localities of the dataset](figures/paper/fig_sample.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_sample.html)
+[![The localities of the dataset](figures/city_size/fig_sample.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_sample.html)
 *The localities with footage (**a**), their population (**b**) and the number of tracks per locality (**c**). Filled circles have at least 50 tracks with a crossing speed; open circles have at least 50 tracks with a step frequency only.*
 
-[![Validation of the two measures](figures/paper/fig_validation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_validation.html)
+[![Validation of the two measures](figures/city_size/fig_validation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_validation.html)
 *Model speed against lidar speed (**a**), step frequency against lidar speed (**b**), agreement of the two measures across localities (**c**), and the effects of walking with a companion and of crowding (**d**).*
 
-[![Variation between localities](figures/paper/fig_variation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_variation.html)
+[![Variation between localities](figures/city_size/fig_variation.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_variation.html)
 *Spread of the locality means next to the spread expected from sampling noise alone (**a**), shares of variance (**b**), and reliability of a locality mean against its number of tracks (**c**).*
 
 <details>
 <summary><b>Further figures:</b> pace by class of city size, calibration of the speed model</summary>
 
-[![Pace by class of city size](figures/paper/fig_ed_classes.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_ed_classes.html)
+[![Pace by class of city size](figures/city_size/fig_size_classes.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_size_classes.html)
 *Difference from the overall mean in six classes of urban-centre population, for each measure.*
 
-[![Calibration of the speed model against lidar](figures/paper/fig_ed_calibration.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/paper/fig_ed_calibration.html)
+[![Calibration of the speed model against lidar](figures/city_size/fig_calibration.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_calibration.html)
 *Model estimate against lidar speed on Waymo (**a**), Argoverse 2 (**b**) and both (**c**), with the slope in each speed bin.*
 
 </details>
 
 ### Lidar data in the figures
-Two figures (validation of the two measures, calibration of the speed model) and the `lidar_*` files in `paper_data/` contain values for individual pedestrians from the Waymo Open Dataset and Argoverse 2. Each pedestrian is reduced to two numbers (lidar speed, and the speed or step frequency estimated from the video); there are no images, positions, times or recording identifiers. The MIT License of the code does not cover these values, and they are for non-commercial use only:
+Two figures (validation of the two measures, calibration of the speed model) and the files `speed_*.csv` and `step_frequency_*.csv` in `results/full_run/lidar/` (copied to `figures/city_size/source_data/`) contain values for individual pedestrians from the Waymo Open Dataset and Argoverse 2. Each pedestrian is reduced to two numbers (lidar speed, and the speed or step frequency estimated from the video); there are no images, positions, times or recording identifiers. The MIT License of the code does not cover these values, and they are for non-commercial use only:
 
 - **Waymo Open Dataset:** This dataset was made using the Waymo Open Dataset, provided by Waymo LLC under the Waymo Dataset License Agreement for Non-Commercial Use, available at [waymo.com/open/terms](https://waymo.com/open/terms), and your access and use of such work are governed by the terms and conditions therein.
 - **Argoverse 2:** derived from the Argoverse 2 Sensor Dataset, © 2021 Argo AI, LLC, and shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
@@ -126,10 +133,10 @@ mapping.csv         localities, their footage and indicators
 default.config      template of the settings (default.secret: of the keys)
 utils/              detection, segmentation, speed model and plots
 tools/              separate programs: crossing review, samples, calibration
-reference_data/     small tables on countries
-paper_analysis/     scripts for the numbers and tables of the paper
-paper_data/         data behind the figures of the paper
-figures/            paper/, pipeline/ and speed_calibration/
+                    and, in full_run/, the programs behind the stored results
+reference_data/     small tables on countries, land outlines
+results/full_run/   stored results of the run on all footage
+figures/            city_size/, pipeline/ and speed_calibration/
 docs/               documentation
 tests/              tests (uv run --with pytest python -m pytest tests)
 ```
@@ -171,4 +178,4 @@ Contributions are welcome: open an issue or a pull request. For questions or col
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The data in `paper_data/` have their own terms, listed in its [README](paper_data/README.md#sources-and-licences); see also [Lidar data in the figures](#lidar-data-in-the-figures).
+The code is released under the [MIT License](LICENSE). The data in `results/full_run/` and `figures/city_size/` have their own terms, listed in its [README](results/full_run/README.md#sources-and-licences); see also [Lidar data in the figures](#lidar-data-in-the-figures).

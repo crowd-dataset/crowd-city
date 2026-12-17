@@ -1,0 +1,51 @@
+{
+ "measure": "sf_v2_footpath",
+ "studies": {
+  "Wiseman 2006": 32,
+  "Levine 1999": 31
+ },
+ "seed_per_test": 20261215,
+ "matching_sha256": "e17fc743ddeeadbf6fadf56e6f2903043e9b4e8cb41323ca3545eae683d98581",
+ "Levine 1999": {
+  "n": 30,
+  "rho": 0.31571921432433203,
+  "p_one_sided_positive": 0.04754762261886906,
+  "ci95": [
+   -0.08156700596419385,
+   0.6531303572425732
+  ],
+  "matched_by": {
+   "locality": 29,
+   "country": 1,
+   "none": 1
+  }
+ },
+ "Wiseman 2006": {
+  "n": 29,
+  "rho": 0.2172413793103448,
+  "p_one_sided_positive": 0.12424378781060946,
+  "ci95": [
+   -0.1738351080097602,
+   0.5726346970479463
+  ],
+  "matched_by": {
+   "locality": 27,
+   "none": 3,
+   "country": 2
+  }
+ },
+ "pooled_within_study_ranks": {
+  "n": 59,
+  "rho": 0.26774990139772603,
+  "p_one_sided_positive": 0.020198990050497474,
+  "ci95": [
+   -0.0001923309922244985,
+   0.5075118169112086
+  ],
+  "matched_by": {
+   "locality": 56,
+   "none": 4,
+   "country": 3
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "measure": "P_speed",
+ "studies": {
+  "Wiseman 2006": 32,
+  "Levine 1999": 31
+ },
+ "seed_per_test": 20261215,
+ "matching_sha256": "e17fc743ddeeadbf6fadf56e6f2903043e9b4e8cb41323ca3545eae683d98581",
+ "Levine 1999": {
+  "n": 30,
+  "rho": 0.27611525368322487,
+  "p_one_sided_positive": 0.06679666016699165,
+  "ci95": [
+   -0.10433757533829616,
+   0.6161119325389572
+  ],
+  "matched_by": {
+   "locality": 29,
+   "country": 1,
+   "none": 1
+  }
+ },
+ "Wiseman 2006": {
+  "n": 29,
+  "rho": -0.05763546798029554,
+  "p_one_sided_positive": 0.6221188940552972,
+  "ci95": [
+   -0.4180390897283934,
+   0.31358182564345227
+  ],
+  "matched_by": {
+   "locality": 28,
+   "none": 3,
+   "country": 1
+  }
+ },
+ "pooled_within_study_ranks": {
+  "n": 59,
+  "rho": 0.11788944578022557,
+  "p_one_sided_positive": 0.18899055047247637,
+  "ci95": [
+   -0.14230207548305343,
+   0.36699247913835775
+  ],
+  "matched_by": {
+   "locality": 57,
+   "none": 4,
+   "country": 2
+  }
+ },
+ "levine_gdp_year_used": 1994,
+ "levine_gdp_missing": [
+  "TWN"
+ ],
+ "levine_field_vs_log10_population_mapping": {
+  "n": 31,
+  "rho": -0.1427563269680517,
+  "p_one_sided_positive": 0.7798110094495275,
+  "ci95": [
+   -0.4666262218375491,
+   0.2380970479102355
+  ]
+ },
+ "levine_field_vs_log10_population_ghsl": {
+  "n": 31,
+  "rho": -0.20465772863357695,
+  "p_one_sided_positive": 0.8676066196690165,
+  "ci95": [
+   -0.5469548174218241,
+   0.19899544207556727
+  ]
+ },
+ "levine_field_vs_log10_gdp_ppp": {
+  "n": 30,
+  "rho": 0.562242744607179,
+  "p_one_sided_positive": 0.0006999650017499125,
+  "ci95": [
+   0.22845043488666014,
+   0.8004074494244996
+  ]
+ },
+ "levine_field_vs_log10_gdp_ppp_mean_1992_1995": {
+  "n": 30,
+  "rho": 0.5606852854808434,
+  "p_one_sided_positive": 0.0007999600019999,
+  "ci95": [
+   0.22700928191263037,
+   0.805514104909322
+  ]
+ },
+ "levine_field_speed_mean_sd": [
+  1.3663981401713783,
+  0.14439565611281574
+ ]
+}

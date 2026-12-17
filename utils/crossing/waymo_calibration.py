@@ -1132,7 +1132,7 @@ def _write_waymo_figures(
             violin_figure.write_html(
                 str(html_path),
                 include_plotlyjs="cdn",
-                auto_open=True,
+                auto_open=False,
             )
             written.append(str(html_path.resolve()))
             write_plotly_static_formats(
@@ -1164,7 +1164,7 @@ def _write_waymo_figures(
         figure.write_html(
             str(html_path),
             include_plotlyjs="cdn",
-            auto_open=True,
+            auto_open=False,
         )
         written.append(str(html_path.resolve()))
         write_plotly_static_formats(
@@ -1339,7 +1339,7 @@ def _write_waymo_figures(
                     combined_scatter.write_html(
                         str(combined_scatter_path),
                         include_plotlyjs="cdn",
-                        auto_open=True,
+                        auto_open=False,
                     )
                     written.append(str(combined_scatter_path.resolve()))
                     write_plotly_static_formats(
@@ -1384,7 +1384,7 @@ def _write_waymo_figures(
                 scatter.write_html(
                     str(scatter_path),
                     include_plotlyjs="cdn",
-                    auto_open=True,
+                    auto_open=False,
                 )
                 written.append(str(scatter_path.resolve()))
                 write_plotly_static_formats(
@@ -1417,7 +1417,7 @@ def _write_waymo_figures(
                 residual_figure.write_html(
                     str(residual_html_path),
                     include_plotlyjs="cdn",
-                    auto_open=True,
+                    auto_open=False,
                 )
                 written.append(str(residual_html_path.resolve()))
                 write_plotly_static_formats(
@@ -1446,7 +1446,7 @@ def _write_waymo_figures(
                 histogram_figure.write_html(
                     str(histogram_html_path),
                     include_plotlyjs="cdn",
-                    auto_open=True,
+                    auto_open=False,
                 )
                 written.append(str(histogram_html_path.resolve()))
                 write_plotly_static_formats(

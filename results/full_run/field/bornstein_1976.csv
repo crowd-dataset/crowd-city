@@ -1,0 +1,16 @@
+place,country,population,n,time_s,sd_s,speed_m_per_min
+Brno,Czechoslovakia,341948,20,10.4,1.8,87.9231
+Prague,Czechoslovakia,1092759,20,8.5,1.3,107.5765
+Corte,France,5491,13,15.1,1.8,60.5563
+Bastia,France,49375,26,10.2,1.1,89.6471
+Munich,Germany,1340000,30,8.9,1.3,102.7416
+Psychro,Greece,365,10,18.1,4.1,50.5193
+Itea,Greece,2500,10,22.0,8.6,41.5636
+Iraklion,Greece,78200,20,13.0,2.5,70.3385
+Athens,Greece,867023,20,9.6,1.4,95.2500
+Safed,Israel,14000,20,13.5,2.5,67.7333
+Dimona,Israel,23700,20,15.3,10.6,59.7647
+Netanya,Israel,70700,20,11.6,2.4,78.8276
+Jerusalem,Israel,304500,30,11.3,1.4,80.9204
+New Haven,United States,138000,20,11.4,1.8,80.2105
+Brooklyn,United States,2602000,30,9.9,1.0,92.3636

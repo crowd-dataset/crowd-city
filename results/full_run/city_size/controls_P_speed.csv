@@ -1,0 +1,19 @@
+control,cluster,b,se,lo,hi,n,videos,clusters,p_one_sided,passes,pct_of_mean,real,real_lo,real_hi
+"6a crowding: log10 persons/min, video FE",video,-0.034981,0.013778,-0.061986,-0.007977,11391,975,975,0.0055589,True,-2.6195,-0.067272,-0.1317,-0.0154
+"6a crowding: log10 persons/min, video FE",loc,-0.034981,0.012805,-0.06008,-0.0098833,11391,975,342,0.0031492,True,-2.6195,-0.067272,-0.12773,-0.018836
+"6b companion (primary) vs not, video FE, all P",video,-0.021546,0.0014186,-0.024327,-0.018766,86363,6495,6495,2.1146e-52,True,-1.6135,-0.041435,-0.05774,-0.031187
+"6b companion (primary) vs not, video FE, all P",loc,-0.021546,0.0014202,-0.02433,-0.018763,86363,6495,689,2.7383e-52,True,-1.6135,-0.041435,-0.057781,-0.03114
+"6b companion (strict) vs not, video FE, all P",video,-0.032312,0.0034133,-0.039002,-0.025622,32330,1630,1630,1.4455e-21,True,-2.4197,-0.062139,-0.089493,-0.04442
+"6b companion (strict) vs not, video FE, all P",loc,-0.032312,0.0037375,-0.039638,-0.024987,32330,1630,366,2.6791e-18,True,-2.4197,-0.062139,-0.090324,-0.043797
+"6b companion (loose) vs not, video FE, all P",video,-0.027209,0.0011973,-0.029556,-0.024862,101340,8849,8849,1.2368e-114,True,-2.0375,-0.052325,-0.071896,-0.040068
+"6b companion (loose) vs not, video FE, all P",loc,-0.027209,0.0014375,-0.030026,-0.024391,101340,8849,758,3.3182e-80,True,-2.0375,-0.052325,-0.072226,-0.039806
+"6b companion (primary) vs clearly alone, video FE, all P",video,-0.06901,0.0023251,-0.073567,-0.064453,27929,4388,4388,6.7934e-194,True,-5.1677,-0.13271,-0.18155,-0.10211
+"6b companion (primary) vs not, video FE, joined ids only",video,-0.02067,0.001459,-0.023529,-0.01781,81208,6210,6210,7.3704e-46,True,-1.5478,-0.03975,-0.05557,-0.029739
+"6b companion (primary) vs not, video FE, joined ids only",loc,-0.02067,0.0014801,-0.023571,-0.017769,81208,6210,688,1.2743e-44,True,-1.5478,-0.03975,-0.055659,-0.029685
+"6b companion (strict) vs not, video FE, joined ids only",video,-0.031944,0.0036134,-0.039026,-0.024862,28995,1508,1508,4.771e-19,True,-2.3921,-0.061431,-0.089109,-0.043449
+"6b companion (strict) vs not, video FE, joined ids only",loc,-0.031944,0.0041162,-0.040012,-0.023876,28995,1508,364,4.2313e-15,True,-2.3921,-0.061431,-0.090362,-0.042248
+"6b companion (loose) vs not, video FE, joined ids only",video,-0.026133,0.0012233,-0.028531,-0.023735,95958,8526,8526,1.4907e-101,True,-1.9569,-0.050256,-0.069209,-0.038356
+"6b companion (loose) vs not, video FE, joined ids only",loc,-0.026133,0.001415,-0.028906,-0.02336,95958,8526,757,1.8369e-76,True,-1.9569,-0.050256,-0.069462,-0.038203
+"6b companion (primary) vs clearly alone, video FE, joined ids only",video,-0.068004,0.0024152,-0.072737,-0.06327,26088,4171,4171,9.8446e-175,True,-5.0923,-0.13078,-0.17908,-0.10068
+"6b companion (primary) vs not, LOCALITY FE (after plan), all P",video,-0.025116,0.0014129,-0.027885,-0.022347,118090,17657,17657,5.351e-71,True,-1.8808,-0.0483,-0.066858,-0.036619
+"6a crowding, LOCALITY FE (after plan)",video,-0.015543,0.0028101,-0.021051,-0.010035,118698,18053,18053,1.5909e-08,True,-1.1639,-0.029891,-0.046587,-0.018337

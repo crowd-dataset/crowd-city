@@ -1,0 +1,15 @@
+{
+ "config": {
+  "max_footage_hours_per_city": 200.0,
+  "footage_sampling_seed": 42,
+  "target_crossings_per_city": null,
+  "vehicles_analyse": [
+   0
+  ],
+  "n_cities": 1000
+ },
+ "localities_indexed": 1000,
+ "segments_drawn": 51601,
+ "available_files": 51711,
+ "hours_drawn": 18000.65166666667
+}

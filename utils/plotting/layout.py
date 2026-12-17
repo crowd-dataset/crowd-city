@@ -15,8 +15,8 @@ class Layout:
                 contains:
                     - "color" (str): The hex or named color of the legend symbol.
                     - "name" (str): The display name for the legend item.
-            x_position (float): The horizontal position of the legend in paper coordinates (0 to 1).
-            y_start (float): The vertical starting position of the first legend item in paper coordinates.
+            x_position (float): The horizontal position of the legend in figure coordinates (0 to 1).
+            y_start (float): The vertical starting position of the first legend item in figure coordinates.
             spacing (float, optional): The vertical space between legend items. Defaults to 0.03.
             font_size (int, optional): The font size for legend text. Defaults to 50.
 
@@ -26,10 +26,10 @@ class Layout:
         # Loop through each legend item and add an annotation
         for i, item in enumerate(legend_items):
             fig.add_annotation(
-                x=x_position,  # X position of the annotation (relative to paper coordinates)
+                x=x_position,  # X position of the annotation (relative to the figure)
                 y=y_start - i * spacing,  # Adjust Y position for each item using spacing
-                xref='paper',  # X coordinate is relative to the entire figure (paper)
-                yref='paper',  # Y coordinate is relative to the entire figure (paper)
+                xref='paper',  # X coordinate is relative to the entire figure
+                yref='paper',  # Y coordinate is relative to the entire figure
                 showarrow=False,  # No arrow for the annotation
                 text=f'<span style="color:{item["color"]};">&#9632;</span> {item["name"]}',  # Colored square + name
                 font=dict(size=font_size),  # Font size for the annotation text

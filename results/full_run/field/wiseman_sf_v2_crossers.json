@@ -1,0 +1,20 @@
+{
+ "measure": "sf_v2_crossers",
+ "studies": {
+  "Wiseman 2006": 32
+ },
+ "Wiseman 2006": {
+  "n": 30,
+  "rho": 0.21112347052280311,
+  "p_one_sided_positive": 0.12674366281685917,
+  "ci95": [
+   -0.18951883403543193,
+   0.56068156424581
+  ],
+  "matched_by": {
+   "locality": 28,
+   "country": 2,
+   "none": 2
+  }
+ }
+}

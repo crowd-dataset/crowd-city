@@ -1,0 +1,15 @@
+{
+ "valid": 401432,
+ "octave_values": {
+  "0.0": 401402,
+  "1.0": 30
+ },
+ "halved_valid": 30,
+ "halved_valid_crossers": 5,
+ "halved_valid_selected": 1,
+ "cad_130_valid": 30,
+ "halved_and_130": 30,
+ "rate_eq_stem_valid": 217492,
+ "rate_eq_stem_stems": 19530,
+ "rate_ne_stem_valid": 183940
+}

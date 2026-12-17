@@ -402,12 +402,12 @@ analysis_class = Analysis()
 
 def log_rollups(df_mapping: "pl.DataFrame") -> None:
     """
-    Rollups + logging (paper-aligned) with COUNT-CONSISTENCY fixes.
+    Rollups + logging with COUNT-CONSISTENCY fixes.
 
     Key fixes vs your previous version
     ----------------------------------
     1) "Segment records" now means *segment-level label entries* (time_of_day entries),
-       consistent with the paper definition:
+       one definition for all tables:
           - time_of_day entry [0,1] contributes 2 segment records (Day + Night)
        This makes:
           - Total segment_records == Total time-of-day label entries (the "total_entries" table)
@@ -834,7 +834,7 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
     if n_mismatch_seg > 0:
         logger.warning(
             f"[rollups] {n_mismatch_seg}/{total_rows} rows have segment_records_tod != segment_records_se (both present)."  # noqa: E501
-            "Using time_of_day-derived counts for segment_records to match paper definition.",
+            "Using time_of_day-derived counts for segment_records.",
         )
 
     # =========================================================================
@@ -877,7 +877,7 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
     )
     cont_table = _sort_continent(_vstack_like(cont, cont_total))
 
-    logger.info("\n=== [rollups] A) Continent segment distribution (label-entries; paper) ===")
+    logger.info("\n=== [rollups] A) Continent segment distribution (label-entries) ===")
     logger.info(f"\n{_df_full_str(cont_table)}")
 
     # =========================================================================
@@ -1159,7 +1159,7 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
         logger.info(f"\n{_df_full_str(veh_video_tod)}")
 
         # -----------------------------
-        # C3) Segment-level label-entry distribution (existing paper-aligned table)
+        # C3) Segment-level label-entry distribution
         # -----------------------------
         df_pairs = (
             df_mapping
@@ -1316,7 +1316,7 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
 
         cont_tod_wide_total = _sort_continent(_vstack_like(cont_tod_wide, cont_tod_total))
 
-        cont_tod_paper = (
+        cont_tod_labels = (
             cont_tod_wide_total
             .with_columns(
                 [
@@ -1327,8 +1327,8 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
             .select(["continent", "day_entries", "night_entries", "total_entries"])
         )
 
-        logger.info("\n=== [rollups] D) Continent x time-of-day label entries (paper) ===")
-        logger.info(f"\n{_df_full_str(cont_tod_paper)}")
+        logger.info("\n=== [rollups] D) Continent x time-of-day label entries ===")
+        logger.info(f"\n{_df_full_str(cont_tod_labels)}")
 
         logger.info("\n=== [rollups] D) Continent x time-of-day label entries (raw wide; with pct) ===")
         logger.info(f"\n{_df_full_str(cont_tod_wide_total)}")
@@ -1438,7 +1438,7 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
         daynight_total = pl.DataFrame({"daynight_category": ["Total"], "uploads": [tot_uploads], "pct": [100.0]})
         daynight_global_table = _vstack_like(daynight_global, daynight_total)
 
-        logger.info("\n=== [rollups] E) Upload day/night composition (global; paper) ===")
+        logger.info("\n=== [rollups] E) Upload day/night composition (global) ===")
         logger.info(f"\n{_df_full_str(daynight_global_table)}")
 
     # =========================================================================
@@ -1519,7 +1519,7 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
         )
         cont_daynight_wide_total = _sort_continent(_vstack_like(cont_daynight_wide, cont_dn_total))
 
-        cont_daynight_paper = (
+        cont_daynight_labels = (
             cont_daynight_wide_total
             .with_columns(
                 [
@@ -1532,8 +1532,8 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
             .select(["continent", "day_only", "night_only", "both_day_night", "unknown", "unique_uploads"])
         )
 
-        logger.info("\n=== [rollups] F) Upload day/night composition by continent (canonical; paper) ===")
-        logger.info(f"\n{_df_full_str(cont_daynight_paper)}")
+        logger.info("\n=== [rollups] F) Upload day/night composition by continent (canonical) ===")
+        logger.info(f"\n{_df_full_str(cont_daynight_labels)}")
 
         logger.info("\n=== [rollups] F) Upload day/night composition by continent (raw wide; with pct) ===")
         logger.info(f"\n{_df_full_str(cont_daynight_wide_total)}")
@@ -1548,7 +1548,7 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
             logger.info(f"[rollups] Canonical by-continent totals match global unique videos {total_unique_global}.")
 
     # =========================================================================
-    # G) Vehicle types per continent summary (paper table) + per-continent x time-of-day pairs
+    # G) Vehicle types per continent summary + per-continent x time-of-day pairs
     # =========================================================================
     if {"continent", "vehicle_type", "time_of_day"} <= set(df_mapping.columns):
 
@@ -1651,16 +1651,16 @@ def log_rollups(df_mapping: "pl.DataFrame") -> None:
             )
         )
 
-        vehicle_types_paper = (
+        vehicle_types_labels = (
             vehicle_types_continent
             .select(["continent", "unique_vehicle_types", "day_only_types",
                      "night_only_types", "both_day_night_types"])
             .rename({"both_day_night_types": "types_in_both_day_night"})
         )
-        vehicle_types_paper = _sort_continent(vehicle_types_paper)
+        vehicle_types_labels = _sort_continent(vehicle_types_labels)
 
-        logger.info("\n=== [rollups] G) Vehicle types per continent (paper) ===")
-        logger.info(f"\n{_df_full_str(vehicle_types_paper)}")
+        logger.info("\n=== [rollups] G) Vehicle types per continent ===")
+        logger.info(f"\n{_df_full_str(vehicle_types_labels)}")
 
         cont_veh_tod = (
             df_cont_veh_pairs
@@ -2964,9 +2964,90 @@ def _prepare_waymo_tuned_parameters() -> Dict[str, object]:
     return tuned_crossing_parameters()
 
 
+def _record_run(tasks: list, df_mapping: pl.DataFrame, box_rule: dict, counted: dict, crossing_rule: str) -> None:
+    """Keep the analysed segments and their crossings for the last stage (_report_city_size)."""
+    from utils.city_size import this_run
+
+    places = {int(row[0]): row[1:] for row in df_mapping.select(["id", "locality", "state", "iso3"]).iter_rows()}
+    counted_ids = {stem: list((found or {}).get("ids") or []) for stem, found in counted.items()}
+    this_run.record(
+        [task for task in tasks if str(task["filename_no_ext"]) in counted],
+        places,
+        box_rule,
+        counted_ids if crossing_rule == "road_crossing" else {},
+        counted_ids,
+    )
+
+
+def _missing_detections() -> Optional[str]:
+    """What is missing when there is nothing to analyse: no detection files, none to fetch, no cached results."""
+    if os.path.exists(file_results) or remote_detections.enabled():
+        return None
+    folders = [os.path.join(root, DETECTION_FOLDER) for root in configured_parquet_roots()]
+    for folder in folders:
+        if os.path.isdir(folder) and analytics_IO.parquet_detection_files(folder):
+            return None
+    if common.get_configs("sync_parquet_on_start"):          # CSV files are converted at the start of the run
+        for root in common.get_configs("data"):
+            folder = os.path.join(root, DETECTION_FOLDER)
+            if os.path.isdir(folder) and any(name.endswith(".csv") for name in os.listdir(folder)):
+                return None
+    return (
+        f"No detection files in {', '.join(folders) or 'parquet_data of config (empty)'} and no cached results in "
+        f"{file_results}. Set parquet_data (or data, with sync_parquet_on_start) in config to the folder with the "
+        "CROWD detections to analyse them."
+    )
+
+
+def _report_city_size(persons_per_minute: Optional[dict] = None, detections: bool = True) -> None:
+    """Last stage: the tables, values and figures on walking pace and city size (utils/city_size/report.py).
+
+    They come from this run's detections where these hold every locality, else from the stored results of the full
+    run in results/full_run/; the log says which for every part.
+    """
+    from utils.city_size import report, this_run
+
+    def log(message: object) -> None:
+        logger.info("{}", message)
+
+    run_tables = None
+    speeds = os.path.join(
+        os.environ.get("CROWD_SPEED_REPORT_OUTPUT", os.path.join(common.output_dir, "crossing_speed")),
+        "crowd_crossing_speed_tracks.csv",
+    )
+    if detections and (this_run.FOLDER / "run.json").exists() and os.path.exists(speeds):
+        try:
+            per_segment = {
+                stem: value
+                for segments in (persons_per_minute or {}).values()
+                if isinstance(segments, dict)
+                for stem, value in segments.items()
+            }
+            run_tables = this_run.build(report.Tables(log=log), speeds, per_segment, log=log)
+        except Exception as error:
+            logger.error("The step frequency and companions of this run could not be calculated: {!r}", error)
+    else:
+        log("No crossings of this run for the city-size analysis: it reads the stored results of the full run.")
+    try:
+        report.run(run_tables, log=log)
+    except Exception as error:
+        if run_tables is None:
+            raise
+        logger.error("The analysis from this run's tables failed ({!r}); using the stored results.", error)
+        report.run(None, log=log)
+
+
 # Execute analysis
 if __name__ == "__main__":
     logger.info("Analysis started.")
+
+    missing_detections = _missing_detections()
+    if missing_detections:
+        logger.warning("{}", missing_detections)
+        logger.info("The maps and figures of the detections are left out.")
+        _report_city_size(detections=False)
+        logger.info("Analysis complete.")
+        sys.exit(0)
 
     parquet_summary = sync_detection_parquet_store()
     logger.info(
@@ -2977,7 +3058,12 @@ if __name__ == "__main__":
         f"{parquet_summary.get('skipped_empty', 0)} empty CSV file(s) skipped."
     )
 
-    waymo_crossing_parameters = _prepare_waymo_tuned_parameters()
+    try:
+        waymo_crossing_parameters = _prepare_waymo_tuned_parameters()
+    except SystemExit:
+        _report_city_size(detections=False)     # needs no speed model: stored results
+        logger.error("The detections were not analysed: no speed model is available (see the errors above).")
+        raise
     crossing_rule = _crossing_rule()
     logger.info(f"Crossing rule: {crossing_rule}.")
     city_limit = _normalise_city_limit(common.get_configs("n_cities"))
@@ -4098,6 +4184,7 @@ if __name__ == "__main__":
                     prepare=remote_detections.fetch_tasks if remote_detections.enabled() else None,
                 )
 
+        box_rule_ids = {stem: list(found["ids"] or []) for stem, found in pedestrian_crossing_count.items()}
         if crossing_rule == "road_crossing":
             segmentation_pass.check_failure_share(*road_failures)
             all_speed, all_time = _apply_road_crossing_rule(
@@ -4109,6 +4196,8 @@ if __name__ == "__main__":
                 data,
                 aggregate_by_locality,
             )
+
+        _record_run(csv_tasks, df_mapping, box_rule_ids, pedestrian_crossing_count, crossing_rule)
 
         if target_crossings is not None:
             # From here on every count is taken over the footage processed.
@@ -4208,6 +4297,7 @@ if __name__ == "__main__":
         # Kill the program if there is no data to analyse
         if len(avg_time_locality) == 0 or len(avg_speed_locality) == 0:
             logger.error("No speed and time data to analyse.")
+            _report_city_size(detections=False)
             exit()
 
         # ------------------------------------------------------------------
@@ -5982,7 +6072,7 @@ if __name__ == "__main__":
                        df_cities=df_mapping.to_pandas(),
                        show_images=True,
                        hover_data=hover_data,
-                       save_file=False,
+                       save_file=True,
                        save_final=False,
                        file_name="map_screenshots",
                        show_colorbar=True,
@@ -6843,14 +6933,7 @@ if __name__ == "__main__":
                     f"total_time: {min_row['total_time']}, "
                     f"total_videos: {min_row['total_videos']}"
                 )
-        # The figures of the paper, from the tables in paper_data/ (not from this
-        # run's results, which depend on the cities chosen in the config).
-        try:
-            from utils.plotting.paper_figures import write_paper_figures
 
-            written = write_paper_figures()
-            logger.info(f"Wrote {len(written)} files with the figures of the paper.")
-        except Exception as error:
-            logger.warning(f"The figures of the paper could not be written: {error}")
+    _report_city_size(person_locality)
 
-        logger.info("Analysis complete.")
+    logger.info("Analysis complete.")

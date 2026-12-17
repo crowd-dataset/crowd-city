@@ -1,0 +1,20 @@
+row,x,n_localities,n_countries,note,slope,se,lo,hi,upper95_one_sided,mde80,pct_of_mean_per_tenfold,n_crossings,countries_with_2plus,localities_in_those,first_stage_F_iid,corr_x_z
+"R0 reproduction, mapping",lpop_map,442,123,,0.00070143,0.0049579,-0.0090161,0.010419,0.0088572,0.013882,0.039816,,,,,
+"R0 reproduction, GHSL",lpop_ghsl,412,120,,-0.010042,0.0060298,-0.021861,0.0017763,-0.00012309,0.016884,-0.56995,,,,,
+"R1 primary: GHSL, >= 50, OLS clustered",lpop_ghsl,412,120,,-0.010042,0.0060298,-0.021861,0.0017763,-0.00012309,0.016884,-0.56995,,,,,
+"R2 crossing level, mixed (country, locality, video)",lpop_ghsl,412,120,"{""var_track"": 0.034407, ""var_video"": 0.002391, ""var_locality"": 0.000486, ""var_country"": 0.001941, ""bfgs_flag"": false, ""max_abs_grad"": 0.011823, ""b_lbfgs"": 0.004633, ""min_eig_hessian"": 37.037403, ""videos"": 21402}",0.0041973,0.0028195,-0.0013289,0.0097236,0.0088354,0.0078946,0.23822,1.8774e+05,,,,
+R3 threshold 30,lpop_ghsl,533,129,,-0.0098961,0.0054301,-0.020539,0.00074703,-0.00096347,0.015204,-0.5612,,,,,
+R4 threshold 100,lpop_ghsl,280,98,,-0.0092112,0.007365,-0.023647,0.0052242,0.0029043,0.020622,-0.52274,,,,,
+R5 within country (country fixed effects),lpop_ghsl,412,120,,0.0080094,0.0047589,-0.001318,0.017337,0.015838,0.013325,0.45458,,64,356,,
+R6 mapping population (own sample),lpop_map,442,123,,0.00070143,0.0049579,-0.0090161,0.010419,0.0088572,0.013882,0.039816,,,,,
+R6b mapping population (R1 sample),lpop_map,412,120,,-0.0020045,0.0055476,-0.012878,0.0088688,0.0071213,0.015533,-0.11377,,,,,
+R7 GHSL density (per km2),ldens_ghsl,412,120,,-0.04555,0.013133,-0.071289,-0.01981,-0.023946,0.036771,-2.5852,,,,,
+R8 GHSL without suburbs,lpop_ghsl,382,118,30 suburbs left out,-0.012403,0.0063989,-0.024945,0.00013882,-0.0018768,0.017917,-0.70357,,,,,
+IV: lpop_ghsl instrumented by lpop_map,lpop_ghsl,412,120,,-0.002212,,-0.014225,0.0097085,0.0079067,,-0.12554,,,,754.97,0.80502
+IV: lpop_map instrumented by lpop_ghsl,lpop_map,412,120,,-0.014042,,-0.032492,0.0015571,-0.0011136,,-0.79697,,,,754.97,0.80502
+"A1 within country, mapping population (after plan)",lpop_map,442,123,,0.013781,0.0033148,0.0072844,0.020279,0.019234,0.0092816,0.78228,,64,383,,
+"A1b within country, mapping, R1 sample (after plan)",lpop_map,412,120,,0.010596,0.0048139,0.0011603,0.020031,0.018515,0.013479,0.60137,,64,356,,
+"A2 between countries, country means, lpop_ghsl (R1 sample) (after plan)",lpop_ghsl,120,120,,-0.028841,0.0081729,-0.04486,-0.012822,-0.015396,0.022884,-1.6461,,,,,
+"A2 between countries, country means, lpop_map (own) (after plan)",lpop_map,123,123,,-0.0044618,0.0084332,-0.020991,0.012067,0.0094108,0.023613,-0.25479,,,,,
+"A2 between countries, country means, lpop_map (R1 sample) (after plan)",lpop_map,120,120,,-0.0092603,0.0090218,-0.026943,0.0084224,0.0055805,0.025261,-0.52853,,,,,
+A3 log10 GHSL - log10 mapping (after plan),ldiff,412,120,,-0.023574,0.013052,-0.049156,0.0020087,-0.0021027,0.036546,-1.3379,,,,,

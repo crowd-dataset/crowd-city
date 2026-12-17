@@ -1,0 +1,18 @@
+{
+ "files_done": 51645,
+ "errors": 0,
+ "redo_left_out": 69,
+ "not_in_checkpoint": 745,
+ "tracks": 2768386,
+ "crossers": 371906,
+ "crossers_valid": 235949,
+ "walkers_ge3s": 2396480,
+ "walkers_valid": 753177,
+ "rate_source_stem_files": 15824,
+ "id_bounds_match": [
+  250859,
+  282980
+ ],
+ "cpu_hours": 5.602551111111111,
+ "localities": 981
+}

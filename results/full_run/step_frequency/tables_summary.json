@@ -1,0 +1,20 @@
+{
+ "v1r": {
+  "tracks_in_population": 2768386,
+  "valid": 989326,
+  "valid_crossers": 235975,
+  "valid_footpath": 753351
+ },
+ "v2": {
+  "tracks_in_population": 2165705,
+  "valid": 401432,
+  "valid_crossers": 180087,
+  "valid_footpath": 221345
+ },
+ "strict": {
+  "tracks_in_population": 2165705,
+  "valid": 248351,
+  "valid_crossers": 136497,
+  "valid_footpath": 111854
+ }
+}

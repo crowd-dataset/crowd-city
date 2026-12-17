@@ -1522,7 +1522,7 @@ class Maps:
                 resolution=50
             ),
             margin=dict(l=0, r=0, t=0, b=0),  # Remove the margins
-            paper_bgcolor='rgb(173, 216, 230)'  # Set the paper background to match the ocean color
+            paper_bgcolor='rgb(173, 216, 230)'  # Set the background to match the ocean color
         )
 
         # Process each locality and its corresponding country

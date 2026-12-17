@@ -1,0 +1,4 @@
+control,cluster,b,se,lo,hi,n,videos,clusters,p_one_sided,passes,pct_of_mean
+"6a crowding: log10 persons/min, video FE",video,-0.026931,0.015203,-0.056728,0.0028668,15388,770,770,0.038245,True,-1.5238
+"6a crowding: log10 persons/min, video FE",loc,-0.026931,0.015581,-0.057469,0.0036079,15388,770,295,0.041955,True,-1.5238
+"6a crowding, LOCALITY FE (after plan)",video,-0.035338,0.0029777,-0.041174,-0.029501,172605,15567,15567,8.7444e-33,True,-1.9995

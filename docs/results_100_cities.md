@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-An earlier run of the pipeline, with its standard figures. The results of the paper, from a much larger sample, are in the [README](../README.md#figures). Every figure is clickable and opens its interactive version.
+An earlier run of the pipeline, with its standard figures. The main results, from a much larger sample, are in the [README](../README.md#figures). Every figure is clickable and opens its interactive version.
 
 ![Cities in the run](images/cities_world_map.png)
 *Cities in the run (red dots) and the countries they are in.*

@@ -13,12 +13,6 @@ data_country/
 data-bkp/
 source_videos/
 saved_snaps
-paper
-
-# Inputs and results of the paper's calculations
-paper_analysis/inputs/
-paper_analysis/output/
-paper_analysis/run/
 
 # Model files
 yolov8x.pt

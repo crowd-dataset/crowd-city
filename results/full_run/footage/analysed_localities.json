@@ -1,0 +1,4919 @@
+{
+ "places": {
+  "1": [
+   "Toronto",
+   "ON",
+   "CAN"
+  ],
+  "2": [
+   "Jakarta",
+   null,
+   "IDN"
+  ],
+  "3": [
+   "Manila",
+   "Metro Manila",
+   "PHL"
+  ],
+  "4": [
+   "Sydney",
+   "NSW",
+   "AUS"
+  ],
+  "5": [
+   "Melbourne",
+   "VIC",
+   "AUS"
+  ],
+  "1793": [
+   "Perth",
+   "WA",
+   "AUS"
+  ],
+  "7": [
+   "Brisbane",
+   "QLD",
+   "AUS"
+  ],
+  "1794": [
+   "Darwin",
+   "NT",
+   "AUS"
+  ],
+  "9": [
+   "Milan",
+   null,
+   "ITA"
+  ],
+  "10": [
+   "Kuala Lumpur",
+   "KUL",
+   "MYS"
+  ],
+  "11": [
+   "Chicago",
+   "IL",
+   "USA"
+  ],
+  "12": [
+   "Las Vegas",
+   "NV",
+   "USA"
+  ],
+  "13": [
+   "Los Angeles",
+   "CA",
+   "USA"
+  ],
+  "14": [
+   "New York",
+   "NY",
+   "USA"
+  ],
+  "15": [
+   "Damascus",
+   null,
+   "SYR"
+  ],
+  "2571": [
+   "Sylhet",
+   null,
+   "BGD"
+  ],
+  "17": [
+   "Moscow",
+   "Moscow",
+   "RUS"
+  ],
+  "18": [
+   "Seoul",
+   null,
+   "KOR"
+  ],
+  "19": [
+   "Tokyo",
+   "Tokyo",
+   "JPN"
+  ],
+  "527": [
+   "Ulaanbaatar",
+   null,
+   "MNG"
+  ],
+  "21": [
+   "Mumbai",
+   "MH",
+   "IND"
+  ],
+  "1046": [
+   "Addis Ababa",
+   null,
+   "ETH"
+  ],
+  "22": [
+   "Buenos Aires",
+   "CABA",
+   "ARG"
+  ],
+  "24": [
+   "Auckland",
+   null,
+   "NZL"
+  ],
+  "25": [
+   "Barcelona",
+   null,
+   "ESP"
+  ],
+  "2584": [
+   "Gamagori",
+   "Aichi",
+   "JPN"
+  ],
+  "26": [
+   "Vienna",
+   null,
+   "AUT"
+  ],
+  "259": [
+   "Valencia",
+   null,
+   "ESP"
+  ],
+  "1556": [
+   "New Orleans",
+   "LA",
+   "USA"
+  ],
+  "3870": [
+   "Goi\u00e2nia",
+   "GO",
+   "BRA"
+  ],
+  "32": [
+   "Dubai",
+   null,
+   "ARE"
+  ],
+  "34": [
+   "Cairo",
+   null,
+   "EGY"
+  ],
+  "35": [
+   "London",
+   null,
+   "GBR"
+  ],
+  "36": [
+   "K\u00f8benhavn",
+   null,
+   "DNK"
+  ],
+  "37": [
+   "Hong Kong",
+   null,
+   "HKG"
+  ],
+  "38": [
+   "Bangkok",
+   null,
+   "THA"
+  ],
+  "39": [
+   "Singapore",
+   null,
+   "SGP"
+  ],
+  "40": [
+   "Taipei",
+   null,
+   "TWN"
+  ],
+  "41": [
+   "Sao Paulo",
+   "SP",
+   "BRA"
+  ],
+  "42": [
+   "Rio de Janeiro",
+   "RJ",
+   "BRA"
+  ],
+  "43": [
+   "Paris",
+   null,
+   "FRA"
+  ],
+  "44": [
+   "Shanghai",
+   "Shanghai",
+   "CHN"
+  ],
+  "1325": [
+   "Eindhoven",
+   null,
+   "NLD"
+  ],
+  "46": [
+   "Istanbul",
+   null,
+   "TUR"
+  ],
+  "517": [
+   "Sihanoukville",
+   null,
+   "KHM"
+  ],
+  "48": [
+   "Helsinki",
+   null,
+   "FIN"
+  ],
+  "3634": [
+   "Cotabato",
+   "Maguindanao del Norte",
+   "PHL"
+  ],
+  "51": [
+   "Nairobi",
+   null,
+   "KEN"
+  ],
+  "52": [
+   "Bucharest",
+   null,
+   "ROU"
+  ],
+  "54": [
+   "Sofia",
+   null,
+   "BGR"
+  ],
+  "57": [
+   "Colombo",
+   null,
+   "LKA"
+  ],
+  "58": [
+   "Kyiv",
+   "Kyiv",
+   "UKR"
+  ],
+  "59": [
+   "Warsaw",
+   null,
+   "POL"
+  ],
+  "60": [
+   "Oslo",
+   null,
+   "NOR"
+  ],
+  "63": [
+   "Cape Town",
+   null,
+   "ZAF"
+  ],
+  "64": [
+   "Mexico City",
+   "CDMX",
+   "MEX"
+  ],
+  "65": [
+   "Minsk",
+   null,
+   "BLR"
+  ],
+  "1600": [
+   "Phoenix",
+   "AZ",
+   "USA"
+  ],
+  "67": [
+   "Miami",
+   "FL",
+   "USA"
+  ],
+  "68": [
+   "Seattle",
+   "WA",
+   "USA"
+  ],
+  "1285": [
+   "Serrekunda",
+   null,
+   "GMB"
+  ],
+  "70": [
+   "Dublin",
+   null,
+   "IRL"
+  ],
+  "71": [
+   "Portland",
+   "OR",
+   "USA"
+  ],
+  "3656": [
+   "Kolkata",
+   "WB",
+   "IND"
+  ],
+  "73": [
+   "Philadelphia",
+   "PA",
+   "USA"
+  ],
+  "74": [
+   "Boston",
+   "MA",
+   "USA"
+  ],
+  "325": [
+   "Tyumen",
+   "Tyumen oblast",
+   "RUS"
+  ],
+  "2303": [
+   "Marseille",
+   null,
+   "FRA"
+  ],
+  "77": [
+   "Vancouver",
+   "BC",
+   "CAN"
+  ],
+  "79": [
+   "Houston",
+   "TX",
+   "USA"
+  ],
+  "2384": [
+   "Ankara",
+   null,
+   "TUR"
+  ],
+  "8768": [
+   "Syktyvkar",
+   "Komi republic",
+   "RUS"
+  ],
+  "342": [
+   "Saint Petersburg",
+   "Saint Petersburg",
+   "RUS"
+  ],
+  "3414": [
+   "Cabuyao",
+   "Laguna",
+   "PHL"
+  ],
+  "343": [
+   "Saratov",
+   "Saratov oblast",
+   "RUS"
+  ],
+  "89": [
+   "Chengdu",
+   "Sichuan",
+   "CHN"
+  ],
+  "273": [
+   "Lviv",
+   "Lviv oblast",
+   "UKR"
+  ],
+  "8799": [
+   "Sanandaj",
+   null,
+   "IRN"
+  ],
+  "2656": [
+   "Kyoto",
+   "Ky\u014dto",
+   "JPN"
+  ],
+  "20": [
+   "Dhaka",
+   null,
+   "BGD"
+  ],
+  "107": [
+   "Beijing",
+   "Beijing",
+   "CHN"
+  ],
+  "2670": [
+   "Bern",
+   "BE",
+   "CHE"
+  ],
+  "113": [
+   "Guangzhou",
+   "Guangdong",
+   "CHN"
+  ],
+  "3186": [
+   "Bogor",
+   null,
+   "IDN"
+  ],
+  "116": [
+   "San Francisco",
+   "CA",
+   "USA"
+  ],
+  "2420": [
+   "Amman",
+   null,
+   "JOR"
+  ],
+  "1346": [
+   "Annaba",
+   null,
+   "DZA"
+  ],
+  "122": [
+   "Ottawa",
+   "ON",
+   "CAN"
+  ],
+  "124": [
+   "Montreal",
+   "QC",
+   "CAN"
+  ],
+  "129": [
+   "San Diego",
+   "CA",
+   "USA"
+  ],
+  "131": [
+   "San Jose",
+   "CA",
+   "USA"
+  ],
+  "133": [
+   "Nashville",
+   "TN",
+   "USA"
+  ],
+  "136": [
+   "Sacramento",
+   "CA",
+   "USA"
+  ],
+  "138": [
+   "Atlanta",
+   "GA",
+   "USA"
+  ],
+  "139": [
+   "Dallas",
+   "TX",
+   "USA"
+  ],
+  "2700": [
+   "Busan",
+   null,
+   "KOR"
+  ],
+  "140": [
+   "Denver",
+   "CO",
+   "USA"
+  ],
+  "142": [
+   "Washington",
+   "DC",
+   "USA"
+  ],
+  "2447": [
+   "Townsville",
+   "QLD",
+   "AUS"
+  ],
+  "3216": [
+   "Yogyakarta",
+   null,
+   "IDN"
+  ],
+  "145": [
+   "Baltimore",
+   "MD",
+   "USA"
+  ],
+  "146": [
+   "Stockholm",
+   null,
+   "SWE"
+  ],
+  "147": [
+   "Amsterdam",
+   null,
+   "NLD"
+  ],
+  "148": [
+   "Yangon",
+   null,
+   "MMR"
+  ],
+  "143": [
+   "Pittsburgh",
+   "PA",
+   "USA"
+  ],
+  "2452": [
+   "Graz",
+   null,
+   "AUT"
+  ],
+  "159": [
+   "Porto",
+   null,
+   "PRT"
+  ],
+  "163": [
+   "Prague",
+   null,
+   "CZE"
+  ],
+  "4358": [
+   "Catania",
+   null,
+   "ITA"
+  ],
+  "1706": [
+   "Calgary",
+   "AB",
+   "CAN"
+  ],
+  "2986": [
+   "Hanoi",
+   null,
+   "VNM"
+  ],
+  "171": [
+   "Skopje",
+   null,
+   "MKD"
+  ],
+  "177": [
+   "Budapest",
+   null,
+   "HUN"
+  ],
+  "1201": [
+   "Monrovia",
+   null,
+   "LBR"
+  ],
+  "181": [
+   "M\u00fcnchen",
+   null,
+   "DEU"
+  ],
+  "1980": [
+   "G\u00f6teborg",
+   null,
+   "SWE"
+  ],
+  "190": [
+   "Toulouse",
+   null,
+   "FRA"
+  ],
+  "1471": [
+   "Doha",
+   null,
+   "QAT"
+  ],
+  "1472": [
+   "Charleston",
+   "SC",
+   "USA"
+  ],
+  "195": [
+   "Berlin",
+   null,
+   "DEU"
+  ],
+  "1480": [
+   "Detroit",
+   "MI",
+   "USA"
+  ],
+  "2511": [
+   "Shenzhen",
+   "Guangdong",
+   "CHN"
+  ],
+  "208": [
+   "Tallinn",
+   null,
+   "EST"
+  ],
+  "2261": [
+   "Den Haag",
+   null,
+   "NLD"
+  ],
+  "485": [
+   "Donetsk",
+   "Donetsk oblast",
+   "UKR"
+  ],
+  "234": [
+   "Aleppo",
+   null,
+   "SYR"
+  ],
+  "249": [
+   "Denpasar",
+   null,
+   "IDN"
+  ],
+  "509": [
+   "Karachi",
+   "SD",
+   "PAK"
+  ],
+  "254": [
+   "Sarajevo",
+   null,
+   "BIH"
+  ],
+  "511": [
+   "Phnom Penh",
+   null,
+   "KHM"
+  ],
+  "4096": [
+   "Le Havre",
+   null,
+   "FRA"
+  ],
+  "8192": [
+   "Gainesville",
+   "FL",
+   "USA"
+  ],
+  "4100": [
+   "Perpignan",
+   null,
+   "FRA"
+  ],
+  "6": [
+   "Cincinnati",
+   "OH",
+   "USA"
+  ],
+  "8": [
+   "Monaco",
+   null,
+   "MCO"
+  ],
+  "16": [
+   "Luanda",
+   null,
+   "AGO"
+  ],
+  "4113": [
+   "Nimes",
+   null,
+   "FRA"
+  ],
+  "6161": [
+   "Boulder",
+   "CO",
+   "USA"
+  ],
+  "4115": [
+   "Argel\u00e8s-sur-Mer",
+   null,
+   "FRA"
+  ],
+  "4117": [
+   "Leucate",
+   null,
+   "FRA"
+  ],
+  "4118": [
+   "Valence",
+   null,
+   "FRA"
+  ],
+  "23": [
+   "Delhi",
+   "DL",
+   "IND"
+  ],
+  "2066": [
+   "Turku",
+   null,
+   "FIN"
+  ],
+  "4121": [
+   "Le Barcar\u00e8s",
+   null,
+   "FRA"
+  ],
+  "4120": [
+   "S\u00e8te",
+   null,
+   "FRA"
+  ],
+  "27": [
+   "Madrid",
+   null,
+   "ESP"
+  ],
+  "4123": [
+   "Girona",
+   null,
+   "ESP"
+  ],
+  "6172": [
+   "Spokane",
+   "WA",
+   "USA"
+  ],
+  "28": [
+   "Kampala",
+   null,
+   "UGA"
+  ],
+  "4127": [
+   "Canet-en-Roussillon",
+   null,
+   "FRA"
+  ],
+  "31": [
+   "Johannesburg",
+   null,
+   "ZAF"
+  ],
+  "33": [
+   "Geneva",
+   "GE",
+   "CHE"
+  ],
+  "30": [
+   "Santiago",
+   null,
+   "CHL"
+  ],
+  "4133": [
+   "Clermont-Ferrand",
+   null,
+   "FRA"
+  ],
+  "4138": [
+   "La Rochelle",
+   null,
+   "FRA"
+  ],
+  "4139": [
+   "Bordeaux",
+   null,
+   "FRA"
+  ],
+  "4140": [
+   "Arcachon",
+   null,
+   "FRA"
+  ],
+  "45": [
+   "Riyadh",
+   null,
+   "SAU"
+  ],
+  "4143": [
+   "Melun",
+   null,
+   "FRA"
+  ],
+  "49": [
+   "Algiers",
+   null,
+   "DZA"
+  ],
+  "50": [
+   "Lagos",
+   "Lagos",
+   "NGA"
+  ],
+  "4145": [
+   "Versailles",
+   null,
+   "FRA"
+  ],
+  "8243": [
+   "Pasadena",
+   "TX",
+   "USA"
+  ],
+  "53": [
+   "Lima",
+   "LI",
+   "PER"
+  ],
+  "55": [
+   "Belgrade",
+   null,
+   "SRB"
+  ],
+  "8246": [
+   "Wichita Falls",
+   "TX",
+   "USA"
+  ],
+  "56": [
+   "Rabat",
+   null,
+   "MAR"
+  ],
+  "4154": [
+   "Carcassonne",
+   null,
+   "FRA"
+  ],
+  "62": [
+   "Lahore",
+   "PB",
+   "PAK"
+  ],
+  "4160": [
+   "B\u00e9ziers",
+   null,
+   "FRA"
+  ],
+  "2114": [
+   "Stavanger",
+   null,
+   "NOR"
+  ],
+  "2119": [
+   "Salta",
+   "SA",
+   "ARG"
+  ],
+  "2122": [
+   "Juliaca",
+   "PU",
+   "PER"
+  ],
+  "4170": [
+   "Dijon",
+   null,
+   "FRA"
+  ],
+  "75": [
+   "Portland",
+   "ME",
+   "USA"
+  ],
+  "76": [
+   "San Antonio",
+   "TX",
+   "USA"
+  ],
+  "2125": [
+   "Vi\u00f1a del Mar",
+   null,
+   "CHL"
+  ],
+  "2127": [
+   "Fortaleza",
+   "CE",
+   "BRA"
+  ],
+  "78": [
+   "Salt Lake City",
+   "UT",
+   "USA"
+  ],
+  "8273": [
+   "Lubbock",
+   "TX",
+   "USA"
+  ],
+  "4178": [
+   "Reims",
+   null,
+   "FRA"
+  ],
+  "2130": [
+   "S\u00e3o Lu\u00eds",
+   "MA",
+   "BRA"
+  ],
+  "80": [
+   "Fuzhou",
+   "Fujian",
+   "CHN"
+  ],
+  "85": [
+   "Dalian",
+   "Liaoning",
+   "CHN"
+  ],
+  "2134": [
+   "Belem",
+   "PA",
+   "BRA"
+  ],
+  "87": [
+   "Qingdao",
+   "Shandong",
+   "CHN"
+  ],
+  "2136": [
+   "Ushuaia",
+   "TF",
+   "ARG"
+  ],
+  "86": [
+   "Changchun",
+   "Jilin",
+   "CHN"
+  ],
+  "88": [
+   "Hangzhou",
+   "Zhejiang",
+   "CHN"
+  ],
+  "94": [
+   "Shenyang",
+   "Liaoning",
+   "CHN"
+  ],
+  "100": [
+   "Chongqing",
+   "Chongqing",
+   "CHN"
+  ],
+  "102": [
+   "Xi'an",
+   "Shaanxi",
+   "CHN"
+  ],
+  "2151": [
+   "Bergen",
+   null,
+   "NOR"
+  ],
+  "104": [
+   "Taiyuan",
+   "Shanxi",
+   "CHN"
+  ],
+  "105": [
+   "Jiujiang",
+   "Jiangxi",
+   "CHN"
+  ],
+  "108": [
+   "Tianjin",
+   "Tianjin",
+   "CHN"
+  ],
+  "109": [
+   "Zhengzhou",
+   "Henan",
+   "CHN"
+  ],
+  "110": [
+   "Wuhan",
+   "Hubei",
+   "CHN"
+  ],
+  "111": [
+   "Changsha",
+   "Hunan",
+   "CHN"
+  ],
+  "112": [
+   "Guiyang",
+   "Guizhou",
+   "CHN"
+  ],
+  "2160": [
+   "Mar del Plata",
+   "BA",
+   "ARG"
+  ],
+  "8306": [
+   "York",
+   "PA",
+   "USA"
+  ],
+  "115": [
+   "Nanning",
+   "Guangxi",
+   "CHN"
+  ],
+  "114": [
+   "Ljubljana",
+   null,
+   "SVN"
+  ],
+  "6261": [
+   "Surrey",
+   "BC",
+   "CAN"
+  ],
+  "118": [
+   "Raleigh",
+   "NC",
+   "USA"
+  ],
+  "119": [
+   "Durham",
+   "NC",
+   "USA"
+  ],
+  "117": [
+   "Fukuoka",
+   "Fukuoka",
+   "JPN"
+  ],
+  "2169": [
+   "George Town",
+   "PNG",
+   "MYS"
+  ],
+  "2170": [
+   "Pattaya",
+   null,
+   "THA"
+  ],
+  "123": [
+   "Jacksonville",
+   "FL",
+   "USA"
+  ],
+  "125": [
+   "Tampa",
+   "FL",
+   "USA"
+  ],
+  "126": [
+   "Orlando",
+   "FL",
+   "USA"
+  ],
+  "127": [
+   "St. Augustine",
+   "FL",
+   "USA"
+  ],
+  "128": [
+   "Savannah",
+   "GA",
+   "USA"
+  ],
+  "2174": [
+   "Krabi",
+   null,
+   "THA"
+  ],
+  "130": [
+   "Daytona Beach",
+   "FL",
+   "USA"
+  ],
+  "132": [
+   "Santa Fe",
+   "NM",
+   "USA"
+  ],
+  "134": [
+   "Oklahoma City",
+   "OK",
+   "USA"
+  ],
+  "135": [
+   "Kansas City",
+   "KS",
+   "USA"
+  ],
+  "137": [
+   "Columbus",
+   "OH",
+   "USA"
+  ],
+  "141": [
+   "Bozeman",
+   "MT",
+   "USA"
+  ],
+  "144": [
+   "Gold Coast",
+   "QLD",
+   "AUS"
+  ],
+  "2193": [
+   "Cuernavaca",
+   "MOR",
+   "MEX"
+  ],
+  "2194": [
+   "Acapulco",
+   "GRO",
+   "MEX"
+  ],
+  "149": [
+   "Tunis",
+   null,
+   "TUN"
+  ],
+  "150": [
+   "Santa Barbara",
+   "CA",
+   "USA"
+  ],
+  "151": [
+   "Lisbon",
+   null,
+   "PRT"
+  ],
+  "152": [
+   "Coimbra",
+   null,
+   "PRT"
+  ],
+  "2199": [
+   "Guadalajara",
+   "JAL",
+   "MEX"
+  ],
+  "2202": [
+   "Tulum",
+   "QROO",
+   "MEX"
+  ],
+  "155": [
+   "Aveiro",
+   null,
+   "PRT"
+  ],
+  "4248": [
+   "Grenoble",
+   null,
+   "FRA"
+  ],
+  "157": [
+   "Antalya",
+   null,
+   "TUR"
+  ],
+  "2208": [
+   "Monterrey",
+   "NL",
+   "MEX"
+  ],
+  "161": [
+   "Reykjav\u00edk",
+   null,
+   "ISL"
+  ],
+  "162": [
+   "Athens",
+   null,
+   "GRC"
+  ],
+  "160": [
+   "Manchester",
+   null,
+   "GBR"
+  ],
+  "2211": [
+   "Manaus",
+   "AM",
+   "BRA"
+  ],
+  "2213": [
+   "Oaxaca",
+   "OAX",
+   "MEX"
+  ],
+  "2214": [
+   "Puebla",
+   "PUE",
+   "MEX"
+  ],
+  "4261": [
+   "Avignon",
+   null,
+   "FRA"
+  ],
+  "168": [
+   "Rome",
+   null,
+   "ITA"
+  ],
+  "169": [
+   "Podgorica",
+   null,
+   "MNE"
+  ],
+  "167": [
+   "Larissa",
+   null,
+   "GRC"
+  ],
+  "172": [
+   "Zagreb",
+   null,
+   "HRV"
+  ],
+  "173": [
+   "Tirana",
+   null,
+   "ALB"
+  ],
+  "4269": [
+   "Toulon",
+   null,
+   "FRA"
+  ],
+  "175": [
+   "Thessaloniki",
+   null,
+   "GRC"
+  ],
+  "2223": [
+   "Dortmund",
+   null,
+   "DEU"
+  ],
+  "174": [
+   "Bratislava",
+   null,
+   "SVK"
+  ],
+  "2224": [
+   "Duisburg",
+   null,
+   "DEU"
+  ],
+  "176": [
+   "Pisa",
+   null,
+   "ITA"
+  ],
+  "179": [
+   "Verona",
+   null,
+   "ITA"
+  ],
+  "180": [
+   "San Marino",
+   null,
+   "SMR"
+  ],
+  "182": [
+   "Palermo",
+   null,
+   "ITA"
+  ],
+  "183": [
+   "Bologna",
+   null,
+   "ITA"
+  ],
+  "184": [
+   "K\u00f6ln",
+   null,
+   "DEU"
+  ],
+  "2233": [
+   "Cartagena",
+   "BOL",
+   "COL"
+  ],
+  "186": [
+   "Genoa",
+   null,
+   "ITA"
+  ],
+  "185": [
+   "Florence",
+   null,
+   "ITA"
+  ],
+  "2231": [
+   "Essen",
+   null,
+   "DEU"
+  ],
+  "189": [
+   "Tarragona",
+   null,
+   "ESP"
+  ],
+  "6335": [
+   "Richmond",
+   "TX",
+   "USA"
+  ],
+  "192": [
+   "Strasbourg",
+   null,
+   "FRA"
+  ],
+  "2237": [
+   "Alanya",
+   null,
+   "TUR"
+  ],
+  "6338": [
+   "The Woodlands",
+   "TX",
+   "USA"
+  ],
+  "6339": [
+   "Galveston",
+   "TX",
+   "USA"
+  ],
+  "188": [
+   "Seville",
+   null,
+   "ESP"
+  ],
+  "197": [
+   "Z\u00fcrich",
+   "ZH",
+   "CHE"
+  ],
+  "6341": [
+   "Wilmington",
+   "DE",
+   "USA"
+  ],
+  "199": [
+   "Dresden",
+   null,
+   "DEU"
+  ],
+  "6344": [
+   "Little Rock",
+   "AR",
+   "USA"
+  ],
+  "6345": [
+   "Huntsville",
+   "AL",
+   "USA"
+  ],
+  "200": [
+   "Turin",
+   null,
+   "ITA"
+  ],
+  "6342": [
+   "Virginia Beach",
+   "VA",
+   "USA"
+  ],
+  "2252": [
+   "Hamburg",
+   null,
+   "DEU"
+  ],
+  "6348": [
+   "Tulsa",
+   "OK",
+   "USA"
+  ],
+  "6349": [
+   "Topeka",
+   "KS",
+   "USA"
+  ],
+  "6351": [
+   "Des Moines",
+   "IA",
+   "USA"
+  ],
+  "205": [
+   "Astana",
+   "Astana",
+   "KAZ"
+  ],
+  "209": [
+   "Ajman",
+   null,
+   "ARE"
+  ],
+  "6354": [
+   "Waco",
+   "TX",
+   "USA"
+  ],
+  "210": [
+   "Vilnius",
+   null,
+   "LTU"
+  ],
+  "2260": [
+   "Delft",
+   null,
+   "NLD"
+  ],
+  "207": [
+   "Bilbao",
+   null,
+   "ESP"
+  ],
+  "214": [
+   "N\u00fcrnberg",
+   null,
+   "DEU"
+  ],
+  "6352": [
+   "Madison",
+   "WI",
+   "USA"
+  ],
+  "215": [
+   "\u0160iauliai",
+   null,
+   "LTU"
+  ],
+  "2265": [
+   "Yokohama",
+   "Kanagawa",
+   "JPN"
+  ],
+  "2266": [
+   "Hiroshima",
+   "Hiroshima",
+   "JPN"
+  ],
+  "219": [
+   "Eivissa",
+   null,
+   "ESP"
+  ],
+  "220": [
+   "Kaunas",
+   null,
+   "LTU"
+  ],
+  "221": [
+   "Chi\u0219in\u0103u",
+   null,
+   "MDA"
+  ],
+  "218": [
+   "Wroclaw",
+   null,
+   "POL"
+  ],
+  "2267": [
+   "Saitama",
+   "Saitama",
+   "JPN"
+  ],
+  "224": [
+   "Nicosia",
+   null,
+   "CYP"
+  ],
+  "225": [
+   "Larnaca",
+   null,
+   "CYP"
+  ],
+  "226": [
+   "Limassol",
+   null,
+   "CYP"
+  ],
+  "227": [
+   "Pafos",
+   null,
+   "CYP"
+  ],
+  "228": [
+   "Malm\u00f6",
+   null,
+   "SWE"
+  ],
+  "4324": [
+   "Hamm",
+   null,
+   "DEU"
+  ],
+  "232": [
+   "Tel Aviv",
+   null,
+   "ISR"
+  ],
+  "233": [
+   "Beirut",
+   null,
+   "LBN"
+  ],
+  "235": [
+   "Novi Sad",
+   null,
+   "SRB"
+  ],
+  "237": [
+   "Cancun",
+   "QROO",
+   "MEX"
+  ],
+  "241": [
+   "Pristina",
+   null,
+   "XKX"
+  ],
+  "244": [
+   "Brussels",
+   null,
+   "BEL"
+  ],
+  "245": [
+   "Luzern",
+   "LU",
+   "CHE"
+  ],
+  "248": [
+   "Luxembourg City",
+   null,
+   "LUX"
+  ],
+  "2297": [
+   "Salzburg",
+   null,
+   "AUT"
+  ],
+  "250": [
+   "Phuket Town",
+   null,
+   "THA"
+  ],
+  "2298": [
+   "Antibes",
+   null,
+   "FRA"
+  ],
+  "252": [
+   "Riga",
+   null,
+   "LVA"
+  ],
+  "251": [
+   "Balne\u00e1rio Cambori\u00fa",
+   "SC",
+   "BRA"
+  ],
+  "255": [
+   "Cannes",
+   null,
+   "FRA"
+  ],
+  "2304": [
+   "Montpellier",
+   null,
+   "FRA"
+  ],
+  "4351": [
+   "Bari",
+   null,
+   "ITA"
+  ],
+  "256": [
+   "Metz",
+   null,
+   "FRA"
+  ],
+  "261": [
+   "\u0141\u00f3d\u017a",
+   null,
+   "POL"
+  ],
+  "2305": [
+   "Lyon",
+   null,
+   "FRA"
+  ],
+  "8455": [
+   "Alexandria",
+   "VA",
+   "USA"
+  ],
+  "263": [
+   "Szczecin",
+   null,
+   "POL"
+  ],
+  "257": [
+   "Huntington Beach",
+   "CA",
+   "USA"
+  ],
+  "266": [
+   "Havana",
+   null,
+   "CUB"
+  ],
+  "267": [
+   "Yerevan",
+   null,
+   "ARM"
+  ],
+  "269": [
+   "Caracas",
+   "DC",
+   "VEN"
+  ],
+  "270": [
+   "Barranquilla",
+   "ATL",
+   "COL"
+  ],
+  "271": [
+   "Panama City",
+   null,
+   "PAN"
+  ],
+  "4369": [
+   "Bamberg",
+   null,
+   "DEU"
+  ],
+  "274": [
+   "Sevastopol",
+   "Crimea",
+   "UKR"
+  ],
+  "275": [
+   "Bila Tserkva",
+   "Kyiv oblast",
+   "UKR"
+  ],
+  "277": [
+   "Dnipro",
+   "Dnipropetrovsk oblast",
+   "UKR"
+  ],
+  "279": [
+   "Kharkiv",
+   "Kharkiv oblast",
+   "UKR"
+  ],
+  "280": [
+   "Khmelnytskyi",
+   "Khmelnytskyi oblast",
+   "UKR"
+  ],
+  "281": [
+   "Odesa",
+   "Odesa oblast",
+   "UKR"
+  ],
+  "282": [
+   "Uzhhorod",
+   "Zakarpattia oblast",
+   "UKR"
+  ],
+  "283": [
+   "Mykolaiv",
+   "Mykolaiv oblast",
+   "UKR"
+  ],
+  "4378": [
+   "Constan\u021ba",
+   null,
+   "ROU"
+  ],
+  "4381": [
+   "Ia\u0219i",
+   null,
+   "ROU"
+  ],
+  "284": [
+   "Zhytomyr",
+   "Zhytomyr oblast",
+   "UKR"
+  ],
+  "287": [
+   "Vinnytsia",
+   "Vinnytsia oblast",
+   "UKR"
+  ],
+  "289": [
+   "Ivano-Frankivsk",
+   "Ivano-Frankivsk oblast",
+   "UKR"
+  ],
+  "290": [
+   "Luhansk",
+   "Luhansk oblast",
+   "UKR"
+  ],
+  "296": [
+   "Poltava",
+   "Poltava oblast",
+   "UKR"
+  ],
+  "299": [
+   "Simferopol",
+   "Crimea",
+   "UKR"
+  ],
+  "2349": [
+   "Lausanne",
+   "VD",
+   "CHE"
+  ],
+  "302": [
+   "Chernihiv",
+   "Chernihiv oblast",
+   "UKR"
+  ],
+  "4400": [
+   "Cluj Napoca",
+   null,
+   "ROU"
+  ],
+  "305": [
+   "Lutsk",
+   "Volyn oblast",
+   "UKR"
+  ],
+  "2355": [
+   "Rijswijk",
+   null,
+   "NLD"
+  ],
+  "309": [
+   "Rivne",
+   "Rivne oblast",
+   "UKR"
+  ],
+  "310": [
+   "Cherkasy",
+   "Cherkasy oblast",
+   "UKR"
+  ],
+  "4409": [
+   "Patras",
+   null,
+   "GRC"
+  ],
+  "4412": [
+   "Medias",
+   null,
+   "ROU"
+  ],
+  "319": [
+   "Voronezh",
+   "Voronezh oblast",
+   "RUS"
+  ],
+  "6465": [
+   "Slough",
+   null,
+   "GBR"
+  ],
+  "322": [
+   "Novosibirsk",
+   "Novosibirsk oblast",
+   "RUS"
+  ],
+  "321": [
+   "Yekaterinburg",
+   "Sverdlovsk oblast",
+   "RUS"
+  ],
+  "324": [
+   "Rostov-on-Don",
+   "Rostov oblast",
+   "RUS"
+  ],
+  "8520": [
+   "St Paul",
+   "MN",
+   "USA"
+  ],
+  "6474": [
+   "Tuscaloosa",
+   "AL",
+   "USA"
+  ],
+  "331": [
+   "Sochi",
+   "Krasnodar krai",
+   "RUS"
+  ],
+  "332": [
+   "Khabarovsk",
+   "Khabarovsk krai",
+   "RUS"
+  ],
+  "2379": [
+   "Nantes",
+   null,
+   "FRA"
+  ],
+  "2382": [
+   "La Baule-Escoublac",
+   null,
+   "FRA"
+  ],
+  "2383": [
+   "\u0130zmir",
+   null,
+   "TUR"
+  ],
+  "335": [
+   "Volgograd",
+   "Volgograd oblast",
+   "RUS"
+  ],
+  "338": [
+   "Gelendzhik",
+   "Krasnodar krai",
+   "RUS"
+  ],
+  "339": [
+   "Tomsk",
+   "Tomsk oblast",
+   "RUS"
+  ],
+  "2387": [
+   "Bursa",
+   null,
+   "TUR"
+  ],
+  "2385": [
+   "Konya",
+   null,
+   "TUR"
+  ],
+  "344": [
+   "Lipetsk",
+   "Lipetsk oblast",
+   "RUS"
+  ],
+  "346": [
+   "Samara",
+   "Samara oblast",
+   "RUS"
+  ],
+  "2395": [
+   "Samsun",
+   null,
+   "TUR"
+  ],
+  "348": [
+   "Nizhny Novgorod",
+   "Nizhny Novgorod oblast",
+   "RUS"
+  ],
+  "2396": [
+   "Trabzon",
+   null,
+   "TUR"
+  ],
+  "4446": [
+   "J\u00f6nk\u00f6ping",
+   null,
+   "SWE"
+  ],
+  "354": [
+   "Kazan",
+   "Tatarstan republic",
+   "RUS"
+  ],
+  "356": [
+   "Krasnoyarsk",
+   "Krasnoyarsk krai",
+   "RUS"
+  ],
+  "361": [
+   "Gomel",
+   null,
+   "BLR"
+  ],
+  "2410": [
+   "Fethiye",
+   null,
+   "TUR"
+  ],
+  "365": [
+   "Babruysk",
+   null,
+   "BLR"
+  ],
+  "2413": [
+   "Bodrum",
+   null,
+   "TUR"
+  ],
+  "367": [
+   "Rechytsa",
+   null,
+   "BLR"
+  ],
+  "2416": [
+   "Cocoa Beach",
+   "FL",
+   "USA"
+  ],
+  "6509": [
+   "Kendal",
+   null,
+   "IDN"
+  ],
+  "4467": [
+   "Halle",
+   null,
+   "DEU"
+  ],
+  "6517": [
+   "Morgantown",
+   "WV",
+   "USA"
+  ],
+  "374": [
+   "Tbilisi",
+   null,
+   "GEO"
+  ],
+  "375": [
+   "Rustavi",
+   null,
+   "GEO"
+  ],
+  "6519": [
+   "Lansing",
+   "MI",
+   "USA"
+  ],
+  "376": [
+   "Batumi",
+   null,
+   "GEO"
+  ],
+  "2423": [
+   "Irbid",
+   null,
+   "JOR"
+  ],
+  "6518": [
+   "Grand Rapids",
+   "MI",
+   "USA"
+  ],
+  "382": [
+   "Baku",
+   null,
+   "AZE"
+  ],
+  "4478": [
+   "Gora\u017ede",
+   null,
+   "BIH"
+  ],
+  "8578": [
+   "Niagara Falls",
+   "NY",
+   "USA"
+  ],
+  "387": [
+   "Lankaran",
+   null,
+   "AZE"
+  ],
+  "2437": [
+   "Tallahassee",
+   "FL",
+   "USA"
+  ],
+  "2439": [
+   "Augusta",
+   "GA",
+   "USA"
+  ],
+  "2453": [
+   "Linz",
+   null,
+   "AUT"
+  ],
+  "6552": [
+   "Daly City",
+   "CA",
+   "USA"
+  ],
+  "4506": [
+   "Hanover",
+   null,
+   "DEU"
+  ],
+  "4508": [
+   "Braunschweig",
+   null,
+   "DEU"
+  ],
+  "6556": [
+   "Foster City",
+   "CA",
+   "USA"
+  ],
+  "82": [
+   "Xiamen",
+   "Fujian",
+   "CHN"
+  ],
+  "6559": [
+   "Mabopane",
+   null,
+   "ZAF"
+  ],
+  "418": [
+   "Chita",
+   "Zabaykalsky krai",
+   "RUS"
+  ],
+  "4515": [
+   "Schwerin",
+   null,
+   "DEU"
+  ],
+  "2466": [
+   "Mechelen",
+   null,
+   "BEL"
+  ],
+  "422": [
+   "Stavropol",
+   "Stavropol krai",
+   "RUS"
+  ],
+  "2470": [
+   "Bruges",
+   null,
+   "BEL"
+  ],
+  "4524": [
+   "Rostock",
+   null,
+   "DEU"
+  ],
+  "434": [
+   "Astrakhan",
+   "Astrakhan oblast",
+   "RUS"
+  ],
+  "435": [
+   "Yalta",
+   "Crimea",
+   "UKR"
+  ],
+  "438": [
+   "Toshkent",
+   null,
+   "UZB"
+  ],
+  "439": [
+   "Almaty",
+   "Almaty",
+   "KAZ"
+  ],
+  "4538": [
+   "Oldenburg",
+   null,
+   "DEU"
+  ],
+  "6588": [
+   "Maracay",
+   "AR",
+   "VEN"
+  ],
+  "447": [
+   "Karaganda",
+   "Karaganda",
+   "KAZ"
+  ],
+  "6591": [
+   "Tolyatti",
+   "Samara oblast",
+   "RUS"
+  ],
+  "4553": [
+   "Paderborn",
+   null,
+   "DEU"
+  ],
+  "4555": [
+   "Bielefeld",
+   null,
+   "DEU"
+  ],
+  "2508": [
+   "Nijmegen",
+   null,
+   "NLD"
+  ],
+  "2510": [
+   "Zhuhai",
+   "Guangdong",
+   "CHN"
+  ],
+  "2512": [
+   "Suzhou",
+   "Jiangsu",
+   "CHN"
+  ],
+  "464": [
+   "Samarkand",
+   null,
+   "UZB"
+  ],
+  "8659": [
+   "Ocala",
+   "FL",
+   "USA"
+  ],
+  "468": [
+   "Bishkek",
+   null,
+   "KGZ"
+  ],
+  "6615": [
+   "Walsall",
+   null,
+   "GBR"
+  ],
+  "2519": [
+   "Hollywood Beach",
+   "FL",
+   "USA"
+  ],
+  "2521": [
+   "Edinburgh",
+   null,
+   "GBR"
+  ],
+  "476": [
+   "Ashgabat",
+   null,
+   "TKM"
+  ],
+  "2528": [
+   "Glasgow",
+   null,
+   "GBR"
+  ],
+  "2529": [
+   "Aberdeen",
+   null,
+   "GBR"
+  ],
+  "4578": [
+   "Lublin",
+   null,
+   "POL"
+  ],
+  "2535": [
+   "H\u00e4meenlinna",
+   null,
+   "FIN"
+  ],
+  "2536": [
+   "Oulu",
+   null,
+   "FIN"
+  ],
+  "2539": [
+   "Rovaniemi",
+   null,
+   "FIN"
+  ],
+  "4588": [
+   "Juneau",
+   "AK",
+   "USA"
+  ],
+  "495": [
+   "Mysore",
+   "KA",
+   "IND"
+  ],
+  "496": [
+   "Bengaluru",
+   "KA",
+   "IND"
+  ],
+  "2546": [
+   "Newcastle",
+   "NSW",
+   "AUS"
+  ],
+  "500": [
+   "Thiruvananthapuram",
+   "KL",
+   "IND"
+  ],
+  "502": [
+   "Chennai",
+   "TN",
+   "IND"
+  ],
+  "2550": [
+   "Osijek",
+   null,
+   "HRV"
+  ],
+  "2552": [
+   "H\u1ea1 Long",
+   null,
+   "VNM"
+  ],
+  "2551": [
+   "Split",
+   null,
+   "HRV"
+  ],
+  "506": [
+   "Thane",
+   "MH",
+   "IND"
+  ],
+  "507": [
+   "Pune",
+   "MH",
+   "IND"
+  ],
+  "4604": [
+   "Cambridge",
+   null,
+   "GBR"
+  ],
+  "4605": [
+   "Norwich",
+   null,
+   "GBR"
+  ],
+  "2555": [
+   "Putrajaya",
+   "PJY",
+   "MYS"
+  ],
+  "510": [
+   "Kathmandu",
+   null,
+   "NPL"
+  ],
+  "2554": [
+   "Da Lat",
+   "L\u00e2m \u0110\u1ed3ng",
+   "VNM"
+  ],
+  "4609": [
+   "Coventry",
+   null,
+   "GBR"
+  ],
+  "4610": [
+   "Peterborough",
+   null,
+   "GBR"
+  ],
+  "4606": [
+   "Brighton",
+   null,
+   "GBR"
+  ],
+  "4612": [
+   "Nottingham",
+   null,
+   "GBR"
+  ],
+  "4614": [
+   "York",
+   null,
+   "GBR"
+  ],
+  "4615": [
+   "Newcastle upon Tyne",
+   null,
+   "GBR"
+  ],
+  "4617": [
+   "Wolverhampton",
+   null,
+   "GBR"
+  ],
+  "528": [
+   "Georgetown",
+   null,
+   "GUY"
+  ],
+  "534": [
+   "Paramaribo",
+   null,
+   "SUR"
+  ],
+  "2583": [
+   "Toyohashi",
+   "Aichi",
+   "JPN"
+  ],
+  "2585": [
+   "Nagoya",
+   "Aichi",
+   "JPN"
+  ],
+  "6682": [
+   "Knoxville",
+   "TN",
+   "USA"
+  ],
+  "540": [
+   "Quito",
+   "PH",
+   "ECU"
+  ],
+  "2589": [
+   "Sapporo",
+   "Hokkaid\u014d",
+   "JPN"
+  ],
+  "6684": [
+   "Mobile",
+   "AL",
+   "USA"
+  ],
+  "2593": [
+   "S\u00f6dert\u00e4lje",
+   null,
+   "SWE"
+  ],
+  "546": [
+   "La Paz",
+   "LP",
+   "BOL"
+  ],
+  "549": [
+   "Santa Cruz de la Sierra",
+   "SC",
+   "BOL"
+  ],
+  "8742": [
+   "Kimovsk",
+   "Tula oblast",
+   "RUS"
+  ],
+  "556": [
+   "Asunci\u00f3n",
+   null,
+   "PRY"
+  ],
+  "557": [
+   "Punta del Este",
+   null,
+   "URY"
+  ],
+  "8748": [
+   "Ryazan",
+   "Ryazan oblast",
+   "RUS"
+  ],
+  "562": [
+   "Montevideo",
+   null,
+   "URY"
+  ],
+  "566": [
+   "Guatemala City",
+   null,
+   "GTM"
+  ],
+  "8761": [
+   "Saransk",
+   "Mordovia republic",
+   "RUS"
+  ],
+  "8762": [
+   "Cheboksary",
+   "Chuvashia republic",
+   "RUS"
+  ],
+  "569": [
+   "Comayagua",
+   null,
+   "HND"
+  ],
+  "570": [
+   "Tegucigalpa",
+   null,
+   "HND"
+  ],
+  "8763": [
+   "Ulyanovsk",
+   "Ulyanovsk oblast",
+   "RUS"
+  ],
+  "574": [
+   "San Salvador",
+   null,
+   "SLV"
+  ],
+  "8767": [
+   "Izhevsk",
+   "Udmurt republic",
+   "RUS"
+  ],
+  "8769": [
+   "Arkhangelsk",
+   "Arkhangelsk oblast",
+   "RUS"
+  ],
+  "8765": [
+   "Ivanovo",
+   "Ivanovo oblast",
+   "RUS"
+  ],
+  "580": [
+   "Kingston",
+   null,
+   "JAM"
+  ],
+  "8773": [
+   "Cherepovets",
+   "Vologda oblast",
+   "RUS"
+  ],
+  "2629": [
+   "Macau",
+   null,
+   "MAC"
+  ],
+  "8772": [
+   "Rybinsk",
+   "Yaroslavl oblast",
+   "RUS"
+  ],
+  "8778": [
+   "Kamyshin",
+   "Volgograd oblast",
+   "RUS"
+  ],
+  "8779": [
+   "Murom",
+   "Vladimir oblast",
+   "RUS"
+  ],
+  "589": [
+   "Port-au-Prince",
+   null,
+   "HTI"
+  ],
+  "2638": [
+   "Dawson City",
+   "YT",
+   "CAN"
+  ],
+  "590": [
+   "San Juan",
+   null,
+   "PRI"
+  ],
+  "8787": [
+   "Morozovsk",
+   "Rostov oblast",
+   "RUS"
+  ],
+  "8791": [
+   "Balakovo",
+   "Saratov oblast",
+   "RUS"
+  ],
+  "8792": [
+   "Tula",
+   "Tula oblast",
+   "RUS"
+  ],
+  "608": [
+   "Cusco",
+   "CU",
+   "PER"
+  ],
+  "8801": [
+   "Qom",
+   null,
+   "IRN"
+  ],
+  "6752": [
+   "The Villages",
+   "FL",
+   "USA"
+  ],
+  "612": [
+   "Quetzaltenango",
+   null,
+   "GTM"
+  ],
+  "2667": [
+   "Kumamoto",
+   "Kumamoto",
+   "JPN"
+  ],
+  "2673": [
+   "Sendai",
+   "Miyagi",
+   "JPN"
+  ],
+  "630": [
+   "St. John's",
+   null,
+   "ATG"
+  ],
+  "8267": [
+   "Abilene",
+   "TX",
+   "USA"
+  ],
+  "635": [
+   "Noum\u00e9a",
+   null,
+   "NCL"
+  ],
+  "6780": [
+   "Pensacola",
+   "FL",
+   "USA"
+  ],
+  "2695": [
+   "Islamabad",
+   "ICT",
+   "PAK"
+  ],
+  "648": [
+   "Pyongyang",
+   null,
+   "PRK"
+  ],
+  "2696": [
+   "Rawalpindi",
+   "PB",
+   "PAK"
+  ],
+  "8840": [
+   "Peshawar",
+   "KP",
+   "PAK"
+  ],
+  "2705": [
+   "Granada",
+   null,
+   "ESP"
+  ],
+  "2708": [
+   "Canmore",
+   "AB",
+   "CAN"
+  ],
+  "660": [
+   "Kingstown",
+   null,
+   "VCT"
+  ],
+  "2710": [
+   "Fukushima",
+   "Fukushima",
+   "JPN"
+  ],
+  "2711": [
+   "Kashima",
+   "Ibaraki",
+   "JPN"
+  ],
+  "2714": [
+   "Itako",
+   "Ibaraki",
+   "JPN"
+  ],
+  "6814": [
+   "Scranton",
+   "PA",
+   "USA"
+  ],
+  "2719": [
+   "Obihiro",
+   "Hokkaid\u014d",
+   "JPN"
+  ],
+  "8864": [
+   "Bhubaneswar",
+   "OD",
+   "IND"
+  ],
+  "8866": [
+   "Visakhapatnam",
+   "AP",
+   "IND"
+  ],
+  "6821": [
+   "Sioux City",
+   "IA",
+   "USA"
+  ],
+  "2730": [
+   "Ninohe",
+   "Iwate",
+   "JPN"
+  ],
+  "6827": [
+   "Colorado Springs",
+   "CO",
+   "USA"
+  ],
+  "2733": [
+   "Kanazawa",
+   "Ishikawa",
+   "JPN"
+  ],
+  "2735": [
+   "Toyama",
+   "Toyama",
+   "JPN"
+  ],
+  "6831": [
+   "Kansas City",
+   "MO",
+   "USA"
+  ],
+  "6837": [
+   "Shreveport",
+   "LA",
+   "USA"
+  ],
+  "2743": [
+   "Shizuoka",
+   "Shizuoka",
+   "JPN"
+  ],
+  "2745": [
+   "Hamamatsu",
+   "Shizuoka",
+   "JPN"
+  ],
+  "698": [
+   "George Town",
+   null,
+   "CYM"
+  ],
+  "2754": [
+   "Okayama",
+   "Okayama",
+   "JPN"
+  ],
+  "6851": [
+   "Macon",
+   "GA",
+   "USA"
+  ],
+  "6852": [
+   "Valdosta",
+   "GA",
+   "USA"
+  ],
+  "6853": [
+   "Spring Hill",
+   "FL",
+   "USA"
+  ],
+  "711": [
+   "Antananarivo",
+   null,
+   "MDG"
+  ],
+  "2761": [
+   "Suwon",
+   null,
+   "KOR"
+  ],
+  "2764": [
+   "Ulsan",
+   null,
+   "KOR"
+  ],
+  "2766": [
+   "Suncheon",
+   null,
+   "KOR"
+  ],
+  "6867": [
+   "Camden",
+   "NJ",
+   "USA"
+  ],
+  "2775": [
+   "Daejeon",
+   null,
+   "KOR"
+  ],
+  "2776": [
+   "Daegu",
+   null,
+   "KOR"
+  ],
+  "8920": [
+   "Kalyan",
+   "MH",
+   "IND"
+  ],
+  "2782": [
+   "Jeju",
+   null,
+   "KOR"
+  ],
+  "2784": [
+   "Sejong",
+   null,
+   "KOR"
+  ],
+  "2787": [
+   "Jeonju",
+   null,
+   "KOR"
+  ],
+  "2788": [
+   "Cheongju",
+   null,
+   "KOR"
+  ],
+  "2789": [
+   "Incheon",
+   null,
+   "KOR"
+  ],
+  "8939": [
+   "Jalandhar",
+   "PB",
+   "IND"
+  ],
+  "748": [
+   "Nadi",
+   null,
+   "FJI"
+  ],
+  "8943": [
+   "Ludhiana",
+   "PB",
+   "IND"
+  ],
+  "4850": [
+   "Bend",
+   "OR",
+   "USA"
+  ],
+  "2802": [
+   "Gangneung",
+   null,
+   "KOR"
+  ],
+  "4852": [
+   "Vancouver",
+   "WA",
+   "USA"
+  ],
+  "4851": [
+   "Olympia",
+   "WA",
+   "USA"
+  ],
+  "4858": [
+   "Windsor",
+   null,
+   "GBR"
+  ],
+  "2821": [
+   "Bucheon",
+   null,
+   "KOR"
+  ],
+  "6262": [
+   "Nanaimo",
+   "BC",
+   "CAN"
+  ],
+  "2840": [
+   "Sha Tin",
+   null,
+   "HKG"
+  ],
+  "800": [
+   "Vientiane",
+   null,
+   "LAO"
+  ],
+  "6945": [
+   "Athens",
+   "GA",
+   "USA"
+  ],
+  "4896": [
+   "Milton Keynes",
+   null,
+   "GBR"
+  ],
+  "4902": [
+   "Leicester",
+   null,
+   "GBR"
+  ],
+  "9004": [
+   "Lodi",
+   "CA",
+   "USA"
+  ],
+  "2863": [
+   "Sanya",
+   "Hainan",
+   "CHN"
+  ],
+  "2870": [
+   "Johor Bahru",
+   "JHR",
+   "MYS"
+  ],
+  "827": [
+   "Nuuk",
+   null,
+   "GRL"
+  ],
+  "2877": [
+   "Toowoomba",
+   "QLD",
+   "AUS"
+  ],
+  "4926": [
+   "Mashhad",
+   null,
+   "IRN"
+  ],
+  "2878": [
+   "Tainan",
+   null,
+   "TWN"
+  ],
+  "2879": [
+   "Kaohsiung",
+   null,
+   "TWN"
+  ],
+  "2884": [
+   "Hilversum",
+   null,
+   "NLD"
+  ],
+  "4932": [
+   "Cali",
+   "VAC",
+   "COL"
+  ],
+  "2888": [
+   "Chiayi",
+   null,
+   "TWN"
+  ],
+  "2889": [
+   "Taichung",
+   null,
+   "TWN"
+  ],
+  "2894": [
+   "Yiwu",
+   "Zhejiang",
+   "CHN"
+  ],
+  "2897": [
+   "\u00dcr\u00fcmqi",
+   "Xinjiang",
+   "CHN"
+  ],
+  "2900": [
+   "Foshan",
+   "Guangdong",
+   "CHN"
+  ],
+  "2902": [
+   "Sialkot",
+   "PB",
+   "PAK"
+  ],
+  "2904": [
+   "Multan",
+   "PB",
+   "PAK"
+  ],
+  "2918": [
+   "Kunming",
+   "Yunnan",
+   "CHN"
+  ],
+  "2922": [
+   "Guilin",
+   "Guangxi",
+   "CHN"
+  ],
+  "2923": [
+   "Baoshan",
+   "Yunnan",
+   "CHN"
+  ],
+  "9069": [
+   "Porto Alegre",
+   "RS",
+   "BRA"
+  ],
+  "879": [
+   "Andorra la Vella",
+   null,
+   "AND"
+  ],
+  "2929": [
+   "Lijiang",
+   "Yunnan",
+   "CHN"
+  ],
+  "2935": [
+   "Zhongshan",
+   "Guangdong",
+   "CHN"
+  ],
+  "2944": [
+   "Jinan",
+   "Shandong",
+   "CHN"
+  ],
+  "2945": [
+   "Taian",
+   "Shandong",
+   "CHN"
+  ],
+  "2949": [
+   "Abbottabad",
+   "KP",
+   "PAK"
+  ],
+  "2953": [
+   "Springfield",
+   "MA",
+   "USA"
+  ],
+  "7069": [
+   "Toyokawa",
+   "Aichi",
+   "JPN"
+  ],
+  "2974": [
+   "Orleans",
+   null,
+   "FRA"
+  ],
+  "2976": [
+   "Cadiz",
+   null,
+   "ESP"
+  ],
+  "2977": [
+   "M\u00e1laga",
+   null,
+   "ESP"
+  ],
+  "2985": [
+   "Da Nang",
+   null,
+   "VNM"
+  ],
+  "2988": [
+   "Nha Trang",
+   null,
+   "VNM"
+  ],
+  "2989": [
+   "Malang",
+   null,
+   "IDN"
+  ],
+  "9133": [
+   "Ningbo",
+   "Zhejiang",
+   "CHN"
+  ],
+  "951": [
+   "Harare",
+   null,
+   "ZWE"
+  ],
+  "956": [
+   "Zomba",
+   null,
+   "MWI"
+  ],
+  "7105": [
+   "South Padre Island",
+   "TX",
+   "USA"
+  ],
+  "9154": [
+   "Kermanshah",
+   null,
+   "IRN"
+  ],
+  "962": [
+   "Lusaka",
+   null,
+   "ZMB"
+  ],
+  "964": [
+   "Lilongwe",
+   null,
+   "MWI"
+  ],
+  "3012": [
+   "Dana Point",
+   "CA",
+   "USA"
+  ],
+  "9153": [
+   "Culiac\u00e1n",
+   "SIN",
+   "MEX"
+  ],
+  "7106": [
+   "Brownsville",
+   "TX",
+   "USA"
+  ],
+  "3018": [
+   "Hoi An",
+   null,
+   "VNM"
+  ],
+  "9165": [
+   "Barquisimeto",
+   "LA",
+   "VEN"
+  ],
+  "978": [
+   "Stockton",
+   "CA",
+   "USA"
+  ],
+  "988": [
+   "Dar es Salaam",
+   null,
+   "TZA"
+  ],
+  "2232": [
+   "Medell\u00edn",
+   "ANT",
+   "COL"
+  ],
+  "1005": [
+   "Kigali",
+   null,
+   "RWA"
+  ],
+  "2235": [
+   "Bogot\u00e1",
+   "DC",
+   "COL"
+  ],
+  "3057": [
+   "Chiang Mai",
+   null,
+   "THA"
+  ],
+  "3068": [
+   "Phu Quoc",
+   null,
+   "VNM"
+  ],
+  "1021": [
+   "Brazzaville",
+   null,
+   "COG"
+  ],
+  "3074": [
+   "Pakse",
+   null,
+   "LAO"
+  ],
+  "1030": [
+   "Rotterdam",
+   null,
+   "NLD"
+  ],
+  "3078": [
+   "Fresno",
+   "CA",
+   "USA"
+  ],
+  "1032": [
+   "Bangui",
+   null,
+   "CAF"
+  ],
+  "9224": [
+   "Mayag\u00fcez",
+   null,
+   "PRI"
+  ],
+  "3082": [
+   "Alice Springs",
+   "NT",
+   "AUS"
+  ],
+  "3083": [
+   "Hua Hin",
+   null,
+   "THA"
+  ],
+  "3116": [
+   "Pathein",
+   null,
+   "MMR"
+  ],
+  "3121": [
+   "Sheffield",
+   null,
+   "GBR"
+  ],
+  "3126": [
+   "Birmingham",
+   null,
+   "GBR"
+  ],
+  "5179": [
+   "Piaseczno",
+   null,
+   "POL"
+  ],
+  "7243": [
+   "Latakia",
+   null,
+   "SYR"
+  ],
+  "3148": [
+   "Kuantan",
+   "PHG",
+   "MYS"
+  ],
+  "3157": [
+   "Sungai Petani",
+   "KDH",
+   "MYS"
+  ],
+  "3160": [
+   "Ipoh",
+   "PRK",
+   "MYS"
+  ],
+  "1113": [
+   "Asmara",
+   null,
+   "ERI"
+  ],
+  "3162": [
+   "Malacca",
+   "MLK",
+   "MYS"
+  ],
+  "1130": [
+   "Abidjan",
+   null,
+   "CIV"
+  ],
+  "3179": [
+   "Kuching",
+   "SWK",
+   "MYS"
+  ],
+  "1131": [
+   "Cotonou",
+   null,
+   "BEN"
+  ],
+  "1132": [
+   "Benin City",
+   "Edo",
+   "NGA"
+  ],
+  "3182": [
+   "Bintulu",
+   "SWK",
+   "MYS"
+  ],
+  "3178": [
+   "Pasir Gudang",
+   "JHR",
+   "MYS"
+  ],
+  "7281": [
+   "Tongliao",
+   "Inner Mongolia",
+   "CHN"
+  ],
+  "1138": [
+   "Austin",
+   "TX",
+   "USA"
+  ],
+  "7282": [
+   "Panjin",
+   "Liaoning",
+   "CHN"
+  ],
+  "3187": [
+   "Banda Aceh",
+   null,
+   "IDN"
+  ],
+  "3190": [
+   "Medan",
+   null,
+   "IDN"
+  ],
+  "7283": [
+   "Fuxin",
+   "Liaoning",
+   "CHN"
+  ],
+  "7286": [
+   "Zaozhuang",
+   "Shandong",
+   "CHN"
+  ],
+  "3193": [
+   "Pekanbaru",
+   null,
+   "IDN"
+  ],
+  "3195": [
+   "Palembang",
+   null,
+   "IDN"
+  ],
+  "7292": [
+   "Zarqa",
+   null,
+   "JOR"
+  ],
+  "3196": [
+   "Bandar Lampung",
+   null,
+   "IDN"
+  ],
+  "6334": [
+   "Conroe",
+   "TX",
+   "USA"
+  ],
+  "1151": [
+   "Funchal",
+   null,
+   "PRT"
+  ],
+  "1154": [
+   "Haarlem",
+   null,
+   "NLD"
+  ],
+  "3203": [
+   "Serang",
+   null,
+   "IDN"
+  ],
+  "3204": [
+   "Tangerang",
+   null,
+   "IDN"
+  ],
+  "7302": [
+   "Songzi",
+   "Hubei",
+   "CHN"
+  ],
+  "3209": [
+   "Bandung",
+   null,
+   "IDN"
+  ],
+  "1161": [
+   "Ibadan",
+   "Oyo",
+   "NGA"
+  ],
+  "7309": [
+   "Nam Dinh",
+   null,
+   "VNM"
+  ],
+  "5262": [
+   "Ravensburg",
+   null,
+   "DEU"
+  ],
+  "7311": [
+   "Ninh Binh",
+   null,
+   "VNM"
+  ],
+  "1167": [
+   "Abuja",
+   "Federal Capital Territory",
+   "NGA"
+  ],
+  "7313": [
+   "Tam Ky",
+   null,
+   "VNM"
+  ],
+  "9362": [
+   "Joliet",
+   "IL",
+   "USA"
+  ],
+  "7315": [
+   "Phat Diem",
+   null,
+   "VNM"
+  ],
+  "9361": [
+   "Santa Clarita",
+   "CA",
+   "USA"
+  ],
+  "3220": [
+   "Pekalongan",
+   null,
+   "IDN"
+  ],
+  "5261": [
+   "Fort McMurray",
+   "AB",
+   "CAN"
+  ],
+  "3223": [
+   "Kediri",
+   null,
+   "IDN"
+  ],
+  "9364": [
+   "Allentown",
+   "PA",
+   "USA"
+  ],
+  "9369": [
+   "Santiago de Quer\u00e9taro",
+   "QRO",
+   "MEX"
+  ],
+  "3226": [
+   "Batam",
+   null,
+   "IDN"
+  ],
+  "9370": [
+   "Khulna",
+   null,
+   "BGD"
+  ],
+  "1178": [
+   "Asaba",
+   "Delta",
+   "NGA"
+  ],
+  "3222": [
+   "Surabaya",
+   null,
+   "IDN"
+  ],
+  "5272": [
+   "Louisville",
+   "KY",
+   "USA"
+  ],
+  "1184": [
+   "Kumasi",
+   null,
+   "GHA"
+  ],
+  "1185": [
+   "Accra",
+   null,
+   "GHA"
+  ],
+  "9384": [
+   "Benghazi",
+   null,
+   "LBY"
+  ],
+  "3241": [
+   "Makassar",
+   null,
+   "IDN"
+  ],
+  "9386": [
+   "Matur\u00edn",
+   "MO",
+   "VEN"
+  ],
+  "1195": [
+   "Banjul",
+   null,
+   "GMB"
+  ],
+  "3243": [
+   "Bontang",
+   null,
+   "IDN"
+  ],
+  "7341": [
+   "Puerto Escondido",
+   "OAX",
+   "MEX"
+  ],
+  "1202": [
+   "Kabul",
+   null,
+   "AFG"
+  ],
+  "3249": [
+   "Manado",
+   null,
+   "IDN"
+  ],
+  "1211": [
+   "Freetown",
+   null,
+   "SLE"
+  ],
+  "1212": [
+   "Bo",
+   null,
+   "SLE"
+  ],
+  "3264": [
+   "Santa Rosa",
+   "Laguna",
+   "PHL"
+  ],
+  "5326": [
+   "Bac\u0103u",
+   null,
+   "ROU"
+  ],
+  "7389": [
+   "Taiping",
+   "PRK",
+   "MYS"
+  ],
+  "7392": [
+   "Kudus",
+   null,
+   "IDN"
+  ],
+  "7393": [
+   "Pemalang",
+   null,
+   "IDN"
+  ],
+  "7397": [
+   "Kaliurang",
+   null,
+   "IDN"
+  ],
+  "8390": [
+   "College Station",
+   "TX",
+   "USA"
+  ],
+  "7400": [
+   "Comal",
+   null,
+   "IDN"
+  ],
+  "1259": [
+   "Marrakesh",
+   null,
+   "MAR"
+  ],
+  "1260": [
+   "Casablanca",
+   null,
+   "MAR"
+  ],
+  "1261": [
+   "Tangier",
+   null,
+   "MAR"
+  ],
+  "1276": [
+   "Tobruk",
+   null,
+   "LBY"
+  ],
+  "1281": [
+   "Alexandria",
+   null,
+   "EGY"
+  ],
+  "1283": [
+   "Brikama",
+   null,
+   "GMB"
+  ],
+  "1290": [
+   "Dakar",
+   null,
+   "SEN"
+  ],
+  "7437": [
+   "Tegal",
+   null,
+   "IDN"
+  ],
+  "5389": [
+   "Eskilstuna",
+   null,
+   "SWE"
+  ],
+  "7443": [
+   "Batang",
+   null,
+   "IDN"
+  ],
+  "9494": [
+   "The New Capital",
+   null,
+   "EGY"
+  ],
+  "9502": [
+   "Takamatsu",
+   "Kagawa",
+   "JPN"
+  ],
+  "9503": [
+   "K\u014dchi",
+   "K\u014dchi",
+   "JPN"
+  ],
+  "9504": [
+   "Yuryev-Polsky",
+   "Vladimir oblast",
+   "RUS"
+  ],
+  "9505": [
+   "Tokushima",
+   "Tokushima",
+   "JPN"
+  ],
+  "9509": [
+   "Mukono",
+   null,
+   "UGA"
+  ],
+  "1318": [
+   "Conakry",
+   null,
+   "GIN"
+  ],
+  "9510": [
+   "Jinja",
+   null,
+   "UGA"
+  ],
+  "9514": [
+   "Kabale",
+   null,
+   "UGA"
+  ],
+  "1324": [
+   "Antwerp",
+   null,
+   "BEL"
+  ],
+  "7473": [
+   "Pati",
+   null,
+   "IDN"
+  ],
+  "5427": [
+   "Roscommon",
+   null,
+   "IRL"
+  ],
+  "9525": [
+   "Mubende",
+   null,
+   "UGA"
+  ],
+  "3382": [
+   "Dagupan",
+   "Pangasinan",
+   "PHL"
+  ],
+  "5429": [
+   "Enschede",
+   null,
+   "NLD"
+  ],
+  "3392": [
+   "Batangas",
+   "Batangas",
+   "PHL"
+  ],
+  "9540": [
+   "Volsk",
+   "Saratov oblast",
+   "RUS"
+  ],
+  "9542": [
+   "Syzran",
+   "Samara oblast",
+   "RUS"
+  ],
+  "1356": [
+   "Muscat",
+   null,
+   "OMN"
+  ],
+  "1358": [
+   "Utrecht",
+   null,
+   "NLD"
+  ],
+  "3413": [
+   "Calamba",
+   "Laguna",
+   "PHL"
+  ],
+  "1367": [
+   "Jerusalem",
+   null,
+   "ISR"
+  ],
+  "3415": [
+   "Bi\u00f1an",
+   "Laguna",
+   "PHL"
+  ],
+  "1366": [
+   "Karmiel",
+   null,
+   "ISR"
+  ],
+  "1370": [
+   "Tehran",
+   null,
+   "IRN"
+  ],
+  "1371": [
+   "Karaj",
+   null,
+   "IRN"
+  ],
+  "1372": [
+   "Isfahan",
+   null,
+   "IRN"
+  ],
+  "5477": [
+   "Hiller\u00f8d",
+   null,
+   "DNK"
+  ],
+  "1382": [
+   "Varna",
+   null,
+   "BGR"
+  ],
+  "1390": [
+   "Timi\u0219oara",
+   null,
+   "ROU"
+  ],
+  "9585": [
+   "Moses Lake",
+   "WA",
+   "USA"
+  ],
+  "1402": [
+   "Ho Chi Minh City",
+   null,
+   "VNM"
+  ],
+  "1403": [
+   "Palm Springs",
+   "CA",
+   "USA"
+  ],
+  "1406": [
+   "Malibu",
+   "CA",
+   "USA"
+  ],
+  "1417": [
+   "Reno",
+   "NV",
+   "USA"
+  ],
+  "1425": [
+   "Erbil",
+   null,
+   "IRQ"
+  ],
+  "1431": [
+   "Monterey",
+   "CA",
+   "USA"
+  ],
+  "9632": [
+   "Pittston",
+   "PA",
+   "USA"
+  ],
+  "9633": [
+   "Wilkes-Barre",
+   "PA",
+   "USA"
+  ],
+  "1440": [
+   "Moab",
+   "UT",
+   "USA"
+  ],
+  "1444": [
+   "Park City",
+   "UT",
+   "USA"
+  ],
+  "1448": [
+   "Oxnard",
+   "CA",
+   "USA"
+  ],
+  "1450": [
+   "Palm Beach",
+   "FL",
+   "USA"
+  ],
+  "1451": [
+   "Boca Raton",
+   "FL",
+   "USA"
+  ],
+  "1453": [
+   "Fort Lauderdale",
+   "FL",
+   "USA"
+  ],
+  "1454": [
+   "Abu Dhabi",
+   null,
+   "ARE"
+  ],
+  "1457": [
+   "Innsbruck",
+   null,
+   "AUT"
+  ],
+  "1458": [
+   "Stuttgart",
+   null,
+   "DEU"
+  ],
+  "1469": [
+   "Asheville",
+   "NC",
+   "USA"
+  ],
+  "1470": [
+   "Bellevue",
+   "WA",
+   "USA"
+  ],
+  "1473": [
+   "Santa Cruz",
+   "CA",
+   "USA"
+  ],
+  "1476": [
+   "Charlotte",
+   "NC",
+   "USA"
+  ],
+  "1477": [
+   "Aspen",
+   "CO",
+   "USA"
+  ],
+  "1481": [
+   "Cleveland",
+   "OH",
+   "USA"
+  ],
+  "1483": [
+   "Niagara Falls",
+   "ON",
+   "CAN"
+  ],
+  "1484": [
+   "Gary",
+   "IN",
+   "USA"
+  ],
+  "1485": [
+   "Indianapolis",
+   "IN",
+   "USA"
+  ],
+  "1492": [
+   "Como",
+   null,
+   "ITA"
+  ],
+  "1519": [
+   "Belfast",
+   null,
+   "GBR"
+  ],
+  "1520": [
+   "Bristol",
+   null,
+   "GBR"
+  ],
+  "1524": [
+   "Liverpool",
+   null,
+   "GBR"
+  ],
+  "3578": [
+   "Antipolo",
+   "Rizal",
+   "PHL"
+  ],
+  "5630": [
+   "Spalding",
+   null,
+   "GBR"
+  ],
+  "1537": [
+   "Basel",
+   "BS",
+   "CHE"
+  ],
+  "1538": [
+   "St. Petersburg",
+   "FL",
+   "USA"
+  ],
+  "1539": [
+   "Bradenton",
+   "FL",
+   "USA"
+  ],
+  "1540": [
+   "Sarasota",
+   "FL",
+   "USA"
+  ],
+  "1541": [
+   "Atlantic City",
+   "NJ",
+   "USA"
+  ],
+  "1542": [
+   "Breckenridge",
+   "CO",
+   "USA"
+  ],
+  "1551": [
+   "Gatlinburg",
+   "TN",
+   "USA"
+  ],
+  "1554": [
+   "Biloxi",
+   "MS",
+   "USA"
+  ],
+  "1559": [
+   "Lusail",
+   null,
+   "QAT"
+  ],
+  "5656": [
+   "Zenica",
+   null,
+   "BIH"
+  ],
+  "1561": [
+   "Richmond",
+   "VA",
+   "USA"
+  ],
+  "1562": [
+   "Stamford",
+   "CT",
+   "USA"
+  ],
+  "1560": [
+   "Hartford",
+   "CT",
+   "USA"
+  ],
+  "5660": [
+   "Sharjah",
+   null,
+   "ARE"
+  ],
+  "1565": [
+   "Newark",
+   "NJ",
+   "USA"
+  ],
+  "3614": [
+   "Iloilo",
+   "Iloilo",
+   "PHL"
+  ],
+  "1567": [
+   "Key West",
+   "FL",
+   "USA"
+  ],
+  "1566": [
+   "Jersey City",
+   "NJ",
+   "USA"
+  ],
+  "1569": [
+   "New Haven",
+   "CT",
+   "USA"
+  ],
+  "1570": [
+   "Eugene",
+   "OR",
+   "USA"
+  ],
+  "1571": [
+   "Tacoma",
+   "WA",
+   "USA"
+  ],
+  "1572": [
+   "Salem",
+   "OR",
+   "USA"
+  ],
+  "3616": [
+   "Bacolod",
+   "Negros Occidental",
+   "PHL"
+  ],
+  "1575": [
+   "Koh Samui",
+   null,
+   "THA"
+  ],
+  "1576": [
+   "Montgomery",
+   "AL",
+   "USA"
+  ],
+  "1577": [
+   "Chattanooga",
+   "TN",
+   "USA"
+  ],
+  "1578": [
+   "Birmingham",
+   "AL",
+   "USA"
+  ],
+  "1579": [
+   "Columbia",
+   "SC",
+   "USA"
+  ],
+  "1580": [
+   "Myrtle Beach",
+   "SC",
+   "USA"
+  ],
+  "1585": [
+   "Panama City",
+   "FL",
+   "USA"
+  ],
+  "3637": [
+   "Dipolog",
+   "Zamboanga del Norte",
+   "PHL"
+  ],
+  "1591": [
+   "Jeddah",
+   null,
+   "SAU"
+  ],
+  "1592": [
+   "Clearwater",
+   "FL",
+   "USA"
+  ],
+  "3639": [
+   "Zamboanga",
+   "Zamboanga del Sur",
+   "PHL"
+  ],
+  "1596": [
+   "Cleveland",
+   "TN",
+   "USA"
+  ],
+  "1597": [
+   "Pigeon Forge",
+   "TN",
+   "USA"
+  ],
+  "5696": [
+   "Ras Al-Khaimah",
+   null,
+   "ARE"
+  ],
+  "5697": [
+   "Fujairah",
+   null,
+   "ARE"
+  ],
+  "1601": [
+   "Cupertino",
+   "CA",
+   "USA"
+  ],
+  "3650": [
+   "Canberra",
+   "ACT",
+   "AUS"
+  ],
+  "1608": [
+   "Melbourne",
+   "FL",
+   "USA"
+  ],
+  "1609": [
+   "Lancaster",
+   "PA",
+   "USA"
+  ],
+  "3660": [
+   "Hyderabad",
+   "TS",
+   "IND"
+  ],
+  "1612": [
+   "Hilo",
+   "HI",
+   "USA"
+  ],
+  "5710": [
+   "Al Ain",
+   null,
+   "ARE"
+  ],
+  "1615": [
+   "Honolulu",
+   "HI",
+   "USA"
+  ],
+  "3670": [
+   "Kozhikode",
+   "KL",
+   "IND"
+  ],
+  "1626": [
+   "Anchorage",
+   "AK",
+   "USA"
+  ],
+  "3680": [
+   "Surat",
+   "GJ",
+   "IND"
+  ],
+  "5730": [
+   "Haskovo",
+   null,
+   "BGR"
+  ],
+  "1635": [
+   "Kingston",
+   "ON",
+   "CAN"
+  ],
+  "1640": [
+   "Lincoln",
+   "NE",
+   "USA"
+  ],
+  "1647": [
+   "Norfolk",
+   "VA",
+   "USA"
+  ],
+  "1649": [
+   "Kuwait City",
+   null,
+   "KWT"
+  ],
+  "5748": [
+   "Hamilton",
+   "ON",
+   "CAN"
+  ],
+  "1653": [
+   "Ramallah",
+   null,
+   "PSE"
+  ],
+  "1654": [
+   "Manama",
+   null,
+   "BHR"
+  ],
+  "5751": [
+   "Paterson",
+   "NJ",
+   "USA"
+  ],
+  "5752": [
+   "Corpus Christi",
+   "TX",
+   "USA"
+  ],
+  "5753": [
+   "Fort Worth",
+   "TX",
+   "USA"
+  ],
+  "5754": [
+   "Baton Rouge",
+   "LA",
+   "USA"
+  ],
+  "5757": [
+   "Akron",
+   "OH",
+   "USA"
+  ],
+  "5759": [
+   "Providence",
+   "RI",
+   "USA"
+  ],
+  "1664": [
+   "Albuquerque",
+   "NM",
+   "USA"
+  ],
+  "7809": [
+   "Moulvibazar",
+   null,
+   "BGD"
+  ],
+  "5760": [
+   "Toledo",
+   "OH",
+   "USA"
+  ],
+  "5763": [
+   "Milwaukee",
+   "WI",
+   "USA"
+  ],
+  "5766": [
+   "Albany",
+   "NY",
+   "USA"
+  ],
+  "1674": [
+   "Minneapolis",
+   "MN",
+   "USA"
+  ],
+  "1675": [
+   "Thousand Oaks",
+   "CA",
+   "USA"
+  ],
+  "1676": [
+   "Alicante",
+   null,
+   "ESP"
+  ],
+  "5771": [
+   "Charlottetown",
+   "PE",
+   "CAN"
+  ],
+  "5775": [
+   "Regina",
+   "SK",
+   "CAN"
+  ],
+  "7827": [
+   "Cilegon",
+   null,
+   "IDN"
+  ],
+  "1683": [
+   "Sintra",
+   null,
+   "PRT"
+  ],
+  "1693": [
+   "Zaragoza",
+   null,
+   "ESP"
+  ],
+  "1694": [
+   "Fort Myers",
+   "FL",
+   "USA"
+  ],
+  "1695": [
+   "Yuba City",
+   "CA",
+   "USA"
+  ],
+  "1697": [
+   "Palestine",
+   "TX",
+   "USA"
+  ],
+  "1699": [
+   "Tyler",
+   "TX",
+   "USA"
+  ],
+  "5795": [
+   "Simi Valley",
+   "CA",
+   "USA"
+  ],
+  "1705": [
+   "Edmonton",
+   "AB",
+   "CAN"
+  ],
+  "3754": [
+   "Hobart",
+   "TAS",
+   "AUS"
+  ],
+  "1707": [
+   "Halifax",
+   "NS",
+   "CAN"
+  ],
+  "3755": [
+   "Cairns",
+   "QLD",
+   "AUS"
+  ],
+  "3757": [
+   "Mackay",
+   "QLD",
+   "AUS"
+  ],
+  "1710": [
+   "Qu\u00e9bec City",
+   "QC",
+   "CAN"
+  ],
+  "3761": [
+   "Gladstone",
+   "QLD",
+   "AUS"
+  ],
+  "7859": [
+   "Meerut",
+   "UP",
+   "IND"
+  ],
+  "3764": [
+   "Hervey Bay",
+   "QLD",
+   "AUS"
+  ],
+  "7866": [
+   "Gaya",
+   "BH",
+   "IND"
+  ],
+  "1731": [
+   "Winnipeg",
+   "MB",
+   "CAN"
+  ],
+  "1732": [
+   "Banff",
+   "AB",
+   "CAN"
+  ],
+  "1734": [
+   "Pretoria",
+   null,
+   "ZAF"
+  ],
+  "3786": [
+   "Warrnambool",
+   "VIC",
+   "AUS"
+  ],
+  "1739": [
+   "Stellenbosch",
+   null,
+   "ZAF"
+  ],
+  "1750": [
+   "Gibraltar",
+   null,
+   "GIB"
+  ],
+  "1766": [
+   "Adelaide",
+   "SA",
+   "AUS"
+  ],
+  "1768": [
+   "Wellington",
+   null,
+   "NZL"
+  ],
+  "1769": [
+   "Queenstown",
+   null,
+   "NZL"
+  ],
+  "1775": [
+   "Hamilton",
+   null,
+   "NZL"
+  ],
+  "3839": [
+   "Broome",
+   "WA",
+   "AUS"
+  ],
+  "3843": [
+   "Palmerston",
+   "NT",
+   "AUS"
+  ],
+  "1798": [
+   "Taoyuan",
+   null,
+   "TWN"
+  ],
+  "1799": [
+   "Christchurch",
+   null,
+   "NZL"
+  ],
+  "3849": [
+   "Sioux Falls",
+   "SD",
+   "USA"
+  ],
+  "3850": [
+   "Veldhoven",
+   null,
+   "NLD"
+  ],
+  "1803": [
+   "Dunedin",
+   null,
+   "NZL"
+  ],
+  "1807": [
+   "Whang\u0101rei",
+   null,
+   "NZL"
+  ],
+  "1810": [
+   "Lower Hutt",
+   null,
+   "NZL"
+  ],
+  "3863": [
+   "Troms\u00f8",
+   null,
+   "NOR"
+  ],
+  "5915": [
+   "Victoria",
+   "BC",
+   "CAN"
+  ],
+  "3869": [
+   "Brasilia",
+   "DF",
+   "BRA"
+  ],
+  "3872": [
+   "Gramado",
+   "RS",
+   "BRA"
+  ],
+  "5921": [
+   "Kelowna",
+   "BC",
+   "CAN"
+  ],
+  "3877": [
+   "Curitiba",
+   "PR",
+   "BRA"
+  ],
+  "1832": [
+   "Cebu City",
+   "Cebu",
+   "PHL"
+  ],
+  "5933": [
+   "Yellowknife",
+   "NT",
+   "CAN"
+  ],
+  "7984": [
+   "El Paso",
+   "TX",
+   "USA"
+  ],
+  "1841": [
+   "Palma de Mallorca",
+   null,
+   "ESP"
+  ],
+  "3890": [
+   "B\u00fazios",
+   "RJ",
+   "BRA"
+  ],
+  "5939": [
+   "Whitehorse",
+   "YT",
+   "CAN"
+  ],
+  "3896": [
+   "Ku\u015fadas\u0131",
+   null,
+   "TUR"
+  ],
+  "1849": [
+   "Krak\u00f3w",
+   null,
+   "POL"
+  ],
+  "3217": [
+   "Magelang",
+   null,
+   "IDN"
+  ],
+  "1851": [
+   "Nara",
+   "Nara",
+   "JPN"
+  ],
+  "1852": [
+   "Kobe",
+   "Hy\u014dgo",
+   "JPN"
+  ],
+  "1853": [
+   "\u014csaka",
+   "\u014csaka",
+   "JPN"
+  ],
+  "3218": [
+   "Semarang",
+   null,
+   "IDN"
+  ],
+  "1856": [
+   "Milpitas",
+   "CA",
+   "USA"
+  ],
+  "3906": [
+   "Okazaki",
+   "Aichi",
+   "JPN"
+  ],
+  "1862": [
+   "Berkeley",
+   "CA",
+   "USA"
+  ],
+  "1863": [
+   "San Mateo",
+   "CA",
+   "USA"
+  ],
+  "1864": [
+   "Fremont",
+   "CA",
+   "USA"
+  ],
+  "1865": [
+   "Oakland",
+   "CA",
+   "USA"
+  ],
+  "3918": [
+   "Sedona",
+   "AZ",
+   "USA"
+  ],
+  "3221": [
+   "Surakarta",
+   null,
+   "IDN"
+  ],
+  "8018": [
+   "Tucson",
+   "AZ",
+   "USA"
+  ],
+  "1876": [
+   "Sunnyvale",
+   "CA",
+   "USA"
+  ],
+  "1877": [
+   "Boise",
+   "ID",
+   "USA"
+  ],
+  "1878": [
+   "Mountain View",
+   "CA",
+   "USA"
+  ],
+  "3927": [
+   "Florianopolis",
+   "SC",
+   "BRA"
+  ],
+  "1884": [
+   "Flagstaff",
+   "AZ",
+   "USA"
+  ],
+  "1885": [
+   "Naples",
+   "FL",
+   "USA"
+  ],
+  "5982": [
+   "Beaverton",
+   "OR",
+   "USA"
+  ],
+  "1886": [
+   "Gda\u0144sk",
+   null,
+   "POL"
+  ],
+  "1890": [
+   "Nice",
+   null,
+   "FRA"
+  ],
+  "5987": [
+   "Hillsboro",
+   "OR",
+   "USA"
+  ],
+  "1893": [
+   "Sliven",
+   null,
+   "BGR"
+  ],
+  "8040": [
+   "Brampton",
+   "ON",
+   "CAN"
+  ],
+  "8042": [
+   "Ajax",
+   "ON",
+   "CAN"
+  ],
+  "3947": [
+   "Cardiff",
+   null,
+   "GBR"
+  ],
+  "1900": [
+   "Ploie\u0219ti",
+   null,
+   "ROU"
+  ],
+  "1898": [
+   "Bra\u0219ov",
+   null,
+   "ROU"
+  ],
+  "8044": [
+   "Cornwall",
+   "ON",
+   "CAN"
+  ],
+  "5995": [
+   "West Linn",
+   "OR",
+   "USA"
+  ],
+  "3948": [
+   "Oxford",
+   null,
+   "GBR"
+  ],
+  "1902": [
+   "Sibiu",
+   null,
+   "ROU"
+  ],
+  "1906": [
+   "Brno",
+   null,
+   "CZE"
+  ],
+  "3949": [
+   "Bath",
+   null,
+   "GBR"
+  ],
+  "6000": [
+   "Bellingham",
+   "WA",
+   "USA"
+  ],
+  "1909": [
+   "Katowice",
+   null,
+   "POL"
+  ],
+  "3967": [
+   "Maracaibo",
+   "ZU",
+   "VEN"
+  ],
+  "8073": [
+   "Lawrence",
+   "KS",
+   "USA"
+  ],
+  "1941": [
+   "Pozna\u0144",
+   null,
+   "POL"
+  ],
+  "6040": [
+   "Laguna Beach",
+   "CA",
+   "USA"
+  ],
+  "8090": [
+   "Roseville",
+   "CA",
+   "USA"
+  ],
+  "8091": [
+   "Rocklin",
+   "CA",
+   "USA"
+  ],
+  "3996": [
+   "Noida",
+   "UP",
+   "IND"
+  ],
+  "8093": [
+   "Elk Grove",
+   "CA",
+   "USA"
+  ],
+  "3997": [
+   "Gurugram",
+   "HR",
+   "IND"
+  ],
+  "4005": [
+   "Buffalo",
+   "NY",
+   "USA"
+  ],
+  "6054": [
+   "Santa Rosa",
+   "CA",
+   "USA"
+  ],
+  "4008": [
+   "Burlington",
+   "VT",
+   "USA"
+  ],
+  "7310": [
+   "Ca Mau",
+   null,
+   "VNM"
+  ],
+  "4012": [
+   "Syracuse",
+   "NY",
+   "USA"
+  ],
+  "4013": [
+   "Watertown",
+   "NY",
+   "USA"
+  ],
+  "4014": [
+   "Jaipur",
+   "RJ",
+   "IND"
+  ],
+  "1969": [
+   "Rijeka",
+   null,
+   "HRV"
+  ],
+  "1970": [
+   "Sjenica",
+   null,
+   "SRB"
+  ],
+  "4019": [
+   "Jackson",
+   "MS",
+   "USA"
+  ],
+  "4020": [
+   "Greensboro",
+   "NC",
+   "USA"
+  ],
+  "4021": [
+   "Memphis",
+   "TN",
+   "USA"
+  ],
+  "4022": [
+   "St. Louis",
+   "MO",
+   "USA"
+  ],
+  "4023": [
+   "Roswell",
+   "NM",
+   "USA"
+  ],
+  "6066": [
+   "Budva",
+   null,
+   "MNE"
+  ],
+  "4025": [
+   "Newport",
+   "RI",
+   "USA"
+  ],
+  "6071": [
+   "Provo",
+   "UT",
+   "USA"
+  ],
+  "4030": [
+   "Salem",
+   "MA",
+   "USA"
+  ],
+  "4034": [
+   "Omaha",
+   "NE",
+   "USA"
+  ],
+  "6083": [
+   "Grand Junction",
+   "CO",
+   "USA"
+  ],
+  "4036": [
+   "Cheyenne",
+   "WY",
+   "USA"
+  ],
+  "4038": [
+   "Charleston",
+   "WV",
+   "USA"
+  ],
+  "1991": [
+   "\u00d6stersund",
+   null,
+   "SWE"
+  ],
+  "4040": [
+   "Amarillo",
+   "TX",
+   "USA"
+  ],
+  "4039": [
+   "Lexington",
+   "KY",
+   "USA"
+  ],
+  "6089": [
+   "Billings",
+   "MT",
+   "USA"
+  ],
+  "2000": [
+   "Tampere",
+   null,
+   "FIN"
+  ],
+  "8159": [
+   "Fredericksburg",
+   "TX",
+   "USA"
+  ],
+  "8164": [
+   "Dayton",
+   "OH",
+   "USA"
+  ],
+  "4071": [
+   "Borovskii",
+   "Tyumen oblast",
+   "RUS"
+  ],
+  "6122": [
+   "Tigard",
+   "OR",
+   "USA"
+  ],
+  "2026": [
+   "Joensuu",
+   null,
+   "FIN"
+  ],
+  "2029": [
+   "Lahti",
+   null,
+   "FIN"
+  ],
+  "8173": [
+   "Cuero",
+   "TX",
+   "USA"
+  ],
+  "6133": [
+   "Scottsdale",
+   "AZ",
+   "USA"
+  ],
+  "9360": [
+   "Riverside",
+   "CA",
+   "USA"
+  ],
+  "8190": [
+   "Destin",
+   "FL",
+   "USA"
+  ]
+ }
+}
