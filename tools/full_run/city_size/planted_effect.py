@@ -162,12 +162,12 @@ def analyse(files):
                             crossings_recomputed=n, slope_as_estimated_pct=r.pct_of_mean_per_tenfold,
                             slope_real_pct=r.slope / kappa / mean * 100, slope_real_lo=float(np.quantile(dr, .025)),
                             slope_real_hi=float(np.quantile(dr, .975))))
-    O = pd.DataFrame(res)
-    O["slope_real_minus_unplanted"] = O.slope_real_pct - O.row.map(O[O.planted_share_per_tenfold == 0].set_index(
-        "row").slope_real_pct)
+    out = pd.DataFrame(res)
+    unplanted = out[out.planted_share_per_tenfold == 0].set_index("row").slope_real_pct
+    out["slope_real_minus_unplanted"] = out.slope_real_pct - out.row.map(unplanted)
     print("common-shift constant", json.dumps({k: cs[k] for k in ("value", "ci95")}))
-    print(O.round(3).to_string(index=False))
-    O.to_csv(remade("robustness/planted_effect.csv"), index=False, float_format="%.6g")
+    print(out.round(3).to_string(index=False))
+    out.to_csv(remade("robustness/planted_effect.csv"), index=False, float_format="%.6g")
 
 
 if __name__ == "__main__":
