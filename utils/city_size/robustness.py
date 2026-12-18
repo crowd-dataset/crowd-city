@@ -10,6 +10,17 @@ Definitions:
   stand-in is kept as a comparison.
 - Companion with box height and duration held: Frisch-Waugh within video (y and the companion indicator residualised
   on video-demeaned median box height and duration), SE clustered by video as within_video().
+- Daytime, walking alone (exploratory, added later): the main row on tracks filmed in daylight (time of day of
+  the segment in the mapping) by pedestrians with nobody near them (loose companion rule, the "alone" of the
+  companion contrast; step frequency of crossers also with joined identities, as there), localities with >= 50 such
+  tracks. Footpath walkers have no companion classification, so that measure has no such row.
+- Within channel (exploratory, added later): locality-by-channel means of the localities of the main row on
+  log10 GHSL population with channel fixed effects (and with channel and country fixed effects), channels that filmed
+  at least two of those localities; also at crossing level. SE clustered by country.
+- National stature (exploratory, added after the main results): the pooled GHSL row on the localities whose country
+  has a mean adult height (reference_data/height_data.csv, 2019, mean of men and women), without and with the centred
+  height as a covariate; height coefficient per 10 cm in % of the measure's mean.
+- Equivalence (TOST): the 90 % interval of the share of the classic relation of each main row against +-50 %.
 """
 import re
 
@@ -19,7 +30,7 @@ from scipy import stats
 
 from utils.city_size.measures import MEASURES
 from utils.city_size.regression import ols_cluster, within_video
-from utils.city_size.sources import save_json
+from utils.city_size.sources import ROOT, save_json
 
 
 def robustness_results(src, data, cal, R, lidar, check):
@@ -36,11 +47,12 @@ def robustness_results(src, data, cal, R, lidar, check):
     RNG = np.random.default_rng(20261220)
     res = {}
 
-    def conv(b, se, mean, speed, kind="between"):
-        """% of mean per unit x, with CI; speed in real units (/constant of the kind, its draws)."""
+    def conv(b, se, mean, speed, kind="between", rng=None):
+        """% of mean per unit x, with CI; speed in real units (/constant of the kind, its draws). rng: a generator of
+        its own (rows added later, so that the draws of the earlier rows stay as they were)."""
         if speed:
             a_, dd_ = CONV[kind]
-            d = 100 * RNG.normal(b, se, ND) / dd_ / mean
+            d = 100 * (rng or RNG).normal(b, se, ND) / dd_ / mean
             return {"pct": 100 * b / a_ / mean, "pct_lo": float(np.quantile(d, .025)),
                     "pct_hi": float(np.quantile(d, .975)), "constant": kind}
         return {"pct": 100 * b / mean, "pct_lo": 100 * (b - 1.96 * se) / mean, "pct_hi": 100 * (b + 1.96 * se) / mean}
@@ -250,7 +262,7 @@ def robustness_results(src, data, cal, R, lidar, check):
     CLASSIC_PCT = R["classic_pct_per_tenfold_at_mean"]     # classic slope, % of our mean speed per tenfold
     RNG_SH = np.random.default_rng(20261226)
 
-    def add_shares(r_, key, M, mean, sp):
+    def add_shares(r_, key, M, mean, sp, rng=None):
         """Share (in %) of the classic relation of a robustness row = its % per tenfold in speed terms / classic % per
         tenfold.
         Speed: real % (common-shift constant, draws carried). Step frequency: % x elasticity (literature, fixed; lidar,
@@ -265,7 +277,7 @@ def robustness_results(src, data, cal, R, lidar, check):
                     r_[f"share_{tag}{q}"] = 100 * m[src + q]       # main results shares are fractions
             return
         if "se" in r_ and r_.get("se") is not None:
-            bd = RNG_SH.normal(r_["slope"], r_["se"], ND)
+            bd = (rng or RNG_SH).normal(r_["slope"], r_["se"], ND)
             if sp:
                 sh = 100 * (100 * bd / KBD / mean) / CLASSIC_PCT
                 r_["share_speed"] = 100 * (100 * r_["slope"] / KB / mean) / CLASSIC_PCT
@@ -285,6 +297,47 @@ def robustness_results(src, data, cal, R, lidar, check):
     # ============================================================================== robustness rows,
     # between-country,
     # log difference
+    K = src.csv("crossings/companions.csv.gz", dtype={"track": str, "segment": str})
+    # time of day of each segment (0 day, 1 night) from the mapping; a segment is named video_start_rate
+    night = {}
+    for r in mp.itertuples():
+        tods, starts = _pll(r.time_of_day), _pll(r.start_time)
+        for i, vid in enumerate(_pl(r.videos)):
+            for a, t_ in zip(starts[i] if i < len(starts) else [], tods[i] if i < len(tods) else []):
+                night[f"{vid}_{a}"] = t_
+    # columns of the stored tables these rows read: none gives the weather or the state of the road
+    cols = (list(mp.columns) + list(P_ALL.columns) + list(K.columns) +
+            list(src.csv("step_frequency/tracks_v2.csv.gz", nrows=1).columns))
+    res["weather_columns"] = sorted(c for c in cols if re.search(r"weather|rain|wet|dry|snow|surface", c, re.I))
+    RNG_REV = np.random.default_rng(20261228)       # draws of the rows added after the main results
+    RNG_ST = np.random.default_rng(20261229)        # draws of the stature rows
+    # country mean height of adults, 2019 (mean of men and women), by ISO3 code
+    HLAB = "reference_data/height_data.csv"
+    _h = pd.read_csv(ROOT / HLAB)
+    HEIGHT = ((_h.meanHeightMale + _h.meanHeightFemale) / 2).set_axis(_h.cca3)
+
+    def fe_slope(d, y, x, fes):
+        """Slope of y on x with fixed effects for each column of fes (Frisch-Waugh), SE clustered by country with
+        the small-sample factor of ols_cluster (parameters: x, the constant and the fixed effects)."""
+        yv, xv = d[y].to_numpy(float), d[x].to_numpy(float)
+        if len(fes) == 1:
+            g_ = d[fes[0]]
+            yr = yv - d.groupby(fes[0])[y].transform("mean").to_numpy()
+            xr = xv - d.groupby(fes[0])[x].transform("mean").to_numpy()
+            p_ = int(g_.nunique()) + 1
+        else:
+            Dm = np.column_stack([pd.get_dummies(d[f], dtype=float).to_numpy() for f in fes])
+            res_ = np.column_stack([yv, xv]) - Dm @ np.linalg.lstsq(Dm, np.column_stack([yv, xv]), rcond=None)[0]
+            yr, xr = res_[:, 0], res_[:, 1]
+            p_ = int(np.linalg.matrix_rank(Dm)) + 1
+        b = (xr * yr).sum() / (xr ** 2).sum()
+        e = yr - b * xr
+        gs = pd.factorize(d.iso3)[0]
+        Gn, n_ = gs.max() + 1, len(d)
+        sc = np.bincount(gs, xr * e)
+        se = np.sqrt((sc ** 2).sum() / (xr ** 2).sum() ** 2 * Gn / (Gn - 1) * (n_ - 1) / (n_ - p_))
+        return float(b), float(se)
+
     rob = {}
     for M in MEAS:
         sp = SPEED[M]
@@ -342,19 +395,112 @@ def robustness_results(src, data, cal, R, lidar, check):
                          "source": src.label(STORED[M])}
         for key, r_ in rows.items():
             r_ = dict(r_)
-            if "se" in r_ and r_.get("se") is not None:
+            if key == "thr50" and sp:      # the main row: its interval as in the city-size table, one value per row
+                m_ = R[M]["rows"]["pooled_ghsl"]
+                r_.update({"pct": m_["real_pct"], "pct_lo": m_["real_pct_lo"], "pct_hi": m_["real_pct_hi"],
+                           "constant": "between"})
+            elif "se" in r_ and r_.get("se") is not None:
                 r_.update(conv(r_["slope"], r_["se"], mean, sp))
             else:
                 r_.update(conv_ci(r_["slope"], r_["lo"], r_["hi"], mean, sp))
             r_ = {k: v for k, v in r_.items() if not isinstance(v, (dict, list))}
             add_shares(r_, key, M, mean, sp)
             rows[key] = r_
+        # ---------------------------------------------------------------- rows added later (exploratory)
+        new = {}
+        mr = data.model(real=sp)        # a model of its own, so that the draws of the rows above stay as they were
+        Xn = X[M].assign(night=X[M].segment.str.rsplit("_", n=1).str[0].map(night))
+        check(f"{M} tracks with a time of day in the mapping", int(Xn.night.isna().sum()), 0, 0,
+              src.label("localities/mapping.csv.gz"))
+        if M != "sf_v2_footpath":
+            Xd = Xn.merge(K, on=["segment", "track"], how="left")
+            Xd = Xd[(Xd.frames > 0) & (Xd.night == 0) & (Xd.any_near_loose == 0)]
+            if not sp:
+                Xd = Xd[Xd.ids == "joined"]
+            Ld = data.loc_table(Xd, 50).dropna(subset=["lpop_ghsl"])
+            check(f"{M} daytime-alone localities are localities of the main row",
+                  int((~Ld.index.isin(S1.index)).sum()), 0, 0, src.label("crossings/companions.csv.gz"))
+            for fe, tag in ((False, "pooled"), (True, "within")):
+                r_ = mr.row(f"daytime, alone, {tag}", Ld, "lpop_ghsl", fe=fe)
+                new[f"day_alone_{tag}"] = {**r_, "n_tracks": int(Ld.n.sum()), "exploratory": True,
+                                           "night_share_all_tracks": float(Xn.night.mean())}
+        TRK = src.label("crossings/reliable_crossings.csv.gz" if sp else "step_frequency/tracks_v2.csv.gz")
+        Tm = X[M][X[M]["loc"].isin(S1.index)]
+        nl = Tm.groupby("channel")["loc"].nunique()
+        Tc = Tm[Tm.channel.isin(nl[nl >= 2].index)].join(data.info[["lpop_ghsl"]], on="loc")
+        C = Tc.groupby(["channel", "loc"]).agg(mean=("y", "mean"), n=("y", "size"), lpop_ghsl=("lpop_ghsl", "first"),
+                                               iso3=("iso3", "first")).reset_index()
+        check(f"{M} within-channel cells: tracks", int(C.n.sum()), len(Tc), 0, TRK)
+        b_, se_, _ = ols_cluster(C["mean"].to_numpy(), np.column_stack(
+            [C.lpop_ghsl, pd.get_dummies(C.channel, drop_first=True, dtype=float)]), C.iso3)
+        info_ch = {"n_localities": int(C["loc"].nunique()), "n_cells": int(len(C)),
+                   "n_channels": int(C.channel.nunique()), "n_tracks": int(len(Tc)),
+                   "n_countries": int(C.iso3.nunique()),
+                   "channels_in_two_plus_countries": int((C.groupby("channel").iso3.nunique() > 1).sum()),
+                   "exploratory": True}
+        for key, d_, yv, fes in (("channel_pooled", C, "mean", ["channel"]),
+                                 ("channel_within", C, "mean", ["channel", "iso3"]),
+                                 ("channel_crossings", Tc, "y", ["channel"])):
+            b, se = fe_slope(d_, yv, "lpop_ghsl", fes)
+            new[key] = {"slope": b, "se": se, "lo": b - 1.96 * se, "hi": b + 1.96 * se, **info_ch}
+            if key == "channel_pooled":
+                check(f"{M} within channel: slope = OLS with channel dummies", b, float(b_[1]), 1e-10, TRK)
+                check(f"{M} within channel: SE = OLS with channel dummies", se, float(se_[1]), 1e-10, TRK)
+        for key, r_ in new.items():
+            r_ = {k: v for k, v in r_.items() if not isinstance(v, (dict, list))}
+            r_.update(conv(r_["slope"], r_["se"], mean, sp, rng=RNG_REV))
+            add_shares(r_, key, M, mean, sp, rng=RNG_REV)
+            rows[key] = r_
+        # national stature (exploratory, added after the main results): the pooled GHSL row on the localities whose
+        # country has a mean height, without and with the centred height as a covariate
+        Sh = S1.assign(height=S1.iso3.map(HEIGHT)).dropna(subset=["height"])
+        Sh = Sh.assign(height_c=Sh.height - Sh.height.mean())
+        yh = Sh["mean"].to_numpy()
+        b0, se0, _ = ols_cluster(yh, Sh[["lpop_ghsl"]].to_numpy(float), Sh.iso3)
+        b1, se1, _ = ols_cluster(yh, Sh[["lpop_ghsl", "height_c"]].to_numpy(float), Sh.iso3)
+        r0 = mr.row("stature sample", Sh, "lpop_ghsl")
+        check(f"{M} stature sample: slope = model row", float(b0[1]), r0["slope"], 1e-12, HLAB)
+        hinfo = {"n_localities": int(len(Sh)), "n_countries": int(Sh.iso3.nunique()),
+                 "localities_without_height": int(len(S1) - len(Sh)),
+                 "countries_without_height": sorted(S1.iso3[~S1.iso3.isin(HEIGHT.index)].unique().tolist()),
+                 "exploratory": True}
+        hc = conv(10 * b1[2], 10 * se1[2], mean, sp, rng=RNG_ST)
+        res.setdefault("stature", {})[M] = {
+            **{k: v for k, v in hinfo.items()}, "height_per_10cm_pct": hc["pct"], "height_per_10cm_pct_lo":
+            hc["pct_lo"], "height_per_10cm_pct_hi": hc["pct_hi"], "height_coef": float(b1[2]),
+            "height_se": float(se1[2]), "height_mean_cm": float(Sh.height.mean()),
+            "corr_height_lpop": float(np.corrcoef(Sh.height, Sh.lpop_ghsl)[0, 1]),
+            "spearman_height_lpop": float(stats.spearmanr(Sh.height, Sh.lpop_ghsl)[0])}
+        for key, b_, se_ in (("stature_without", b0[1], se0[1]), ("stature_with", b1[1], se1[1])):
+            r_ = {"slope": float(b_), "se": float(se_), "lo": float(b_ - 1.96 * se_), "hi": float(b_ + 1.96 * se_),
+                  **{k: v for k, v in hinfo.items() if not isinstance(v, list)}}
+            r_.update(conv(r_["slope"], r_["se"], mean, sp, rng=RNG_ST))
+            add_shares(r_, key, M, mean, sp, rng=RNG_ST)
+            rows[key] = r_
         rob[M] = {"mean": mean, "rows": rows}
     res["robustness"] = rob
     res["classic_max_pop"] = CLASSIC_MAX_POP
 
+    # ============================================================================== equivalence (TOST)
+    # Each main row of the city-size table: 90 % interval of the share of the classic relation (quantiles 5 and 95 %
+    # of the draws behind the table's share), equivalent within +-margin when the whole interval lies inside it
+    # (two one-sided tests at alpha 0.05). Smallest margin with equivalence = max |90 % end|. The margin was set by
+    # after the main results.
+    EQ_MARGIN = 50.0
+    eq = []
+    for M in MEAS:
+        for key, r_ in R[M]["rows"].items():
+            for tag, col in ((("speed", "share"),) if SPEED[M] else (("lit", "share_lit"), ("lidar", "share_lidar"))):
+                lo, hi = 100 * r_[col + "_lo05"], 100 * r_[col + "_up95"]
+                check(f"equivalence {M} {key} {tag}: 90 % interval inside the 95 % interval",
+                      float(lo >= 100 * r_[col + "_lo"] and hi <= 100 * r_[col + "_hi"]), 1.0, 0, "main results")
+                ok = bool(-EQ_MARGIN < lo and hi < EQ_MARGIN)
+                eq.append({"measure": M, "spec": key, "elasticity": tag, "n_localities": int(r_["n_localities"]),
+                           "share": 100 * r_[col], "lo90": lo, "hi90": hi, "passes": ok,
+                           "min_margin": max(abs(lo), abs(hi))})
+    res["equivalence"] = {"margin": EQ_MARGIN, "rows": eq}
+
     # ============================================================================== controls
-    K = src.csv("crossings/companions.csv.gz", dtype={"track": str, "segment": str})
 
     def within_video_ctrl(T, col, covs):
         """within_video() with covariates held (Frisch-Waugh within video); SE clustered by video."""

@@ -34,7 +34,8 @@ TITLES = {"city_size": "City size and walking pace",
           "controls": "Positive controls", "income": "National income and pace",
           "field_studies": "Comparison with hand-timed walking speeds",
           "classic_places": "The places of the classic study",
-          "step_frequency_confirmed": "Step frequency of confirmed road crossings"}
+          "step_frequency_confirmed": "Step frequency of confirmed road crossings",
+          "equivalence": "Equivalence of the main rows with no relation"}
 
 
 def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=print):

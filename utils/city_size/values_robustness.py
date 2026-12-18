@@ -16,6 +16,8 @@ def add_robustness_values(src, values, R, R2):
     D = {"P_speed": "crossing speed", "sf_v2_crossers": "step frequency v2, crossers",
          "sf_v2_footpath": "step frequency v2, footpaths"}
     NUM = ["One", "Two", "Three", "Four", "Five", "Six"]
+    MEAS_N = {"P_speed": "crossing speed", "sf_v2_crossers": "step frequency, crossers",
+              "sf_v2_footpath": "step frequency, footpaths"}
 
     # ------------------------------------------------------------------ data set
     values.topic = "Data and selection of footage"
@@ -168,7 +170,13 @@ def add_robustness_values(src, values, R, R2):
           "below_classic_within": "BelowClassicWithin", "below1m_pooled": "BelowOneMPool",
           "below1m_within": "BelowOneMWithin", "quadratic": "Quadratic", "between_ghsl": "BetweenGhsl",
           "between_map": "BetweenMap", "log_difference": "LogDiff", "iv_ghsl_by_map": "IvGhsl",
-          "iv_map_by_ghsl": "IvMap"}
+          "iv_map_by_ghsl": "IvMap", "day_alone_pooled": "DayAlonePool", "day_alone_within": "DayAloneWithin",
+          "channel_pooled": "ChannelPool", "channel_within": "ChannelWithin", "channel_crossings": "ChannelCrossings",
+          "stature_without": "StatureWithout", "stature_with": "StatureWith"}
+    # counts of the rows added after the main results (exploratory)
+    RNEW = {"n_tracks": ("Tracks", "tracks"), "n_countries": ("Countries", "countries"),
+            "n_channels": ("Channels", "channels"), "n_cells": ("Cells", "locality-by-channel cells"),
+            "channels_in_two_plus_countries": ("ChannelsMultiCountry", "channels filming in two or more countries")}
     for M, rb in R2["robustness"].items():
         for k, r in rb["rows"].items():
             p = f"rob{T[M]}{RN[k]}"
@@ -181,6 +189,11 @@ def add_robustness_values(src, values, R, R2):
             if "n_localities" in r:
                 add(f"{p}N", r["n_localities"], 0, "localities", f"{D[M]}: robustness row {k}, localities "
                     f"(countries for " f"between rows)")
+            if r.get("exploratory") and k != "composition":
+                for c_, (nm, u) in RNEW.items():
+                    if c_ in r:
+                        add(f"{p}{nm}", r[c_], 0, u, f"{D[M]}: robustness row {k} (exploratory, added later), "
+                            f"{u}")
             if "first_stage_F_iid" in r:
                 add(f"{p}F", r["first_stage_F_iid"], 0, "", f"{D[M]}: first-stage F (iid), {k}")
             # share of the classic relation (%): speed with the common-shift constant; step frequency with the
@@ -631,6 +644,11 @@ def add_robustness_values(src, values, R, R2):
            ("below_classic_within", "Below CLASSICM, within country$^{e}$"),
            ("below1m_pooled", "Below 1 million, pooled"), ("below1m_within", "Below 1 million, within country"),
            ("quadratic", "Quadratic term$^{f}$"), ("composition", "Composition-adjusted$^{b}$"),
+           ("day_alone_pooled", "Daytime, walking alone, pooled$^{g}$"),
+           ("day_alone_within", "Daytime, walking alone, within country$^{g}$"),
+           ("channel_pooled", "Within channel$^{h}$"), ("channel_within", "Within channel and country$^{h}$"),
+           ("stature_without", "Localities with national height, pooled$^{i}$"),
+           ("stature_with", "With national mean height$^{i}$"),
            ("between_ghsl", "Between countries, GHSL$^{c}$"), ("between_map", "Between countries, mapping$^{c}$"),
            ("iv_ghsl_by_map", "GHSL instrumented by mapping$^{d}$"),
            ("iv_map_by_ghsl", "Mapping instrumented by GHSL$^{d}$")]
@@ -639,12 +657,23 @@ def add_robustness_values(src, values, R, R2):
          r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}", r"Row & $n$ & \% per tenfold & $n$ & \% per "
          r"tenfold & $n$ & \% per tenfold \\", r"\midrule"]
     CM = R2["classic_max_pop"]
+    WEATHER = ("the stored tables hold no weather or road-surface variable, so dry conditions cannot be required."
+               if not R2["weather_columns"] else "dry conditions not required (columns " +
+               ", ".join(R2["weather_columns"]) + ").")
+    ST = R2["stature"]
+    HT = ("height coefficient in % of the mean per 10 cm: " + "; ".join(
+        f"{D[M]} {ci(ST[M]['height_per_10cm_pct'], ST[M]['height_per_10cm_pct_lo'], ST[M]['height_per_10cm_pct_hi'])}"
+        for M in T) + f"; localities without a national height: {ST['P_speed']['localities_without_height']} "
+        f"(crossing speed), {ST['sf_v2_crossers']['localities_without_height']} (step frequency, crossers), "
+        f"{ST['sf_v2_footpath']['localities_without_height']} (footpaths)").replace("$-$", "-")
+    CH = "; ".join(f"{D[M]}: {i0(R2['robustness'][M]['rows']['channel_pooled']['n_channels'])} channels" for M in T)
     for k, lab in ORD:
         lab = lab.replace("CLASSICM", f"{CM / 1e6:.0f} million")
         cells = []
         for M in T:
-            r = R2["robustness"][M]["rows"][k]
-            cells.append(f"{i0(r.get('n_localities', 0))} & {ci(r['pct'], r['pct_lo'], r['pct_hi'])}")
+            r = R2["robustness"][M]["rows"].get(k)
+            cells.append("-- & --" if r is None else
+                         f"{i0(r.get('n_localities', 0))} & {ci(r['pct'], r['pct_lo'], r['pct_hi'])}")
         if k == "composition":
             L.append(r"\addlinespace")
         L.append(f"{lab} & " + " & ".join(cells) + r" \\")
@@ -663,9 +692,110 @@ def add_robustness_values(src, values, R, R2):
         "figures are not one quantity with independent errors (speed also depends on their log difference), "
         "so these rows do not correct for attenuation; bootstrap CI (2,000 country "
         "resamples), speed with the between-segment constant at its point value. (e) Localities "
-        "with a GHSL population below " f"{CM / 1e6:.0f} million, the population range of the classic study (cut-off "
-        f"to be confirmed from the original). " "(f) Coefficient of the squared centred log10 population added "
-        "to the pooled GHSL model, in % of the mean per (tenfold)$^2$.")
+        "with a GHSL population below " f"{CM / 1e6:.0f} million, the population range of the classic study. "
+        "(f) Coefficient of the squared centred log10 population added "
+        "to the pooled GHSL model, in % of the mean per (tenfold)$^2$. (g) Exploratory, added after "
+        "the main results: the "
+        "conditions of the classic study, tracks filmed in daylight (time of day of the segment) of pedestrians with "
+        "nobody near them (loose companion rule), localities with at least 50 such tracks; " + WEATHER +
+        " Footpath walkers have no companion classification, so this row is given for crossing speed and the step "
+        "frequency of crossers only. (h) Exploratory, added after the main results: locality-by-channel means of the "
+        "localities of the main row on log10 population with channel fixed effects (and country fixed effects), "
+        "channels that filmed at least two of those localities (" + CH + "); n = localities. (i) Exploratory, "
+        "added after the main results: the pooled GHSL row on the localities whose country has a mean adult height "
+        "(2019, mean of men and women), without and with the centred national height as a covariate; " + HT +
+        ". Rows within country are not affected by a national covariate.")
+
+    # national stature (exploratory, added after the main results)
+    values.topic = "National stature and pace"
+    HS = "reference_data/height_data.csv; calculated in utils/city_size/robustness.py"
+    for M in T:
+        st_ = R2["stature"][M]
+        p = f"stature{T[M]}"
+        add_ci(f"{p}HeightPct", st_["height_per_10cm_pct"], st_["height_per_10cm_pct_lo"],
+               st_["height_per_10cm_pct_hi"], 2, "% of mean per 10 cm" + (" (real)" if M == "P_speed" else ""),
+               f"{D[M]}: coefficient of national mean height in the pooled GHSL row, per 10 cm", HS)
+        add(f"{p}Corr", st_["corr_height_lpop"], 2, "", f"{D[M]}: Pearson correlation of national mean height with "
+            f"log10 GHSL population over the localities of the main row with a height", HS, sign=True)
+        add(f"{p}Spearman", st_["spearman_height_lpop"], 2, "", f"{D[M]}: Spearman correlation of national mean "
+            f"height with log10 GHSL population over the same localities", HS, sign=True)
+        add(f"{p}Dropped", st_["localities_without_height"], 0, "localities",
+            f"{D[M]}: localities of the main row whose country has no mean height", HS)
+        add(f"{p}DroppedCountries", len(st_["countries_without_height"]), 0, "countries",
+            f"{D[M]}: countries of the main row without a mean height ({', '.join(st_['countries_without_height'])})",
+            HS)
+        add(f"{p}MeanCm", st_["height_mean_cm"], 1, "cm", f"{D[M]}: mean of the national height over the "
+            f"localities (the centre of the covariate)", HS)
+
+    # equivalence of each main row with no relation (TOST against +-margin of the classic relation)
+    values.topic = "Equivalence tests of the main rows"
+    EQ = R2["equivalence"]
+    EQR = pd.DataFrame(EQ["rows"])
+    SPK = {"pooled_ghsl": "PoolGhsl", "pooled_map": "PoolMap", "within_ghsl": "WithinGhsl",
+           "within_map": "WithinMap", "gdp_ghsl": "GdpGhsl", "gdp_map": "GdpMap"}
+    SPL = {"pooled_ghsl": "GHSL, pooled", "pooled_map": "Mapping, pooled", "within_ghsl": "GHSL, within country",
+           "within_map": "Mapping, within country", "gdp_ghsl": "GHSL, with GDP per head",
+           "gdp_map": "Mapping, with GDP per head"}
+    add("equivMarginPct", EQ["margin"], 0, "% of classic", "equivalence margin: +- this share of the classic "
+        "relation (set by after the main results)", "setting in utils/city_size/robustness.py")
+    for r in EQR.itertuples():
+        nm = f"equiv{T[r.measure]}{SPK[r.spec]}" + ("Lidar" if r.elasticity == "lidar" else "")
+        el = "" if r.elasticity == "speed" else f", elasticity {r.elasticity}"
+        add(f"{nm}LoNinety", r.lo90, 1, "% of classic", f"{D[r.measure]}, {r.spec}{el}: share of the classic "
+            "relation, 90 % interval lower", sign=True)
+        add(f"{nm}HiNinety", r.hi90, 1, "% of classic", f"{D[r.measure]}, {r.spec}{el}: share of the classic "
+            "relation, 90 % interval upper", sign=True)
+        add(f"{nm}CINinety", r.share, 1, "% of classic", f"{D[r.measure]}, {r.spec}{el}: share of the classic "
+            "relation with 90 % interval", text=f"{r.share:+.1f} [{r.lo90:+.1f}, {r.hi90:+.1f}]")
+        add(f"{nm}MinMargin", r.min_margin, 1, "% of classic", f"{D[r.measure]}, {r.spec}{el}: smallest symmetric "
+            "margin with equivalence at alpha 0.05 (max |90 % end|)")
+        add(f"{nm}Pass", int(r.passes), 0, "", f"{D[r.measure]}, {r.spec}{el}: equivalent within +-"
+            f"{EQ['margin']:.0f} % (1 yes, 0 no)", text="yes" if r.passes else "no")
+    for tg, sel in (("", EQR.elasticity != "lidar"), ("Lidar", EQR.elasticity != "lit")):
+        e_ = EQR[sel].reset_index(drop=True)
+        el = ("literature elasticity" if tg == "" else "lidar elasticity") + " for step frequency"
+        add(f"equivRowsN{tg}", len(e_), 0, "rows", f"main rows tested for equivalence ({el})")
+        add(f"equivPassN{tg}", int(e_.passes.sum()), 0, "rows", f"main rows equivalent within +-{EQ['margin']:.0f} "
+            f"% of the classic relation ({el})")
+        add(f"equivAllPass{tg}", int(e_.passes.sum()), 0, "rows", f"main rows equivalent / rows tested ({el})",
+            text=f"{int(e_.passes.sum())}/{len(e_)}")
+        i = e_.min_margin.idxmax()
+        add(f"equivMinMarginMax{tg}", e_.min_margin[i], 1, "% of classic", f"largest over the main rows of the "
+            f"smallest margin with equivalence ({el})")
+        add(f"equivMinMarginMax{tg}Row", 0, text=f"{MEAS_N[e_.measure[i]]}, {SPL[e_.spec[i]]}",
+            desc=f"row of equivMinMarginMax{tg}")
+    L = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
+         r" & & & \multicolumn{2}{c}{Speed; literature elasticity$^{a}$} "
+         r"& \multicolumn{2}{c}{Lidar elasticity$^{a}$} & \\",
+         r"\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
+         r"Measure & Row & $n$ & Share, 90 \% interval & Smallest margin & Share, 90 \% interval & "
+         r"Smallest margin & Equivalent$^{b}$ \\", r"\midrule"]
+    for M in T:
+        for sk in SPK:
+            a = EQR[(EQR.measure == M) & (EQR.spec == sk)].set_index("elasticity")
+            first = a.iloc[0]
+            cells = [f"{ci(first.share, first.lo90, first.hi90, 1)}", f"{first.min_margin:.1f}"]
+            if "lidar" in a.index:
+                b = a.loc["lidar"]
+                cells += [f"{ci(b.share, b.lo90, b.hi90, 1)}", f"{b.min_margin:.1f}"]
+                ok = "/".join("yes" if v else "no" for v in (first.passes, b.passes))
+            else:
+                cells += ["--", "--"]
+                ok = "yes" if first.passes else "no"
+            L.append(f"{MEAS_N[M].capitalize() if sk == 'pooled_ghsl' else ''} & {SPL[sk]} & "
+                     f"{i0(first.n_localities)} & " + " & ".join(cells) + f" & {ok} \\\\")
+        if M != "sf_v2_footpath":
+            L.append(r"\addlinespace")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    values.table(
+        "equivalence", L, "Equivalence of each main row of the city-size table with no relation: share of the "
+        "classic relation (% of its slope) with the 90 % interval from the draws behind the table's shares; two "
+        "one-sided tests at alpha 0.05 against a margin of +-" f"{EQ['margin']:.0f} % of the classic relation (a "
+        "relation half as steep as the classic one), a margin set by after the main results "
+        "(exploratory). Smallest margin: the smallest symmetric margin at which equivalence holds (largest absolute "
+        "end of the 90 % interval). (a) Crossing speed in real units (between-segment constant, its uncertainty "
+        "carried), in the first pair of columns; step frequency converted to speed terms with the literature and "
+        "with the lidar elasticity. (b) Within the margin (step frequency: literature/lidar).")
 
     # lidar validation by dataset
     A = R["av2"]

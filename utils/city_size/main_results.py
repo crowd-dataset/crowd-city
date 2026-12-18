@@ -185,6 +185,7 @@ def main_results(src, data, cal, lidar, check):
                 sh = dr / classic_beta
                 r["share"] = r["beta_lin"] / classic_beta
                 r["share_lo"], r["share_hi"], r["share_up95"] = (float(np.quantile(sh, q)) for q in (.025, .975, .95))
+                r["share_lo05"] = float(np.quantile(sh, .05))       # with share_up95: the 90 % interval (TOST)
                 r["share_bettencourt"] = r["beta_lin"] / LIT["bettencourt_beta"]
                 r["mde80_real"] = DETECTABLE * r["se"] / KB
                 r["mde80_share"] = DETECTABLE * r["se"] / KB / CLASSIC
@@ -232,6 +233,7 @@ def main_results(src, data, cal, lidar, check):
                     r[f"share_{tag}"] = bd * eps / classic_beta
                     r[f"share_{tag}_lo"], r[f"share_{tag}_hi"], r[f"share_{tag}_up95"] = (float(np.quantile(sh, q))
                                                                                           for q in (.025, .975, .95))
+                    r[f"share_{tag}_lo05"] = float(np.quantile(sh, .05))
             rows[key] = r
             if key in STORED_ROW:
                 s = st[st.row == STORED_ROW[key]].iloc[0]
