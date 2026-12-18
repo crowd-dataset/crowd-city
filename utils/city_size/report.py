@@ -17,6 +17,7 @@ from utils.city_size.measures import Measures
 from utils.city_size.robustness import robustness_results
 from utils.city_size.sources import OUTPUT, ROOT, STORED, Checks, Tables
 from utils.city_size.values_frame_rates import add_frame_rate_values
+from utils.city_size.values_planted import add_planted_effect_values
 from utils.city_size.values_main import add_main_values
 from utils.city_size.values_methods import add_method_values
 from utils.city_size.values_robustness import add_robustness_values
@@ -58,6 +59,7 @@ def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=prin
         add_robustness_values(src, values, main, robust)
         add_method_values(src, values, main, robust, constants)
         add_frame_rate_values(src, values, main, robust, rates)
+        add_planted_effect_values(src, values)
     consistency_checks(values, main, src, checks)
 
     frame = values.frame()

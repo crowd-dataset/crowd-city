@@ -16,6 +16,7 @@ A segment (`segment`, `stem`) is `<video id on YouTube>_<start second>_<frame ra
 | `city_size/`, `wealth/` | slopes on city size, controls and income from a separate calculation, with which `analysis.py` compares its own |
 | `field/` | comparison with walking speeds measured in the field: correlations only, and the table of the classic study of 1976 |
 | `lidar/` | accuracy of the two measures against lidar: results over all pedestrians, constants, and two numbers per pedestrian (lidar speed beside the speed or step frequency from the video) |
+| `robustness/` | `planted_effect.csv`: the slope of crossing speed on city size after a relation with city size was planted into the data (each segment played faster or slower in proportion to its locality's log10 urban-centre population, 0, 5 and 19.7 % per tenfold), speeds recomputed and analysed as in the main analysis |
 | `reviews.json` | facts recorded by hand, such as the result of the manual review of crossings, each with its source |
 
 The programs that made these tables are in [`tools/full_run/`](../../tools/full_run/README.md); `tools/store_full_run.py` keeps the columns that the analysis reads.

@@ -1,0 +1,7 @@
+planted_share_per_tenfold,row,localities,crossings_recomputed,slope_as_estimated_pct,slope_real_pct,slope_real_lo,slope_real_hi,slope_real_minus_unplanted
+0,pooled,275,222386,0.086917,0.243465,-1.28976,1.81274,0
+0,within_country,275,222386,0.58823,1.6477,-0.0883964,3.64463,0
+0.05,pooled,274,222386,1.6756,4.69356,2.73393,7.26686,4.45009
+0.05,within_country,274,222386,2.2748,6.37199,4.03874,9.54132,4.72429
+0.197,pooled,271,222386,6.3182,17.698,12.5651,24.7419,17.4546
+0.197,within_country,271,222386,7.2128,20.2039,14.4182,28.1169,18.5562
