@@ -189,6 +189,8 @@ def main_results(src, data, cal, lidar, check):
                 r["share_bettencourt"] = r["beta_lin"] / LIT["bettencourt_beta"]
                 r["mde80_real"] = DETECTABLE * r["se"] / KB
                 r["mde80_share"] = DETECTABLE * r["se"] / KB / CLASSIC
+                # the same with the uncertainty of the constant: SE of the share from the width of its 95 % interval
+                r["mde80_share_cal"] = DETECTABLE * (r["share_hi"] - r["share_lo"]) / (2 * 1.96)
                 for sk, (a_, dd_) in SENS.items():      # calibration sensitivity of the share
                     r[f"sens_{sk}_k"] = a_
                     r[f"sens_{sk}_share"] = r["slope"] / a_ / (vbar * LN10) / classic_beta

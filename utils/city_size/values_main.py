@@ -336,6 +336,9 @@ def add_main_values(src, values, R):
                     f"share of classic")
                 add(f"mde{p}", 100 * r.mde80_share, 1, "% of classic", f"{d}, {key}: detectable slope (80 % power), "
                     f"share of classic")
+                add(f"mdeCal{p}", 100 * r.mde80_share_cal, 1, "% of classic", f"{d}, {key}: detectable slope "
+                    f"(80 % power), share of classic, SE including the uncertainty of the constant (95 % CI width / "
+                    f"3.92)")
                 add(f"shareBett{p}", 100 * r.share_bettencourt, 1, "% of Bettencourt exponent",
                     f"{d}, {key}: exponent / 0.09")
                 for sk, sn in SENSN.items():         # calibration sensitivity of the share

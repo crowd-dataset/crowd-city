@@ -397,8 +397,13 @@ def fig_city_size(data):
                                  "%{customdata[1]} localities, "
                                  "%{customdata[2]} countries<extra></extra>"),
                       row=2, col=1)
+        # localities per class, one row of numbers per measure in its colour
+        for _, r_ in cl.iterrows():
+            fig.add_annotation(text=f"{int(r_.n)}", x=np.log10(r_.median_pop), xref="x4", yref="y4",
+                               y={"speed": -8.4, "step_frequency_crossers": -9.8, "step_frequency_footpath": -11.2}[M],
+                               showarrow=False, bgcolor="white", borderpad=0, font=dict(size=TICK - 2, color=COL[M]))
     xm = LOC["speed"].dropna(subset=["lpop_ghsl"]).lpop_ghsl.mean()
-    gx = np.linspace(4.7, 7.6, 30)
+    gx = np.linspace(max(4.7, xm - 7.4 / (100 * CB * LN10)), 7.6, 30)     # the line stops above the numbers
     fig.add_trace(go.Scatter(x=10 ** gx, y=100 * CB * LN10 * (gx - xm), mode="lines", showlegend=False,
                              line=dict(color="black", width=0.9, dash="dash"),
                              hovertemplate="classic %{y:+.1f} %<extra></extra>"),
@@ -700,9 +705,10 @@ def fig_literature(data):
     fig = go.Figure()
     fig.add_vline(x=0, line=dict(color=GREY, width=0.6))
     fig.add_vline(x=R["classic_pct_at_own_mean"], line=dict(color="black", width=0.9, dash="dash"))
-    for reuse, sym, name in (("no", "circle", "independent"),
+    kind = np.where(T.study_id == "bornstein1976", "classic", T.reuses_bornstein_data)
+    for reuse, sym, name in (("classic", "square", "the classic study"), ("no", "circle", "later, independent"),
                              ("yes", "circle-open", "reuses the classic data")):
-        q = T[T.reuses_bornstein_data == reuse]
+        q = T[kind == reuse]
         lab = [study_label(r) for r in q.itertuples()]
         has = q.pct_per_tenfold_lo.notna()
         fig.add_trace(go.Scatter(
@@ -728,7 +734,7 @@ def fig_literature(data):
     fig.update_yaxes(categoryorder="array", categoryarray=ylab, ticks="", showline=False)
     fig.update_xaxes(title_text="Change in walking speed per tenfold population (% of mean speed)", range=[-40, 75],
                      dtick=10)
-    fig.add_annotation(text="● independent   ○ reuses the classic data   "
+    fig.add_annotation(text="■ the classic study   ● later, independent   ○ reuses the classic data   "
                             f"<span style='color:{COL['speed']}'>◆</span> this study (real units)",
                        x=1, y=1, xref="paper", yref="paper", yshift=14, xanchor="right", yanchor="bottom",
                        showarrow=False, font=dict(size=TICK - 0.5))
@@ -736,8 +742,57 @@ def fig_literature(data):
     return fig
 
 
+def fig_specification_curve(data):
+    """Every estimate of the slope on population as a share of the classic relation, sorted, with the choices behind
+    each (step frequency converted with the literature elasticity)."""
+    T = data.table("specification_curve").sort_values("share").reset_index(drop=True)
+    T["x"] = np.arange(1, len(T) + 1)
+    CH = [("population", ["GHSL", "mapping"]),
+          ("comparison", ["pooled", "within country", "between countries", "within channel",
+                          "within channel and country"]),
+          ("sample", ["all", ">= 30 tracks", ">= 100 tracks", "without suburbs", "below 3 million",
+                      "below 1 million", "daytime, alone"]),
+          ("covariate", ["none", "GDP per head", "composition", "national height", "temperature"]),
+          ("estimator", ["OLS", "mixed model", "instrumented"])]
+    levels = [(c, v) for c, vs in CH for v in vs]
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.03, row_heights=[0.42, 0.58])
+    for y_, ln in ((0, dict(color=GREY, width=0.6)), (100, dict(color="black", width=0.9, dash="dash"))):
+        fig.add_trace(go.Scatter(x=[0, len(T) + 1], y=[y_, y_], mode="lines", line=ln, showlegend=False,
+                                 hoverinfo="skip"), row=1, col=1)
+    for M, q in T.groupby("measure"):
+        fig.add_trace(go.Scatter(
+            x=q.x, y=q.share, mode="markers", name=NAME[M], marker=dict(size=4, color=COL[M]),
+            error_y=dict(type="data", symmetric=False, array=q.share_hi - q.share, arrayminus=q.share - q.share_lo,
+                         thickness=0.8, width=0, color=COL[M]),
+            customdata=np.stack([q.row, q.n], -1),
+            hovertemplate="%{customdata[0]}: %{y:+.1f} % of the classic relation (%{customdata[1]} localities)"
+                          "<extra></extra>"), row=1, col=1)
+        ys = [len(levels) - levels.index((c, getattr(r, c))) for r in q.itertuples() for c, _ in CH]
+        xs = [r.x for r in q.itertuples() for _ in CH]
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="markers", showlegend=False, hoverinfo="skip",
+                                 marker=dict(size=3.2, color=COL[M], symbol="square")), row=2, col=1)
+    fig.add_annotation(text="classic relation", x=0.01, xref="x domain", y=100, yref="y", yanchor="bottom",
+                       xanchor="left", showarrow=False, font=dict(size=TICK - 0.5))
+    base_layout(fig, 180, 150)
+    fig.update_yaxes(title_text="Share of the classic relation (%)", range=[-40, 112], dtick=20, row=1, col=1)
+    fig.update_yaxes(tickvals=list(range(len(levels), 0, -1)),
+                     ticktext=[f"{c}: {v.replace('>=', '≥')}" for c, v in levels], range=[0.3, len(levels) + 0.7],
+                     showline=False, ticks="", row=2, col=1)
+    fig.update_xaxes(title_text="Specification, sorted by estimate", range=[0, len(T) + 1], row=2, col=1)
+    fig.update_xaxes(showticklabels=False, row=1, col=1)
+    for k in range(1, len(levels)):
+        if levels[k][0] != levels[k - 1][0]:
+            fig.add_hline(y=len(levels) - k + 0.5, line=dict(color=GREY, width=0.4), row=2, col=1)
+    letter(fig, "a", "x", "y")
+    letter(fig, "b", "x2", "y2")
+    fig.update_layout(margin=dict(l=150, r=8, t=26, b=30),
+                      legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", xanchor="left",
+                                  font=dict(size=TICK)))
+    return fig
+
+
 FIGURES = {f.__name__: f for f in (fig_sample, fig_validation, fig_city_size, fig_variation, fig_size_classes,
-                                   fig_calibration, fig_literature)}
+                                   fig_calibration, fig_literature, fig_specification_curve)}
 
 
 def write_figures(data_dir, out_dir, names=None):

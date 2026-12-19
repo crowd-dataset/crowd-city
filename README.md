@@ -14,7 +14,7 @@ Do people walk faster in larger cities? This repository measures walking pace in
 **Main findings**
 
 - Pace was measured in up to 442 localities in 123 countries, in two independent ways: crossing speed, calibrated against lidar, and step frequency.
-- Per tenfold increase in population, crossing speed changed by +0.24% (95% confidence interval −1.34 to +1.87), against 19.7% in the classic relation. Step frequency did not rise.
+- Per tenfold increase in population, crossing speed changed by +0.24% (95% confidence interval −1.34 to +1.87), against 19.7% in the classic relation, and step frequency did not rise. Within countries, with the population listed for each locality, or at equal air temperature, pace rose slightly, at a small fraction of the classic rate; no 95% confidence interval of the main analyses reached a third of the classic relation.
 - Both measures did detect slower walking in company and in crowds.
 
 ## Contents
@@ -110,7 +110,7 @@ Click a figure to open its interactive version.
 
 <details>
 <summary><b>Further figures:</b> pace by class of city size, calibration of the speed model, published
-studies</summary>
+studies, specification curve</summary>
 
 [![Pace by class of city size](figures/city_size/fig_size_classes.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_size_classes.html)
 *Difference from the overall mean in six classes of urban-centre population, for each measure.*
@@ -119,7 +119,10 @@ studies</summary>
 *Model estimate against lidar speed on Waymo (**a**), Argoverse 2 (**b**) and both (**c**), with the slope in each speed bin.*
 
 [![Published studies of walking speed and city size](figures/city_size/fig_literature.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_literature.html)
-*Slopes of walking speed on city size in published studies (% of mean speed per tenfold population; open circles reuse the classic data) next to this study's crossing speed, pooled and within country.*
+*Slopes of walking speed on city size in published studies (% of mean speed per tenfold population; square, the classic study; open circles reuse the classic data) next to this study's crossing speed, pooled and within country.*
+
+[![Specification curve of the relation with city size](figures/city_size/fig_specification_curve.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_specification_curve.html)
+*Every computed estimate of the slope on population as a share of the classic relation, sorted (**a**), with the population definition, comparison, sample, covariate and estimator behind each (**b**).*
 
 </details>
 
@@ -156,12 +159,12 @@ funded through the NASA Earth Science/Applied Science Program.
 
 If you use this code or its results, please cite the paper:
 
-> Alam, M. S., Ebel, P., Martens, M. H., & Bazilinskyy, P. (2026). *Walking pace barely changes with city size*. Manuscript in preparation.
+> Alam, M. S., Ebel, P., Martens, M. H., & Bazilinskyy, P. (2026). *Walking pace rises only slightly with city size*. Manuscript in preparation.
 
 ```bibtex
 @unpublished{alam2026walking,
   author = {Alam, Md Shadab and Ebel, Patrick and Martens, Marieke H. and Bazilinskyy, Pavlo},
-  title  = {Walking pace barely changes with city size},
+  title  = {Walking pace rises only slightly with city size},
   year   = {2026},
   note   = {Manuscript in preparation. Code: https://github.com/crowd-dataset/crowd-city}
 }

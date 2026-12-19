@@ -69,6 +69,8 @@ def write_figure_data(src, R, R2, out):
     write(S[["locality", "country", "lat", "lon", "ucdb_pop", "population_locality", "lpop_ghsl"]
             + [f"{p}_{n}" for n in NAMES.values() for p in ("tracks", "in50")]], "sample_localities.csv")
     write(pd.DataFrame(R2["published_studies"]["rows"]), "published_studies.csv")
+    write(pd.DataFrame(R2["specification_curve"]["rows"]).assign(measure=lambda d: d.measure.map(NAMES)),
+          "specification_curve.csv")
     T = read("city_size_rows.csv")
     T = T[T.spec.isin(SPECS)].assign(measure=T.measure.map(NAMES))
     write(T[["measure", "spec"] + [f"share{a}{b}" for a in ("", "_lit", "_lidar") for b in ("", "_lo", "_hi")]],

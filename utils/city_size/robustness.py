@@ -225,8 +225,11 @@ def robustness_results(src, data, cal, R, lidar, check):
             p[dfn] = {"n": int(len(v)), "min": float(v.min()), "median": float(v.median()), "max": float(v.max())}
         pops[M] = p
         g = G.reindex(L.index)
+        cen = L.assign(centre=g.ucdb_id).dropna(subset=["centre"])
         match[M] = {"n": int(len(L)), **{k: int((g.match == k).sum()) for k in ("contains", "nearest_within_10km",
                                                                                 "unmatched")},
+                    "centres": int(cen.centre.nunique()),
+                    "centres_multi_country": int((cen.groupby("centre").iso3.nunique() > 1).sum()),
                     "suburbs": int(L.suburb.astype(bool).sum()),
                     "shared_centres": int(g.ucdb_id.dropna().duplicated(keep=False).sum()),
                     "median_distance_nearest_km": float(g.distance_km[g.match == "nearest_within_10km"].median())}
@@ -538,6 +541,77 @@ def robustness_results(src, data, cal, R, lidar, check):
     res["robustness"] = rob
     res["classic_max_pop"] = CLASSIC_MAX_POP
 
+    # ============================================================================== specification curve
+    # Every estimate of the slope on log10 population already computed (the 18 main rows and the robustness rows of
+    # the robustness table that are slopes on population), as a share of the classic relation (%), step frequency with
+    # the literature and the lidar elasticity. Rows left out: the main row repeated (thr50, stature_without), density
+    # (per tenfold density) and the quadratic term (not a slope). Choices per row: population, comparison, sample,
+    # covariate, estimator.
+    SPEC_MAIN = {"pooled_ghsl": ("GHSL", "pooled", "all", "none", "OLS"),
+                 "pooled_map": ("mapping", "pooled", "all", "none", "OLS"),
+                 "within_ghsl": ("GHSL", "within country", "all", "none", "OLS"),
+                 "within_map": ("mapping", "within country", "all", "none", "OLS"),
+                 "gdp_ghsl": ("GHSL", "pooled", "all", "GDP per head", "OLS"),
+                 "gdp_map": ("mapping", "pooled", "all", "GDP per head", "OLS")}
+    SPEC_ROB = {"thr30": ("GHSL", "pooled", ">= 30 tracks", "none", "OLS"),
+                "thr100": ("GHSL", "pooled", ">= 100 tracks", "none", "OLS"),
+                "mixed": ("GHSL", "pooled", "all", "none", "mixed model"),
+                "no_suburbs": ("GHSL", "pooled", "without suburbs", "none", "OLS"),
+                "below_classic_pooled": ("GHSL", "pooled", "below 3 million", "none", "OLS"),
+                "below_classic_within": ("GHSL", "within country", "below 3 million", "none", "OLS"),
+                "below1m_pooled": ("GHSL", "pooled", "below 1 million", "none", "OLS"),
+                "below1m_within": ("GHSL", "within country", "below 1 million", "none", "OLS"),
+                "composition": ("GHSL", "pooled", "all", "composition", "OLS"),
+                "day_alone_pooled": ("GHSL", "pooled", "daytime, alone", "none", "OLS"),
+                "day_alone_within": ("GHSL", "within country", "daytime, alone", "none", "OLS"),
+                "channel_pooled": ("GHSL", "within channel", "all", "none", "OLS"),
+                "channel_within": ("GHSL", "within channel and country", "all", "none", "OLS"),
+                "stature_with": ("GHSL", "pooled", "all", "national height", "OLS"),
+                "temp_adj_pooled": ("GHSL", "pooled", "all", "temperature", "OLS"),
+                "temp_adj_within": ("GHSL", "within country", "all", "temperature", "OLS"),
+                "between_ghsl": ("GHSL", "between countries", "all", "none", "OLS"),
+                "between_map": ("mapping", "between countries", "all", "none", "OLS"),
+                "iv_ghsl_by_map": ("GHSL", "pooled", "all", "none", "instrumented"),
+                "iv_map_by_ghsl": ("mapping", "pooled", "all", "none", "instrumented")}
+    CHOICES = ("population", "comparison", "sample", "covariate", "estimator")
+    curve = []
+    for M in MEAS:
+        for src_rows, specs, kind in ((R[M]["rows"], SPEC_MAIN, "main"), (rob[M]["rows"], SPEC_ROB, "robustness")):
+            for key, ch in specs.items():
+                if key not in src_rows:
+                    continue
+                r_ = src_rows[key]
+                if SPEED[M]:
+                    col = "share" if kind == "main" else "share_speed"
+                    conv_ = {"": (r_[col], r_[col + "_lo"], r_[col + "_hi"])}
+                else:
+                    conv_ = {t: (r_[f"share_{t}"], r_[f"share_{t}_lo"], r_[f"share_{t}_hi"]) for t in ("lit", "lidar")}
+                row = {"measure": M, "row": key, "kind": kind, "n": int(r_["n_localities"]), **dict(zip(CHOICES, ch))}
+                f_ = 100 if kind == "main" else 1        # main rows hold fractions, robustness rows per cent
+                for t, (v, lo, hi) in conv_.items():
+                    sfx = "" if t in ("", "lit") else "_lidar"
+                    row.update({f"share{sfx}": f_ * v, f"share{sfx}_lo": f_ * lo, f"share{sfx}_hi": f_ * hi})
+                curve.append(row)
+    SC = pd.DataFrame(curve)
+    check("specification curve: main rows", int((SC.kind == "main").sum()), 18, 0, "main results")
+    check("specification curve: primary row = table", float(SC[(SC.measure == "P_speed") & (SC.row == "pooled_ghsl")]
+                                                            .share.iloc[0]),
+          100 * R["P_speed"]["rows"]["pooled_ghsl"]["share"], 1e-9, "main results")
+    check("specification curve: robustness row = its table value (thr30, crossing speed)",
+          float(SC[(SC.measure == "P_speed") & (SC.row == "thr30")].share.iloc[0]),
+          rob["P_speed"]["rows"]["thr30"]["share_speed"], 1e-9, "robustness rows")
+    check("specification curve: main and robustness rows on one scale (thr30 near the main row, crossing speed)",
+          float(abs(SC[(SC.measure == "P_speed") & (SC.row == "thr30")].share.iloc[0] - SC.share.iloc[0]) < 10), 1.0,
+          0, "robustness rows")
+    excl = (SC.share_lo > 0) | (SC.share_hi < 0)
+    res["specification_curve"] = {
+        "rows": SC.to_dict("records"), "n": int(len(SC)), "n_excluding_zero": int(excl.sum()),
+        "n_above_zero": int((SC.share_lo > 0).sum()), "n_below_zero": int((SC.share_hi < 0).sum()),
+        "max_upper": float(SC.share_hi.max()), "max_upper_row": f"{SC.measure[SC.share_hi.idxmax()]}, "
+                                                                f"{SC.row[SC.share_hi.idxmax()]}",
+        "max_upper_lidar": float(SC.share_lidar_hi.fillna(SC.share_hi).max()),
+        "max_point": float(SC.share.max()), "median_point": float(SC.share.median())}
+
     # ============================================================================== equivalence (TOST)
     # Each main row of the city-size table: 90 % interval of the share of the classic relation (quantiles 5 and 95 %
     # of the draws behind the table's share), equivalent within +-margin when the whole interval lies inside it
@@ -694,9 +768,10 @@ def robustness_results(src, data, cal, R, lidar, check):
     # ============================================================================== income and field studies
     wr = src.csv("wealth/wealth_rows.csv")
     WM = {"P_speed": "speed P", "sf_v2_crossers": "v2 crossers", "sf_v2_footpath": "v2 footpath"}
-    WROWS = [("alone", "1 alone"), ("stature", "3 + national mean height"),
+    WROWS = [("alone", "1 alone"), ("population", "2a + log10 pop GHSL"), ("stature", "3 + national mean height"),
              ("valid_share", "4 + valid/reliable share"), ("crowding", "5 + log10 crowding"),
-             ("latitude", "7 + |latitude| (climate stand-in)"), ("all", "9 all of 2a, 3-7")]
+             ("night_year", "6 + night share + upload year"), ("latitude", "7 + |latitude| (climate stand-in)"),
+             ("continent", "8 + region (continent) FE"), ("all", "9 all of 2a, 3-7")]
     res["income_rows"] = {}
     for M in MEAS:
         rows = {label: wr[(wr.measure == WM[M]) & (wr.row == label)].iloc[0]

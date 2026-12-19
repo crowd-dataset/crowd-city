@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 from utils.city_size import values as v
+from utils.city_size.absolute_model import CONVERSION, TABLE, absolute_model_results, add_absolute_model_values
 from utils.city_size.checks import consistency_checks
 from utils.city_size.figure_data import write_figure_data
 from utils.city_size.frame_rate_results import frame_rate_results
@@ -37,7 +38,8 @@ TITLES = {"city_size": "City size and walking pace",
           "step_frequency_confirmed": "Step frequency of confirmed road crossings",
           "equivalence": "Equivalence of the main rows with no relation",
           "temperature": "Temperature as a positive control", "bayes_factor": "Bayes factors for no relation",
-          "published_studies": "Published studies of walking speed and city size"}
+          "published_studies": "Published studies of walking speed and city size",
+          "absolute_model": "Crossing speed from a speed model without segment-relative inputs"}
 
 
 def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=print):
@@ -55,6 +57,8 @@ def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=prin
         main = main_results(src, data, constants, lidar, checks)
     with src.block("Robustness, controls, income and field studies"):
         robust = robustness_results(src, data, constants, main, lidar, checks)
+        if src.exists(TABLE) and src.exists(CONVERSION):
+            robust["absolute_model"] = absolute_model_results(src, data, main, checks)
     with src.block("Frame rates, confirmed crossings and companions"):
         rates = frame_rate_results(src, data, constants, main, robust, lidar, checks)
     with src.block("Tables and values"):
@@ -63,6 +67,8 @@ def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=prin
         add_method_values(src, values, main, robust, constants)
         add_frame_rate_values(src, values, main, robust, rates)
         add_planted_effect_values(src, values)
+        if "absolute_model" in robust:
+            add_absolute_model_values(values, robust["absolute_model"])
     consistency_checks(values, main, src, checks)
 
     frame = values.frame()

@@ -148,6 +148,9 @@ def add_robustness_values(src, values, R, R2):
                 f"larger one (left out by the suburb row)")
             add(f"match{t}Shared", m["shared_centres"], 0, "localities",
                 f"{M}: localities whose GHSL centre holds another " f"analysed locality")
+            add(f"match{t}Centres", m["centres"], 0, "urban centres", f"{M}: urban centres of the matched localities")
+            add(f"match{t}CentresMultiCountry", m["centres_multi_country"], 0, "urban centres",
+                f"{M}: urban centres whose matched localities lie in more than one country")
 
     # ------------------------------------------------------------------ classes
     values.topic = "Classes of city size"
@@ -206,6 +209,36 @@ def add_robustness_values(src, values, R, R2):
                     add_ci(f"{p}{nm}", r[f"share_{tag}"], r[f"share_{tag}_lo"], r[f"share_{tag}_hi"], 1,
                            "% of classic", f"{D[M]}: robustness row {k}, share of the classic relation" +
                            ("" if tag == "speed" else f" (elasticity {tag})"))
+    # range of the point shares of the rows with the annual mean temperature as a covariate (both conversions of
+    # step frequency)
+    tsh = {f"{M}, {k}, {tag}": r[f"share_{tag}"] for M, rb in R2["robustness"].items()
+           for k, r in rb["rows"].items() if k.startswith("temp_adj")
+           for tag in ("speed", "lit", "lidar") if f"share_{tag}" in r}
+    for nm, f_ in (("Min", min), ("Max", max)):
+        key = f_(tsh, key=tsh.get)
+        add(f"robTempAdjShare{nm}", tsh[key], 1, "% of classic", f"rows with the annual mean temperature: "
+            f"{nm.lower()} point share of the classic relation over measures, models and conversions ({key})")
+
+    # specification curve (every slope on population already computed, as a share of the classic relation)
+    SCv = R2["specification_curve"]
+    SCD = "calculated in utils/city_size/robustness.py (specification curve)"
+    add("specN", SCv["n"], 0, "specifications", "specification curve: estimates (main and robustness rows, three "
+        "measures)", SCD)
+    add("specExclZeroN", SCv["n_excluding_zero"], 0, "specifications", "specification curve: 95 % CI excludes zero",
+        SCD)
+    add("specExclZeroPct", 100 * SCv["n_excluding_zero"] / SCv["n"], 0, "%", "specification curve: share of "
+        "estimates whose 95 % CI excludes zero", SCD)
+    add("specAboveZeroN", SCv["n_above_zero"], 0, "specifications", "specification curve: 95 % CI above zero", SCD)
+    add("specBelowZeroN", SCv["n_below_zero"], 0, "specifications", "specification curve: 95 % CI below zero", SCD)
+    add("specMaxUp", SCv["max_upper"], 1, "% of classic", "specification curve: largest upper 95 % limit (step "
+        "frequency with the literature elasticity)", SCD)
+    add("specMaxUpRow", 0, text=SCv["max_upper_row"], desc="row of specMaxUp", source=SCD)
+    add("specMaxUpLidar", SCv["max_upper_lidar"], 1, "% of classic", "specification curve: largest upper 95 % limit, "
+        "lidar elasticity for step frequency", SCD)
+    add("specMaxPoint", SCv["max_point"], 1, "% of classic", "specification curve: largest point estimate", SCD,
+        sign=True)
+    add("specMedian", SCv["median_point"], 1, "% of classic", "specification curve: median point estimate", SCD,
+        sign=True)
 
     values.topic = "Classic relation between city size and pace"
     add("classicMaxPopM", R2["classic_max_pop"] / 1e6, 0, "million",
@@ -462,6 +495,7 @@ def add_robustness_values(src, values, R, R2):
         sp = r.measure == "P_speed"
         lab = f"{MN[r.measure]}, {SPN[r.spec]}"
         sh.append({"lab": lab, "v": 100 * (r.share if sp else r.share_lit),
+                   "v_lidar": 100 * (r.share if sp else r.share_lidar),
                    "hi": 100 * (r.share_hi if sp else r.share_lit_hi),
                    "up": 100 * (r.share_up95 if sp else r.share_lit_up95), "hi_lidar": 100 *
                    (r.share_hi if sp else r.share_lidar_hi), "up_lidar": 100 *
@@ -477,7 +511,9 @@ def add_robustness_values(src, values, R, R2):
             f"step frequency: {desc}", "calculated in utils/city_size/main_results.py", sign=True)
         add(f"mainShare{nm}Row", 0, text=sh.lab[i], desc=f"row of mainShare{nm}",
             source="calculated in utils/city_size/main_results.py")
-    for col, nm, desc in (("hi", "CiUpper", "largest upper limit of the two-sided 95 % CI"),
+    for col, nm, desc in (("v_lidar", "Lidar", "largest point share of the classic relation, lidar elasticity for "
+                                               "step frequency"),
+                          ("hi", "CiUpper", "largest upper limit of the two-sided 95 % CI"),
                           ("up", "Up", "largest one-sided 95 % upper limit"), ("hi_lidar", "CiUpperLidar",
                                                                                "largest upper limit of the "
                                                                                "two-sided 95 "
@@ -962,11 +998,11 @@ def add_robustness_values(src, values, R, R2):
             add(f"{nm}Pct", r.pct_per_tenfold, 1, "% per tenfold", desc + ", no interval", LSRC, sign=True)
         if pd.notna(r.n_places):
             add(f"{nm}Places", r.n_places, 0, "places", f"published study {r.study_id}: places", LSRC)
-    ind = LT[LT.reuses_bornstein_data == "no"]
+    ind = LT[(LT.reuses_bornstein_data == "no") & (LT.study_id != "bornstein1976")]   # later studies only
     add("litListed", PS["studies_listed"], 0, "studies", "rows of the table of published studies", LSRC)
     add("litN", len(LT), 0, "rows", "published rows with a slope in % per tenfold", LSRC)
-    add("litIndependentN", len(ind), 0, "rows", "published rows with a slope that do not reuse the classic data",
-        LSRC)
+    add("litIndependentN", len(ind), 0, "rows", "later published rows with a slope that do not reuse the classic "
+        "data (the classic study itself not counted)", LSRC)
     for nm, i in (("Min", ind.pct_per_tenfold.idxmin()), ("Max", ind.pct_per_tenfold.idxmax())):
         add(f"lit{nm}", LT.pct_per_tenfold[i], 1, "% per tenfold", f"{nm.lower()} slope among the published rows "
             "that do not reuse the classic data", LSRC, sign=True)
@@ -1082,7 +1118,7 @@ def add_robustness_values(src, values, R, R2):
             for _, _, tag in DEF:
                 f_ = f"city_size/rows_sf_{tag}_{meas}.csv"
                 if not src.exists(f_):
-                    cells.append("not computed$^{b}$")
+                    cells.append("not computed$^{a}$")
                     continue
                 s = src.csv(f_)
                 s = s[s.row == rown].iloc[0]
@@ -1112,7 +1148,7 @@ def add_robustness_values(src, values, R, R2):
                  "frequency); all other criteria and the choice rule (most valid person tracks) stand. The first "
                  "definition failed the vehicle and edge criteria. Counts and criteria with riders left "
                  "out; the first " "definition as first used kept riders (valid crossers 235,975, footpaths "
-                 "753,351). City-size rows: % of the mean per tenfold, 95 % CI clustered by country. (b) "
+                 "753,351). City-size rows: % of the mean per tenfold, 95 % CI clustered by country. (a) "
                  "Not computed: " "the v1 footpath first-definition footpath track table was not built for the "
                  "main framework; " "its first-framework rows are given below.")
 
@@ -1155,9 +1191,10 @@ def add_robustness_values(src, values, R, R2):
     # income
     L = [r"\begin{tabular}{lrrr}", r"\toprule", r"GDP per head, \% per tenfold & Crossing speed & Step frequency, "
          r"crossers & Step frequency, footpaths \\", r"\midrule"]
-    for k, lab in (("alone", "Alone"), ("stature", "+ national mean height"),
-                   ("valid_share", "+ valid (reliable) share"), ("crowding", "+ crowding"),
-                   ("latitude", "+ absolute latitude"), ("all", "All together$^{a}$")):
+    for k, lab in (("alone", "Alone"), ("population", "+ log$_{10}$ urban-centre population"),
+                   ("stature", "+ national mean height"), ("valid_share", "+ valid (reliable) share"),
+                   ("crowding", "+ crowding"), ("night_year", "+ night share and upload year"),
+                   ("latitude", "+ absolute latitude"), ("continent", "+ continent"), ("all", "All together$^{a}$")):
         L.append(f"{lab} & " + " & ".join(ci(*(R2['income_rows'][M][k][("real_" if M == "P_speed" else "") + q]
                                                for q in ("pct", "pct_lo", "pct_hi")), 1) for M in T) + r" \\")
     L.append(r"\addlinespace")
@@ -1169,11 +1206,13 @@ def add_robustness_values(src, values, R, R2):
     values.table(
         "income", L, "Slope of the locality mean on log10 GDP per head (PPP, 2021 international $, World Bank; "
         "IMF where missing) in % of the mean per tenfold, 95 % CI clustered by country; first framework (localities "
-        "with at least 30 crossers or 100 footpath tracks; speed at least 50). Descriptive: the covariates "
+        "with at least 30 crossers or 100 footpath tracks, not required to be matched to an urban centre, so "
+        "that their numbers differ from those of the robustness table; speed at least 50). Descriptive: the "
+        "covariates "
         "are collinear with GDP per head. Crossing speed in real units: the difference between localities "
         "divided by the common-shift constant " f"({R['calibration']['common_shift']['value']:.2f}; its uncertainty "
         f"carried by log-normal draws), as in the table of city size and pace. "
-        "(a) With log10 population (GHSL) and all of the covariates above, plus night share and upload year.")
+        "(a) With all of the covariates above except continent.")
 
     # field comparison
     FM = (("P_speed", "Crossing speed"), ("sf_v2_crossers", "Step frequency, crossers"),

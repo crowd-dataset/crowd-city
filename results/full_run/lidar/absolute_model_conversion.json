@@ -1,0 +1,130 @@
+{
+ "description": "Speed model without segment-relative inputs (sensitivity): lidar accuracy, responses and common-shift constant, computed as for the production model on the same lidar tracks and stored perturbed features; the production model's values recomputed by the same code equal the stored ones (checks).",
+ "model": {
+  "candidate": "bounded_variance_calibration",
+  "spec": {
+   "primary": "compensated_robust_speed_proxy_mps",
+   "knots": 4,
+   "smoothing": 3.0,
+   "qridge": 10.0,
+   "blend": 0.05,
+   "factor": 1.75,
+   "cap": 0.04
+  },
+  "sha256_of_model_json": "8cc7571f9a1be7cf868dfa7c8bfdd37a8e150a91f3bd8aaf84f131c4bab17449",
+  "waymo_cross_validation": {
+   "tracks": 135,
+   "rmse_mps": 0.22056033689936747,
+   "source_balanced_mae_mps": 0.16980893501005795,
+   "pearson_correlation": 0.5179205457092796
+  },
+  "waymo_untouched_test": {
+   "n": 26,
+   "rmse_mps": 0.24401512581092183,
+   "r": 0.8177689228118713
+  },
+  "selection_rule": "lowest cross-validated RMSE among qualified candidates of the Waymo calibration (fit_report.json) with no input relative to the segment"
+ },
+ "absolute": {
+  "lidar": {
+   "n": 223,
+   "recordings": 99,
+   "AD": 0.393412417095441,
+   "E_solo": 0.38333901000379467,
+   "E_c": 0.38333901000379467,
+   "AD_ci95": [
+    0.26502642756076444,
+    0.5001620225307999
+   ],
+   "r_estimate_lidar": 0.5520481064535242,
+   "rmse_mps": 0.2505538165049674
+  },
+  "dashcam": {
+   "videos": 3748,
+   "E_common": 0.38835470673646755,
+   "E_solo": 0.38835470673646755,
+   "E_common_ci95": [
+    0.38324082650410185,
+    0.3932826587978142
+   ]
+  },
+  "common_shift": {
+   "value": 0.39855991662855406,
+   "ci95": [
+    0.26447424786864243,
+    0.5225208885432159
+   ],
+   "draws_used": 2000,
+   "lognormal_mu": -0.9198974366499575,
+   "lognormal_sigma": 0.17370435615046467,
+   "definition": "AD_L x E_common_X / E_solo_L"
+  }
+ },
+ "production": {
+  "lidar": {
+   "n": 223,
+   "recordings": 99,
+   "AD": 0.47669661545208725,
+   "E_solo": 0.45187984266024384,
+   "E_c": 0.3963835311778439,
+   "AD_ci95": [
+    0.34279177757713214,
+    0.6062976076480889
+   ],
+   "r_estimate_lidar": 0.5624254391010315,
+   "rmse_mps": 0.24754211168677856
+  },
+  "dashcam": {
+   "videos": 3748,
+   "E_common": 0.33872258759101054,
+   "E_solo": 0.36924832811229674,
+   "E_common_ci95": [
+    0.33280967456980826,
+    0.34472624176469263
+   ]
+  },
+  "common_shift": {
+   "value": 0.35732488117026107,
+   "ci95": [
+    0.25390185301421186,
+    0.46954151854297943
+   ],
+   "draws_used": 2000,
+   "lognormal_mu": -1.0291098797406801,
+   "lognormal_sigma": 0.15683901511507298,
+   "definition": "AD_L x E_common_X / E_solo_L"
+  }
+ },
+ "checks_production_vs_stored": {
+  "AD": [
+   0.47669661545208725,
+   0.4766966154520872
+  ],
+  "E_solo": [
+   0.45187984266024384,
+   0.45187984266024384
+  ],
+  "E_c": [
+   0.3963835311778439,
+   0.3963835311778439
+  ],
+  "E_common_X": [
+   0.33872258759101054,
+   0.33872258759101054
+  ],
+  "K": [
+   0.35732488117026107,
+   0.35732488117026107
+  ],
+  "K_ci": [
+   [
+    0.25390185301421186,
+    0.46954151854297943
+   ],
+   [
+    0.25390185301421186,
+    0.4695415185429793
+   ]
+  ]
+ }
+}
