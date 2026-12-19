@@ -305,7 +305,8 @@ def add_robustness_values(src, values, R, R2):
                    ("" if M == "P_speed" else f", elasticity {rtag}"))
     # table of the 15 places
     _L = [r"\begin{tabular}{llrrrr}", r"\toprule",
-          r"Place & Country & Population & Pedestrians & Time over 50 ft (s) & Speed (m/s) \\", r"\midrule"]
+          r"Place & Country & Population & Pedestrians & Time over 50 ft (s) & Speed (m\,s$^{-1}$) \\",
+          r"\midrule"]
     for r_ in BP.sort_values("population").itertuples():
         _L.append(f"{r_.place} & {r_.country} & {r_.population:,} & {r_.n} & {r_.time_s:.1f} $\\pm$ {r_.sd_s:.1f} "
                   f"& {r_.v_ms:.2f} \\\\")
@@ -679,20 +680,21 @@ def add_robustness_values(src, values, R, R2):
     # robustness
     ORD = [("thr30", "At least 30 tracks"), ("thr50", "At least 50 tracks (main)"), ("thr100", "At least 100 tracks"),
            ("mixed", "Crossing-level mixed model"), ("density", "GHSL density instead of population"),
-           ("no_suburbs", "Without suburbs"), ("below_classic_pooled", "Below CLASSICM, pooled$^{e}$"),
-           ("below_classic_within", "Below CLASSICM, within country$^{e}$"),
-           ("below1m_pooled", "Below 1 million, pooled"), ("below1m_within", "Below 1 million, within country"),
-           ("quadratic", "Quadratic term$^{f}$"), ("composition", "Composition-adjusted$^{b}$"),
-           ("day_alone_pooled", "Daytime, walking alone, pooled$^{g}$"),
-           ("day_alone_within", "Daytime, walking alone, within country$^{g}$"),
-           ("channel_pooled", "Within channel$^{h}$"), ("channel_within", "Within channel and country$^{h}$"),
-           ("stature_without", "Localities with national height, pooled$^{i}$"),
-           ("stature_with", "With national mean height$^{i}$"),
-           ("temp_adj_pooled", "With annual mean temperature, pooled$^{j}$"),
-           ("temp_adj_within", "With annual mean temperature, within country$^{j}$"),
-           ("between_ghsl", "Between countries, GHSL$^{c}$"), ("between_map", "Between countries, mapping$^{c}$"),
-           ("iv_ghsl_by_map", "GHSL instrumented by mapping$^{d}$"),
-           ("iv_map_by_ghsl", "Mapping instrumented by GHSL$^{d}$")]
+           ("no_suburbs", "Without suburbs"), ("below_classic_pooled", "Below CLASSICM, pooled$^{b}$"),
+           ("below_classic_within", "Below CLASSICM, within country$^{b}$"),
+           ("below1m_pooled", "Below 1 million, pooled$^{b}$"),
+           ("below1m_within", "Below 1 million, within country$^{b}$"),
+           ("quadratic", "Quadratic term$^{c}$"), ("composition", "Composition-adjusted$^{d}$"),
+           ("day_alone_pooled", "Daytime, walking alone, pooled$^{e}$"),
+           ("day_alone_within", "Daytime, walking alone, within country$^{e}$"),
+           ("channel_pooled", "Within channel$^{f}$"), ("channel_within", "Within channel and country$^{f}$"),
+           ("stature_without", "Localities with national height, pooled$^{g}$"),
+           ("stature_with", "With national mean height$^{g}$"),
+           ("temp_adj_pooled", "With annual mean temperature, pooled$^{h}$"),
+           ("temp_adj_within", "With annual mean temperature, within country$^{h}$"),
+           ("between_ghsl", "Between countries, GHSL$^{i}$"), ("between_map", "Between countries, mapping$^{i}$"),
+           ("iv_ghsl_by_map", "GHSL instrumented by mapping$^{j}$"),
+           ("iv_map_by_ghsl", "Mapping instrumented by GHSL$^{j}$")]
     L = [r"\begin{tabular}{lrrrrrr}", r"\toprule", r" & \multicolumn{2}{c}{Crossing speed$^{a}$} "
          r"& \multicolumn{2}{c}{Step " r"frequency, crossers} & \multicolumn{2}{c}{Step frequency, footpaths} \\",
          r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}", r"Row & $n$ & \% per tenfold & $n$ & \% per "
@@ -726,26 +728,27 @@ def add_robustness_values(src, values, R, R2):
         "derivative times the model's response to a change shared by every pedestrian of a segment on the dashcam "
         "tracks over its response to a change of one track on the lidar tracks; its uncertainty carried). Mixed "
         "model: crossing level, random intercepts for country, locality and video (ML). Density: per tenfold density. "
-        "Without suburbs: localities sharing an urban centre with a larger locality left out. (b) Exploratory: "
+        "Without suburbs: localities sharing an urban centre with a larger locality left out. (d) Exploratory: "
         "with eight standardised composition covariates (crossings per footage hour, reliable share, night share, "
-        "share above 30 fps, box height, crowding, upload year, channels). (c) Country means of locality means "
-        "on the country mean of log10 population; n = countries. (d) Sensitivity only: the two population "
+        "share above 30 fps, box height, crowding, upload year, channels). (i) Country means of locality means "
+        "on the country mean of log10 population; n = countries. (j) Sensitivity only: the two population "
         "figures are not one quantity with independent errors (speed also depends on their log difference), "
         "so these rows do not correct for attenuation; bootstrap CI (2,000 country "
-        "resamples), speed with the between-segment constant at its point value. (e) Localities "
-        "with a GHSL population below " f"{CM / 1e6:.0f} million, the population range of the classic study. "
-        "(f) Coefficient of the squared centred log10 population added "
-        "to the pooled GHSL model, in % of the mean per (tenfold)$^2$. (g) Exploratory, added after "
+        "resamples), speed with the between-segment constant at its point value. (b) Localities "
+        "with a GHSL population below " f"{CM / 1e6:.0f} million, the population range of the classic study, and "
+        "below 1 million. "
+        "(c) Coefficient of the squared centred log10 population added "
+        "to the pooled GHSL model, in % of the mean per (tenfold)$^2$. (e) Exploratory, added after "
         "the main results: the "
         "conditions of the classic study, tracks filmed in daylight (time of day of the segment) of pedestrians with "
         "nobody near them (loose companion rule), localities with at least 50 such tracks; " + WEATHER +
         " Footpath walkers have no companion classification, so this row is given for crossing speed and the step "
-        "frequency of crossers only. (h) Exploratory, added after the main results: locality-by-channel means of the "
+        "frequency of crossers only. (f) Exploratory, added after the main results: locality-by-channel means of the "
         "localities of the main row on log10 population with channel fixed effects (and country fixed effects), "
-        "channels that filmed at least two of those localities (" + CH + "); n = localities. (i) Exploratory, "
+        "channels that filmed at least two of those localities (" + CH + "); n = localities. (g) Exploratory, "
         "added after the main results: the pooled GHSL row on the localities whose country has a mean adult height "
         "(2019, mean of men and women), without and with the centred national height as a covariate; " + HT +
-        ". Rows within country are not affected by a national covariate. (j) Exploratory, added after the main "
+        ". Rows within country are not affected by a national covariate. (h) Exploratory, added after the main "
         "results: the GHSL row with the centred annual mean 2 m air temperature of the locality as a covariate "
         "(NASA POWER climatology 2001-2025), pooled and within country; temperature correlates with population "
         "(Pearson r " + ", ".join(f"{R2['temperature'][M]['corr_t_lpop']:+.2f}" for M in T) + " for the three "
@@ -874,8 +877,8 @@ def add_robustness_values(src, values, R, R2):
          r" & \multicolumn{3}{c}{Crossing speed$^{a}$} & \multicolumn{3}{c}{Step frequency, crossers} & "
          r"\multicolumn{3}{c}{Step frequency, footpaths} \\",
          r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}",
-         r"Row & $n$ & \% per 10\,$^{\circ}$C & $p$ & $n$ & \% per 10\,$^{\circ}$C & $p$ & $n$ & "
-         r"\% per 10\,$^{\circ}$C & $p$ \\", r"\midrule"]
+         r"Row & $n$ & \% per 10\,$^{\circ}$C & $P$ & $n$ & \% per 10\,$^{\circ}$C & $P$ & $n$ & "
+         r"\% per 10\,$^{\circ}$C & $P$ \\", r"\midrule"]
     TLABS = {"annual_pooled": "Annual mean, pooled", "annual_within": "Annual mean, within country",
              "upload_month_pooled": "Upload month$^{b}$, pooled", "upload_month_within": "Upload month$^{b}$, within "
              "country"}
@@ -910,7 +913,7 @@ def add_robustness_values(src, values, R, R2):
 
     def bfx(v):
         """BF01 as printed: one decimal from 1, two significant digits below."""
-        return f"{v:.1f}" if v >= 1 else f"{v:.2g}" if v >= 0.001 else "$<$0.001"
+        return f"{v:.1f}" if v >= 1 else f"{v:#.2g}" if v >= 0.001 else "$<$0.001"
 
     for r in BF.itertuples():
         nm = f"bfZero{T[r.measure]}{SPK2[r.spec]}" + ("Lidar" if r.elasticity == "lidar" else "")
@@ -1047,7 +1050,8 @@ def add_robustness_values(src, values, R, R2):
                   ("Argoverse 2, window (primary)", tr["window (primary)"], cw["av2_window"], "av2w"),
                   ("Argoverse 2, full frame", tr["full portrait"], cw["av2_full"], "av2f"),
                   ("Pooled (Waymo + window)", A["pooled"], cw["pooled_window"], "pool")]
-    L = [r"\begin{tabular}{lrrrrrr}", r"\toprule", r"Dataset & $n$ & $r$ & Average derivative & Mean error (m/s) "
+    L = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
+         r"Dataset & $n$ & $r$ & Average derivative & Mean error (m\,s$^{-1}$) "
          r"& Step frequency $\rho$ ($n$) & Stature elasticity \\", r"\midrule"]
     for lab, t, c, _ in rows_lidar:
         sf = c["sf"]["v2"]

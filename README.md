@@ -159,12 +159,12 @@ funded through the NASA Earth Science/Applied Science Program.
 
 If you use this code or its results, please cite the paper:
 
-> Alam, M. S., Ebel, P., Martens, M. H., & Bazilinskyy, P. (2026). *Walking pace rises only slightly with city size*. Manuscript in preparation.
+> Alam, M. S., Ebel, P., Martens, M. H., & Bazilinskyy, P. (2026). *Little or no rise in walking pace with city size across 442 localities in 123 countries*. Manuscript in preparation.
 
 ```bibtex
 @unpublished{alam2026walking,
   author = {Alam, Md Shadab and Ebel, Patrick and Martens, Marieke H. and Bazilinskyy, Pavlo},
-  title  = {Walking pace rises only slightly with city size},
+  title  = {Little or no rise in walking pace with city size across 442 localities in 123 countries},
   year   = {2026},
   note   = {Manuscript in preparation. Code: https://github.com/crowd-dataset/crowd-city}
 }

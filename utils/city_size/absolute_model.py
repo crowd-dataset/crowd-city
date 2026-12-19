@@ -66,6 +66,16 @@ def absolute_model_results(src, data, main, checks):
            ["pooled_ghsl"]["slope"], mp["slope"], 1e-12, "main rows")
     checks("absolute-model rows: production, pooled urban centre, share = main table (%)", rows["production"]
            ["pooled_ghsl"]["share"], 100 * mp["share"], 1e-6, "main rows")
+    # the table shows the production rows with the main table's own values (one set of draws for one quantity)
+    for key_, r in rows["production"].items():
+        m = main["P_speed"]["rows"][key_]
+        checks(f"absolute-model rows: production, {key_}, localities = main table", r["n_localities"],
+               m["n_localities"], 0, "main rows")
+        # the share here is the slope over the classic slope, in the main table the exponent over the classic exponent
+        # (with each row's own mean): the two agree to well below the printed precision
+        checks(f"absolute-model rows: production, {key_}, share = main table (%)", r["share"], 100 * m["share"], 0.01,
+               "main rows")
+        r["share"], r["share_lo"], r["share_hi"] = (100 * m[k] for k in ("share", "share_lo", "share_hi"))
     sh = [r["share_hi"] for r in out["rows"].values()]
     out["max_upper"] = float(max(sh))
     out["all_exclude_classic"] = bool(max(sh) < 100)

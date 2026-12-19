@@ -497,8 +497,8 @@ def fig_variation(data):
                                      y=len(z) * binw * np.exp(-gx ** 2 / (2 * s ** 2)) / (s * np.sqrt(2 * np.pi)),
                                      mode="lines", line=dict(color="black", width=0.8, dash=dash), showlegend=False,
                                      hovertemplate=f"{nm}: SD {s:.1f} %<extra></extra>"), row=i + 1, col=1)
-        short = {"speed": "Speed", "step_frequency_crossers": "SF, crossers",
-                 "step_frequency_footpath": "SF, footpaths"}[M]
+        short = {"speed": "Speed", "step_frequency_crossers": "Step freq., crossers",
+                 "step_frequency_footpath": "Step freq., footpaths"}[M]
         fig.add_annotation(text=f"{short}<br>SD {s_obs:.1f} %<br>noise {s_noise:.1f} %", x=0.01, y=0.98,
                            xref=f"x{[1, 4, 5][i] if i else ''} domain".replace("x1 ", "x "),
                            yref=f"y{[1, 4, 5][i] if i else ''} domain".replace("y1 ", "y "),
@@ -511,7 +511,7 @@ def fig_variation(data):
                        yshift=12,
                        showarrow=False, xanchor="left", yanchor="bottom", font=dict(size=TICK - 0.5))
     # b: variance shares
-    COMP = [("track", "Between crossings", "#d9d9d9"), ("video", "Between videos", "#969696"),
+    COMP = [("track", "Between pedestrians", "#d9d9d9"), ("video", "Between videos", "#969696"),
             ("locality", "Between localities", "#525252"), ("country", "Between countries", "#000000")]
     names = [NAME[M].replace("Step frequency, ", "Step freq.,<br>") for M in NAME]
     for key, lab, colr in COMP:

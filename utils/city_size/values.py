@@ -13,8 +13,9 @@ def number(v, nd, sign=False):
 
 
 def signed(v, nd=2, sign=True):
-    """Table cell, with a minus sign in maths mode."""
-    return number(v, nd, sign).replace("-", "$-$")
+    """Table cell, with a minus sign in maths mode; a value that rounds to zero is printed without a sign."""
+    s = number(v, nd, sign)
+    return number(0.0, nd) if float(s) == 0 else s.replace("-", "$-$")
 
 
 def interval(v, lo, hi, nd=2, sign=True):
