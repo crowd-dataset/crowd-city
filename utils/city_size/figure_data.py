@@ -27,7 +27,9 @@ def figure_results(R, R2):
                               **pick(le, ["n", "n_waymo", "n_av2", "spearman"])},
            "classic_relation": {"ft_per_s_per_tenfold": R["literature"]["classic_fts_per_tenfold"],
                                 "beta_at_mean": R["classic_beta_at_mean"]},
-           "agreement": {k: pick(R["agreement"][k], ["r", "n"]) for k in ("crossers", "footpath")}, "measures": {}}
+           "agreement": {k: pick(R["agreement"][k], ["r", "n"]) for k in ("crossers", "footpath")}, "measures": {},
+           "published_studies": pick(R2["published_studies"],
+                                     ["own_primary", "own_within", "classic_pct_at_own_mean"])}
     for M, name in NAMES.items():
         m, classes = R[M], R2["classes"][M]
         for a, b in zip(m["classes"], classes, strict=True):  # the two analysis steps must describe the same classes
@@ -66,6 +68,7 @@ def write_figure_data(src, R, R2, out):
                                                       for p in ("tracks", "in50")})
     write(S[["locality", "country", "lat", "lon", "ucdb_pop", "population_locality", "lpop_ghsl"]
             + [f"{p}_{n}" for n in NAMES.values() for p in ("tracks", "in50")]], "sample_localities.csv")
+    write(pd.DataFrame(R2["published_studies"]["rows"]), "published_studies.csv")
     T = read("city_size_rows.csv")
     T = T[T.spec.isin(SPECS)].assign(measure=T.measure.map(NAMES))
     write(T[["measure", "spec"] + [f"share{a}{b}" for a in ("", "_lit", "_lidar") for b in ("", "_lo", "_hi")]],

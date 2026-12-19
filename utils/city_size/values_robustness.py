@@ -1,5 +1,7 @@
 """Values of the sample, the populations, the robustness rows, the controls, income, field studies and the differences
 between people and localities; and the tables that go with them."""
+import re
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -172,7 +174,8 @@ def add_robustness_values(src, values, R, R2):
           "between_map": "BetweenMap", "log_difference": "LogDiff", "iv_ghsl_by_map": "IvGhsl",
           "iv_map_by_ghsl": "IvMap", "day_alone_pooled": "DayAlonePool", "day_alone_within": "DayAloneWithin",
           "channel_pooled": "ChannelPool", "channel_within": "ChannelWithin", "channel_crossings": "ChannelCrossings",
-          "stature_without": "StatureWithout", "stature_with": "StatureWith"}
+          "stature_without": "StatureWithout", "stature_with": "StatureWith", "temp_adj_pooled": "TempAdjPool",
+          "temp_adj_within": "TempAdjWithin"}
     # counts of the rows added after the main results (exploratory)
     RNEW = {"n_tracks": ("Tracks", "tracks"), "n_countries": ("Countries", "countries"),
             "n_channels": ("Channels", "channels"), "n_cells": ("Cells", "locality-by-channel cells"),
@@ -649,6 +652,8 @@ def add_robustness_values(src, values, R, R2):
            ("channel_pooled", "Within channel$^{h}$"), ("channel_within", "Within channel and country$^{h}$"),
            ("stature_without", "Localities with national height, pooled$^{i}$"),
            ("stature_with", "With national mean height$^{i}$"),
+           ("temp_adj_pooled", "With annual mean temperature, pooled$^{j}$"),
+           ("temp_adj_within", "With annual mean temperature, within country$^{j}$"),
            ("between_ghsl", "Between countries, GHSL$^{c}$"), ("between_map", "Between countries, mapping$^{c}$"),
            ("iv_ghsl_by_map", "GHSL instrumented by mapping$^{d}$"),
            ("iv_map_by_ghsl", "Mapping instrumented by GHSL$^{d}$")]
@@ -704,7 +709,11 @@ def add_robustness_values(src, values, R, R2):
         "channels that filmed at least two of those localities (" + CH + "); n = localities. (i) Exploratory, "
         "added after the main results: the pooled GHSL row on the localities whose country has a mean adult height "
         "(2019, mean of men and women), without and with the centred national height as a covariate; " + HT +
-        ". Rows within country are not affected by a national covariate.")
+        ". Rows within country are not affected by a national covariate. (j) Exploratory, added after the main "
+        "results: the GHSL row with the centred annual mean 2 m air temperature of the locality as a covariate "
+        "(NASA POWER climatology 2001-2025), pooled and within country; temperature correlates with population "
+        "(Pearson r " + ", ".join(f"{R2['temperature'][M]['corr_t_lpop']:+.2f}" for M in T) + " for the three "
+        "measures).")
 
     # national stature (exploratory, added after the main results)
     values.topic = "National stature and pace"
@@ -796,6 +805,199 @@ def add_robustness_values(src, values, R, R2):
         "end of the 90 % interval). (a) Crossing speed in real units (between-segment constant, its uncertainty "
         "carried), in the first pair of columns; step frequency converted to speed terms with the literature and "
         "with the lidar elasticity. (b) Within the margin (step frequency: literature/lidar).")
+
+    # temperature as a positive control (exploratory, added after the main results)
+    values.topic = "Temperature and pace"
+    TS = "reference_data/locality_temperature.csv; calculated in utils/city_size/robustness.py"
+    TN = {"annual_pooled": "AnnPool", "annual_within": "AnnWithin", "upload_month_pooled": "UploadPool",
+          "upload_month_within": "UploadWithin"}
+    TT = R2["temperature"]
+    for M in T:
+        t_ = TT[M]
+        p = f"temp{T[M]}"
+        for k, nm in TN.items():
+            r = t_[k]
+            add_ci(f"{p}{nm}Pct", r["pct"], r["pct_lo"], r["pct_hi"], 2, "% of mean per 10 degrees C" +
+                   (" (real)" if M == "P_speed" else ""), f"{D[M]}: temperature row {k}, slope per 10 degrees C", TS)
+            add(f"{p}{nm}P", r["p_one_sided"], 4, "", f"{D[M]}: temperature row {k}, one-sided p (negative slope "
+                "predicted)", TS, text=("<0.0001" if r["p_one_sided"] < 1e-4 else f"{r['p_one_sided']:.4f}"))
+            add(f"{p}{nm}N", r["n_localities"], 0, "localities", f"{D[M]}: temperature row {k}, localities", TS)
+            add(f"{p}{nm}Countries", r["n_countries"], 0, "countries", f"{D[M]}: temperature row {k}, countries", TS)
+        for k, nm, u in (("t_min", "Min", "degrees C"), ("t_max", "Max", "degrees C"),
+                         ("t_median", "Median", "degrees C")):
+            add(f"{p}{nm}", t_[k], 1, u, f"{D[M]}: annual mean temperature of the main-row localities, {k[2:]}", TS)
+        add(f"{p}CorrPop", t_["corr_t_lpop"], 2, "", f"{D[M]}: Pearson correlation of annual mean temperature with "
+            "log10 GHSL population over the main-row localities", TS, sign=True)
+        add(f"{p}UploadShare", 100 * t_["tracks_with_upload_month"], 1, "%", f"{D[M]}: share of tracks with an "
+            "upload month", TS)
+    add("tempSupport", int(TT["P_speed"]["annual_pooled"]["p_one_sided"] < 0.05), 0, "",
+        "temperature control, decision rule of the protocol: crossing speed, pooled, one-sided p < 0.05 "
+        "(1 support, 0 no support)", TS,
+        text="yes" if TT["P_speed"]["annual_pooled"]["p_one_sided"] < 0.05 else "no")
+    L = [r"\begin{tabular}{lrrrrrrrrr}", r"\toprule",
+         r" & \multicolumn{3}{c}{Crossing speed$^{a}$} & \multicolumn{3}{c}{Step frequency, crossers} & "
+         r"\multicolumn{3}{c}{Step frequency, footpaths} \\",
+         r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}",
+         r"Row & $n$ & \% per 10\,$^{\circ}$C & $p$ & $n$ & \% per 10\,$^{\circ}$C & $p$ & $n$ & "
+         r"\% per 10\,$^{\circ}$C & $p$ \\", r"\midrule"]
+    TLABS = {"annual_pooled": "Annual mean, pooled", "annual_within": "Annual mean, within country",
+             "upload_month_pooled": "Upload month$^{b}$, pooled", "upload_month_within": "Upload month$^{b}$, within "
+             "country"}
+    for k, lab in TLABS.items():
+        cells = []
+        for M in T:
+            r = TT[M][k]
+            pv = "$<$0.0001" if r["p_one_sided"] < 1e-4 else f"{r['p_one_sided']:.4f}"
+            cells.append(f"{i0(r['n_localities'])} & {ci(r['pct'], r['pct_lo'], r['pct_hi'])} & {pv}")
+        L.append(f"{lab} & " + " & ".join(cells) + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    tsp = TT["P_speed"]
+    values.table(
+        "temperature", L, "Temperature as a positive control (exploratory, added after the main results; protocol "
+        "written before the association was computed). Slope of the locality mean (localities of the main row) on "
+        "the locality's mean 2 m air temperature (NASA POWER climatology 2001-2025, MERRA-2), in % of the measure's "
+        "mean of locality means per 10 degrees C, 95 % CI clustered by country; p one-sided for the predicted "
+        "negative slope (warmer places slower). Decision rule: support if p < 0.05 for crossing speed, pooled. "
+        f"Annual mean temperature of the localities: {tsp['t_min']:.1f} to {tsp['t_max']:.1f} degrees C (crossing "
+        f"speed). (a) Real units (between-segment constant, its uncertainty carried). (b) Normal temperature of the "
+        "calendar month in which each video was uploaded, mean over the locality's tracks; the upload month is a "
+        "proxy for the filming month.")
+
+    # Bayes factor for no relation (exploratory, added after the main results)
+    values.topic = "Bayes factors for no relation"
+    BF = pd.DataFrame(R2["bayes_factor"]["rows"])
+    SPK2 = {"pooled_ghsl": "PoolGhsl", "pooled_map": "PoolMap", "within_ghsl": "WithinGhsl",
+            "within_map": "WithinMap", "gdp_ghsl": "GdpGhsl", "gdp_map": "GdpMap"}
+    SPL2 = {"pooled_ghsl": "GHSL, pooled", "pooled_map": "Mapping, pooled", "within_ghsl": "GHSL, within country",
+            "within_map": "Mapping, within country", "gdp_ghsl": "GHSL, with GDP per head",
+            "gdp_map": "Mapping, with GDP per head"}
+
+    def bfx(v):
+        """BF01 as printed: one decimal from 1, two significant digits below."""
+        return f"{v:.1f}" if v >= 1 else f"{v:.2g}" if v >= 0.001 else "$<$0.001"
+
+    for r in BF.itertuples():
+        nm = f"bfZero{T[r.measure]}{SPK2[r.spec]}" + ("Lidar" if r.elasticity == "lidar" else "")
+        el = "" if r.elasticity == "speed" else f", elasticity {r.elasticity}"
+        add(nm, r.bf01, 1, "", f"{D[r.measure]}, {r.spec}{el}: BF01, no relation against a half-normal prior "
+            "(scale 100 % of the classic relation)", text=bfx(r.bf01).replace("$<$", "<"))
+        add(f"{nm}Half", r.bf01_half, 1, "", f"{D[r.measure]}, {r.spec}{el}: BF01, prior scale 50 %",
+            text=bfx(r.bf01_half).replace("$<$", "<"))
+        add(f"{nm}Se", r.se_share, 1, "% of classic", f"{D[r.measure]}, {r.spec}{el}: SE of the share (normal "
+            "approximation)")
+    for tg, sel in (("", BF.elasticity != "lidar"), ("Lidar", BF.elasticity != "lit")):
+        b_ = BF[sel].reset_index(drop=True)
+        el = ("literature" if tg == "" else "lidar") + " elasticity for step frequency"
+        for col, sfx, sc in (("bf01", "", "100"), ("bf01_half", "Half", "50")):
+            i = b_[col].idxmin()
+            add(f"bfZeroMin{sfx}{tg}", b_[col][i], 1, "", f"smallest BF01 over the main rows, prior scale {sc} % "
+                f"({el})", text=bfx(b_[col][i]).replace("$<$", "<"))
+            j = b_[col].idxmax()
+            add(f"bfZeroMax{sfx}{tg}", b_[col][j], 1, "", f"largest BF01 over the main rows, prior scale {sc} % "
+                f"({el})", text=bfx(b_[col][j]).replace("$<$", "<"))
+            add(f"bfZeroMax{sfx}{tg}Row", 0, text=f"{MEAS_N[b_.measure[j]]}, {SPL2[b_.spec[j]]}",
+                desc=f"row of bfZeroMax{sfx}{tg}")
+            add(f"bfZeroAboveThree{sfx}{tg}", int((b_[col] > 3).sum()), 0, "rows", f"main rows with BF01 > 3, prior "
+                f"scale {sc} % ({el})")
+            add(f"bfZeroMin{sfx}{tg}Row", 0, text=f"{MEAS_N[b_.measure[i]]}, {SPL2[b_.spec[i]]}",
+                desc=f"row of bfZeroMin{sfx}{tg}")
+    L = [r"\begin{tabular}{llrrrrrrr}", r"\toprule",
+         r" & & & \multicolumn{3}{c}{Speed; literature elasticity$^{a}$} & "
+         r"\multicolumn{3}{c}{Lidar elasticity$^{a}$} \\",
+         r"\cmidrule(lr){4-6}\cmidrule(lr){7-9}",
+         r"Measure & Row & $n$ & Share (SE) & BF$_{01}$, 100\% & BF$_{01}$, 50\% & Share (SE) & BF$_{01}$, 100\% & "
+         r"BF$_{01}$, 50\% \\", r"\midrule"]
+    for M in T:
+        for sk in SPK2:
+            a = BF[(BF.measure == M) & (BF.spec == sk)].set_index("elasticity")
+            f_ = a.iloc[0]
+            cells = [f"{f2(f_.share, 1)} ({f_.se_share:.1f})", bfx(f_.bf01), bfx(f_.bf01_half)]
+            if "lidar" in a.index:
+                b = a.loc["lidar"]
+                cells += [f"{f2(b.share, 1)} ({b.se_share:.1f})", bfx(b.bf01), bfx(b.bf01_half)]
+            else:
+                cells += ["--", "--", "--"]
+            L.append(f"{MEAS_N[M].capitalize() if sk == 'pooled_ghsl' else ''} & {SPL2[sk]} & "
+                     f"{i0(f_.n_localities)} & " + " & ".join(cells) + r" \\")
+        if M != "sf_v2_footpath":
+            L.append(r"\addlinespace")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    values.table(
+        "bayes_factor", L, "Bayes factors for no relation with city size (exploratory, added after the main "
+        "results), each main row of the city-size table. Normal approximation on the scale of the share of the "
+        "classic relation: likelihood normal with the table's share and SE = width of its 95 % interval / 3.92; "
+        "H0 share 0; H1 half-normal prior on positive shares (the classic direction) with scale 100 % of the "
+        "classic relation, and 50 % as a sensitivity. BF01 > 1 favours no relation. (a) Crossing speed in real "
+        "units in the first group of columns; step frequency converted to speed terms with the literature and the "
+        "lidar elasticity.")
+
+    # published studies (reference_data/pace_population_studies.csv)
+    values.topic = "Published studies of walking speed and city size"
+    PS = R2["published_studies"]
+    LSRC = PS["source"]
+    LT = pd.DataFrame(PS["rows"])
+    WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+             "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
+    TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
+
+    def macro_name(study_id):
+        """litBornsteinSeventySix from bornstein1976: letters kept, each year as the words of its last two digits."""
+        out = ""
+        for part in re.findall(r"[a-z]+|\d+", study_id):
+            if part.isdigit():
+                n = int(part) % 100
+                out += WORDS[n] if n < 20 else TENS[n // 10] + WORDS[n % 10]
+            else:
+                out += part.capitalize()
+        return "lit" + out
+
+    for r in LT.itertuples():
+        nm = macro_name(r.study_id)
+        desc = f"published study {r.study_id}: slope of walking speed on log10 population, % of mean per tenfold " \
+               f"({r.value_type}; reuses the classic data: {r.reuses_bornstein_data})"
+        if pd.notna(r.pct_per_tenfold_lo):
+            add_ci(f"{nm}Pct", r.pct_per_tenfold, r.pct_per_tenfold_lo, r.pct_per_tenfold_hi, 1, "% per tenfold",
+                   desc, LSRC)
+        else:
+            add(f"{nm}Pct", r.pct_per_tenfold, 1, "% per tenfold", desc + ", no interval", LSRC, sign=True)
+        if pd.notna(r.n_places):
+            add(f"{nm}Places", r.n_places, 0, "places", f"published study {r.study_id}: places", LSRC)
+    ind = LT[LT.reuses_bornstein_data == "no"]
+    add("litListed", PS["studies_listed"], 0, "studies", "rows of the table of published studies", LSRC)
+    add("litN", len(LT), 0, "rows", "published rows with a slope in % per tenfold", LSRC)
+    add("litIndependentN", len(ind), 0, "rows", "published rows with a slope that do not reuse the classic data",
+        LSRC)
+    for nm, i in (("Min", ind.pct_per_tenfold.idxmin()), ("Max", ind.pct_per_tenfold.idxmax())):
+        add(f"lit{nm}", LT.pct_per_tenfold[i], 1, "% per tenfold", f"{nm.lower()} slope among the published rows "
+            "that do not reuse the classic data", LSRC, sign=True)
+        add(f"lit{nm}Row", 0, text=LT.study_id[i], desc=f"row of lit{nm}", source=LSRC)
+    add("litMedianIndependent", float(ind.pct_per_tenfold.median()), 1, "% per tenfold", "median slope among the "
+        "published rows that do not reuse the classic data", LSRC, sign=True)
+    add("litClassicAtOwnMean", PS["classic_pct_at_own_mean"], 1, "% per tenfold", "classic relation in % of this "
+        "study's mean crossing speed (the vertical line of the figure of published studies)",
+        "calculated in utils/city_size/main_results.py", sign=True)
+    L = [r"\begin{tabular}{lllrrrl}", r"\toprule",
+         r"Study & Year & Basis & Places & Population & \% per tenfold & Reuses classic data \\", r"\midrule"]
+    for r in LT.itertuples():
+        pop = (f"{r.pop_min / 1e6:.2g}--{r.pop_max / 1e6:.3g} M" if pd.notna(r.pop_min) and pd.notna(r.pop_max)
+               else "--")
+        est = (ci(r.pct_per_tenfold, r.pct_per_tenfold_lo, r.pct_per_tenfold_hi, 1) if pd.notna(r.pct_per_tenfold_lo)
+               else f2(r.pct_per_tenfold, 1))
+        L.append(f"{r.study_id.replace('_', ' ')} & {r.year if isinstance(r.year, str) else r.year_order} & "
+                 f"{str(r.value_type).replace('%', chr(92) + '%')} & "
+                 f"{i0(r.n_places) if pd.notna(r.n_places) else '--'} & {pop} & {est} & {r.reuses_bornstein_data} "
+                 r"\\")
+    o, w = PS["own_primary"], PS["own_within"]
+    L += [r"\midrule", f"This study, pooled (primary) & & crossing speed, real units & & & "
+          f"{ci(o['real_pct'], o['real_pct_lo'], o['real_pct_hi'], 2)} & no \\\\",
+          f"This study, within country & & crossing speed, real units & & & "
+          f"{ci(w['real_pct'], w['real_pct_lo'], w['real_pct_hi'], 2)} & no \\\\", r"\bottomrule",
+          r"\end{tabular}"]
+    values.table(
+        "published_studies", L, "Published slopes of walking speed on log10 population, % of each study's mean "
+        "speed per tenfold population, as stored in reference_data/pace_population_studies.csv (reported, "
+        "converted or derived from published place means; see its columns pct_basis and notes). Rows that reuse "
+        "the data of the classic study are not independent of it. Population range in millions.")
 
     # lidar validation by dataset
     A = R["av2"]

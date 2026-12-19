@@ -35,7 +35,9 @@ TITLES = {"city_size": "City size and walking pace",
           "field_studies": "Comparison with hand-timed walking speeds",
           "classic_places": "The places of the classic study",
           "step_frequency_confirmed": "Step frequency of confirmed road crossings",
-          "equivalence": "Equivalence of the main rows with no relation"}
+          "equivalence": "Equivalence of the main rows with no relation",
+          "temperature": "Temperature as a positive control", "bayes_factor": "Bayes factors for no relation",
+          "published_studies": "Published studies of walking speed and city size"}
 
 
 def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=print):

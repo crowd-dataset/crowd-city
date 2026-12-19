@@ -7,6 +7,7 @@ colour-blind safe (Okabe-Ito) and the same in every figure: speed blue, step fre
 frequency on footpaths green, the classic relation black or grey.
 """
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -676,15 +677,74 @@ def fig_calibration(data):
     return fig
 
 
+def study_label(r):
+    """First author and year of a published study, with what a derived row pools."""
+    first = str(r.authors).replace("(derived) ", "").split(";")[0].split(",")[0].split(" & ")[0].strip()
+    rest = re.sub(r"^[a-z]+(\d{4}_?)+", "", r.study_id).replace("_", " ")
+    rest = {"nz": "New Zealand", "pooled all": "pooled, all studies",
+            "pooled pace of life": "pooled, pace-of-life studies",
+            "pooled traffic": "pooled, traffic engineering"}.get(rest, rest)
+    year = (str(r.year) if isinstance(r.year, str) or not np.isnan(r.year)
+            else " + ".join(re.findall(r"\d{4}", r.study_id)))
+    return f"{first} {year}" + (f" ({rest})" if rest else "")
+
+
+def fig_literature(data):
+    """Published slopes of walking speed on city size next to this study's, % of mean speed per tenfold
+    population."""
+    R = data.results["published_studies"]
+    T = data.table("published_studies").sort_values(["year_order", "study_id"], ascending=False)
+    labels = [study_label(r) for r in T.itertuples()]
+    own = [("This study, within country", R["own_within"]), ("This study, pooled (primary)", R["own_primary"])]
+    ylab = [lab for lab, _ in own] + labels
+    fig = go.Figure()
+    fig.add_vline(x=0, line=dict(color=GREY, width=0.6))
+    fig.add_vline(x=R["classic_pct_at_own_mean"], line=dict(color="black", width=0.9, dash="dash"))
+    for reuse, sym, name in (("no", "circle", "independent"),
+                             ("yes", "circle-open", "reuses the classic data")):
+        q = T[T.reuses_bornstein_data == reuse]
+        lab = [study_label(r) for r in q.itertuples()]
+        has = q.pct_per_tenfold_lo.notna()
+        fig.add_trace(go.Scatter(
+            x=q.pct_per_tenfold, y=lab, mode="markers", name=name, showlegend=False,
+            marker=dict(size=5, symbol=sym, color="black", line=dict(width=1, color="black")),
+            error_x=dict(type="data", symmetric=False, array=(q.pct_per_tenfold_hi - q.pct_per_tenfold).where(has, 0),
+                         arrayminus=(q.pct_per_tenfold - q.pct_per_tenfold_lo).where(has, 0), thickness=0.9, width=0,
+                         color="black"),
+            customdata=np.stack([q.n_places.fillna(-1).astype(int), q.value_type], -1),
+            hovertemplate="%{y}: %{x:+.1f} % per tenfold<br>%{customdata[0]} places; %{customdata[1]}"
+                          "<extra></extra>"))
+    fig.add_trace(go.Scatter(
+        x=[o["real_pct"] for _, o in own], y=[lab for lab, _ in own], mode="markers", name="this study",
+        showlegend=False,
+        marker=dict(size=6, symbol="diamond", color=COL["speed"]),
+        error_x=dict(type="data", symmetric=False, array=[o["real_pct_hi"] - o["real_pct"] for _, o in own],
+                     arrayminus=[o["real_pct"] - o["real_pct_lo"] for _, o in own], thickness=1.1, width=0,
+                     color=COL["speed"]),
+        hovertemplate="%{y}: %{x:+.2f} % per tenfold<extra></extra>"))
+    fig.add_annotation(text="classic relation", x=R["classic_pct_at_own_mean"], y=1, yref="paper", yanchor="bottom",
+                       showarrow=False, font=dict(size=TICK - 0.5))
+    base_layout(fig, 120, 8 + 5.2 * len(ylab))
+    fig.update_yaxes(categoryorder="array", categoryarray=ylab, ticks="", showline=False)
+    fig.update_xaxes(title_text="Change in walking speed per tenfold population (% of mean speed)", range=[-40, 75],
+                     dtick=10)
+    fig.add_annotation(text="● independent   ○ reuses the classic data   "
+                            f"<span style='color:{COL['speed']}'>◆</span> this study (real units)",
+                       x=1, y=1, xref="paper", yref="paper", yshift=14, xanchor="right", yanchor="bottom",
+                       showarrow=False, font=dict(size=TICK - 0.5))
+    fig.update_layout(margin=dict(l=170, r=8, t=30, b=30))
+    return fig
+
+
 FIGURES = {f.__name__: f for f in (fig_sample, fig_validation, fig_city_size, fig_variation, fig_size_classes,
-                                   fig_calibration)}
+                                   fig_calibration, fig_literature)}
 
 
 def write_figures(data_dir, out_dir, names=None):
     """Write the figures and return the written paths.
 
     data_dir: folder with the input tables; out_dir: output folder, made if missing; names: which figures (keys of
-    FIGURES), default all six.
+    FIGURES), default all.
     """
     data = FigureData(data_dir)
     out = Path(out_dir)

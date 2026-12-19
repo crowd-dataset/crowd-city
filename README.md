@@ -109,13 +109,17 @@ Click a figure to open its interactive version.
 *Spread of the locality means next to the spread expected from sampling noise alone (**a**), shares of variance (**b**), and reliability of a locality mean against its number of tracks (**c**).*
 
 <details>
-<summary><b>Further figures:</b> pace by class of city size, calibration of the speed model</summary>
+<summary><b>Further figures:</b> pace by class of city size, calibration of the speed model, published
+studies</summary>
 
 [![Pace by class of city size](figures/city_size/fig_size_classes.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_size_classes.html)
 *Difference from the overall mean in six classes of urban-centre population, for each measure.*
 
 [![Calibration of the speed model against lidar](figures/city_size/fig_calibration.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_calibration.html)
 *Model estimate against lidar speed on Waymo (**a**), Argoverse 2 (**b**) and both (**c**), with the slope in each speed bin.*
+
+[![Published studies of walking speed and city size](figures/city_size/fig_literature.png)](https://htmlpreview.github.io/?https://github.com/crowd-dataset/crowd-city/blob/main/figures/city_size/fig_literature.html)
+*Slopes of walking speed on city size in published studies (% of mean speed per tenfold population; open circles reuse the classic data) next to this study's crossing speed, pooled and within country.*
 
 </details>
 
@@ -134,12 +138,19 @@ default.config      template of the settings (default.secret: of the keys)
 utils/              detection, segmentation, speed model and plots
 tools/              separate programs: crossing review, samples, calibration
                     and, in full_run/, the programs behind the stored results
-reference_data/     small tables on countries, land outlines
+reference_data/     small tables on countries, land outlines, the air temperature
+                    of each locality (NASA POWER climatology, MERRA-2; written by
+                    tools/full_run/population_income/locality_temperature.py) and
+                    published estimates of walking pace against population, with
+                    their sources (pace_population_studies.csv)
 results/full_run/   stored results of the run on all footage
 figures/            city_size/, pipeline/ and speed_calibration/
 docs/               documentation
 tests/              tests (uv run --with pytest python -m pytest tests)
 ```
+
+The air temperatures were obtained from the NASA Langley Research Center (LaRC) POWER Project
+funded through the NASA Earth Science/Applied Science Program.
 
 ## Citation
 

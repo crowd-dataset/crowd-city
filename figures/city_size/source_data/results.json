@@ -387,5 +387,18 @@
     }
    }
   }
+ },
+ "published_studies": {
+  "own_primary": {
+   "real_pct": 0.24324455202390513,
+   "real_pct_lo": -1.3408919025323514,
+   "real_pct_hi": 1.87083832541095
+  },
+  "own_within": {
+   "real_pct": 1.6462089013123968,
+   "real_pct_lo": -0.10029705683285928,
+   "real_pct_hi": 3.775967173556896
+  },
+  "classic_pct_at_own_mean": 19.676466019027746
  }
 }

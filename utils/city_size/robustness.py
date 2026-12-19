@@ -26,7 +26,7 @@ import re
 
 import numpy as np
 import pandas as pd
-from scipy import stats
+from scipy import integrate, stats
 
 from utils.city_size.measures import MEASURES
 from utils.city_size.regression import ols_cluster, within_video
@@ -315,6 +315,18 @@ def robustness_results(src, data, cal, R, lidar, check):
     HLAB = "reference_data/height_data.csv"
     _h = pd.read_csv(ROOT / HLAB)
     HEIGHT = ((_h.meanHeightMale + _h.meanHeightFemale) / 2).set_axis(_h.cca3)
+    # 2 m air temperature of each locality (NASA POWER climatology 2001-2025, monthly and annual means, degrees C;
+    # tools/full_run/population_income/locality_temperature.py) and the upload month of each video
+    TLAB = "reference_data/locality_temperature.csv"
+    TEMP = pd.read_csv(ROOT / TLAB).set_index("id")
+    RNG_T = np.random.default_rng(20261230)         # draws of the temperature rows
+    RNG_TA = np.random.default_rng(20261231)        # draws of the rows with temperature as a covariate
+    TMONTH = TEMP[[f"t_{i:02d}" for i in range(1, 13)]].set_axis(range(1, 13), axis=1).stack()   # (id, month)
+    UPLOAD_MONTH = {}
+    for r in mp.itertuples():
+        for vid, up in zip(_pl(r.videos), _pl(r.upload_date)):
+            if len(up) in (7, 8) and up.isdigit() and 1 <= int(up[-6:-4]) <= 12:
+                UPLOAD_MONTH.setdefault(vid, int(up[-6:-4]))
 
     def fe_slope(d, y, x, fes):
         """Slope of y on x with fixed effects for each column of fes (Frisch-Waugh), SE clustered by country with
@@ -477,6 +489,51 @@ def robustness_results(src, data, cal, R, lidar, check):
             r_.update(conv(r_["slope"], r_["se"], mean, sp, rng=RNG_ST))
             add_shares(r_, key, M, mean, sp, rng=RNG_ST)
             rows[key] = r_
+        # temperature as a positive control (exploratory, added after the main results; protocol written before the
+        # association was computed): locality mean on the annual mean 2 m air temperature, and on the normal
+        # temperature of the upload month (a proxy for the filming month, mean over the locality's tracks)
+        St = S1.join(TEMP[["t_ann"]], how="inner")
+        check(f"{M} main-row localities with a temperature", len(St), len(S1), 0, TLAB)
+        mo = X[M].video.map(UPLOAD_MONTH)
+        tm = pd.Series(TMONTH.reindex(pd.MultiIndex.from_arrays([X[M]["loc"].astype(int),
+                                                                 mo.fillna(0).astype(int)])).to_numpy(),
+                       index=X[M].index)
+        St = St.join(tm.groupby(X[M]["loc"]).mean().rename("t_upload"))
+        tres = {"n_localities": int(len(St)), "n_countries": int(St.iso3.nunique()),
+                "t_min": float(St.t_ann.min()), "t_max": float(St.t_ann.max()), "t_median": float(St.t_ann.median()),
+                "t_mean": float(St.t_ann.mean()), "tracks_with_upload_month": float(mo.notna().mean()),
+                "corr_t_lpop": float(np.corrcoef(St.t_ann, St.lpop_ghsl)[0, 1])}
+        for xcol, xt in (("t_ann", "annual"), ("t_upload", "upload_month")):
+            for fe, ft in ((False, "pooled"), (True, "within")):
+                d_ = St.dropna(subset=[xcol])
+                Xm_ = d_[[xcol]].to_numpy(float)
+                if fe:
+                    Xm_ = np.column_stack([Xm_, pd.get_dummies(d_.iso3, drop_first=True, dtype=float).to_numpy()])
+                bt, set_, _ = ols_cluster(d_["mean"].to_numpy(), Xm_, d_.iso3)
+                r_ = {"slope": float(bt[1]), "se": float(set_[1]), "n_localities": int(len(d_)),
+                      "n_countries": int(d_.iso3.nunique()), "p_one_sided": float(stats.norm.cdf(bt[1] / set_[1]))}
+                r_.update(conv(10 * bt[1], 10 * set_[1], mean, sp, rng=RNG_T))      # per 10 degrees C
+                if fe:
+                    r_["countries_with_2plus"] = int((d_.iso3.value_counts() >= 2).sum())
+                tres[f"{xt}_{ft}"] = r_
+        rt_ = mr.row("temperature, annual, pooled", St, "t_ann")
+        check(f"{M} temperature slope = model row", tres["annual_pooled"]["slope"], rt_["slope"], 1e-12, TLAB)
+        res.setdefault("temperature", {})[M] = tres
+        # with the centred annual mean temperature as a covariate (exploratory, added after the main results):
+        # temperature correlates with population, so the population slope is shown net of it
+        Sa = St.assign(t_c=St.t_ann - St.t_ann.mean())
+        for fe, key in ((False, "temp_adj_pooled"), (True, "temp_adj_within")):
+            Xm_ = Sa[["lpop_ghsl", "t_c"]].to_numpy(float)
+            if fe:
+                Xm_ = np.column_stack([Xm_, pd.get_dummies(Sa.iso3, drop_first=True, dtype=float).to_numpy()])
+            ba, sea, _ = ols_cluster(Sa["mean"].to_numpy(), Xm_, Sa.iso3)
+            r_ = {"slope": float(ba[1]), "se": float(sea[1]), "lo": float(ba[1] - 1.96 * sea[1]),
+                  "hi": float(ba[1] + 1.96 * sea[1]), "n_localities": int(len(Sa)),
+                  "n_countries": int(Sa.iso3.nunique()), "temperature_coef": float(ba[2]),
+                  "temperature_se": float(sea[2]), "exploratory": True}
+            r_.update(conv(r_["slope"], r_["se"], mean, sp, rng=RNG_TA))
+            add_shares(r_, key, M, mean, sp, rng=RNG_TA)
+            rows[key] = r_
         rob[M] = {"mean": mean, "rows": rows}
     res["robustness"] = rob
     res["classic_max_pop"] = CLASSIC_MAX_POP
@@ -499,6 +556,73 @@ def robustness_results(src, data, cal, R, lidar, check):
                            "share": 100 * r_[col], "lo90": lo, "hi90": hi, "passes": ok,
                            "min_margin": max(abs(lo), abs(hi))})
     res["equivalence"] = {"margin": EQ_MARGIN, "rows": eq}
+
+    # ============================================================================== Bayes factor for no relation
+    # Exploratory, added after the main results. Normal approximation on the share scale (% of the classic
+    # relation): likelihood N(share, SE), SE = (97.5 % - 2.5 % quantile of the table's draws) / 3.92. H0: share 0;
+    # H1: half-normal prior on positive shares (the classic direction) with scale tau (100 %, and 50 % as a
+    # sensitivity). BF01 = N(est; 0, SE) / (2 N(est; 0, sqrt(SE^2 + tau^2)) Phi(m / s)), m and s the posterior mean
+    # and SD under the unrestricted normal prior.
+    def bf01(est, se, tau):
+        v = se ** 2 + tau ** 2
+        post_sd = np.sqrt(se ** 2 * tau ** 2 / v)
+        m1 = 2 * stats.norm.pdf(est, 0, np.sqrt(v)) * stats.norm.cdf(est * tau ** 2 / v / post_sd)
+        return float(stats.norm.pdf(est, 0, se) / m1)
+
+    for e_ in eq:
+        M, key, tag = e_["measure"], e_["spec"], e_["elasticity"]
+        col = "share" if tag == "speed" else f"share_{tag}"
+        r_ = R[M]["rows"][key]
+        se_sh = 100 * (r_[col + "_hi"] - r_[col + "_lo"]) / 3.92
+        e_["se_share"] = se_sh
+        for tau, nm in ((100.0, "bf01"), (50.0, "bf01_half")):
+            e_[nm] = bf01(e_["share"], se_sh, tau)
+            num = integrate.quad(lambda t: stats.norm.pdf(e_["share"], t, se_sh) * 2 * stats.norm.pdf(t, 0, tau),
+                                 0, np.inf)[0]
+            check(f"Bayes factor {M} {key} {tag} tau {tau:.0f}: closed form = numerical integral", e_[nm],
+                  stats.norm.pdf(e_["share"], 0, se_sh) / num, 1e-6 * e_[nm], "main results")
+    res["bayes_factor"] = {"scales": [100.0, 50.0], "rows": eq}
+
+    # ============================================================================== published studies
+    # Slopes of walking speed on log10 population in earlier studies, % of the study's mean speed per tenfold
+    # population, as stored in reference_data/pace_population_studies.csv (with how each was obtained: reported,
+    # converted or derived, and whether it reuses the data of Bornstein and Bornstein 1976).
+    LLAB = "reference_data/pace_population_studies.csv"
+    LS = pd.read_csv(ROOT / LLAB, dtype={"year": str})
+    check("published studies: study identifiers unique", int(LS.study_id.duplicated().sum()), 0, 0, LLAB)
+    both = LS.dropna(subset=["slope_m_s_per_tenfold", "mean_speed_m_s", "pct_per_tenfold"])
+    check("published studies: % per tenfold = 100 slope / mean speed (largest difference, points)",
+          float((100 * both.slope_m_s_per_tenfold / both.mean_speed_m_s - both.pct_per_tenfold).abs().max()), 0,
+          0.06, LLAB)
+    ci_ = both.dropna(subset=["slope_lo", "slope_hi", "pct_per_tenfold_lo", "pct_per_tenfold_hi"])
+    check("published studies: CI in % = 100 CI of the slope / mean speed (largest difference, points)",
+          float(pd.concat([(100 * ci_.slope_lo / ci_.mean_speed_m_s - ci_.pct_per_tenfold_lo).abs(),
+                           (100 * ci_.slope_hi / ci_.mean_speed_m_s - ci_.pct_per_tenfold_hi).abs()]).max()), 0,
+          0.06, LLAB)
+    withci = LS.dropna(subset=["pct_per_tenfold", "pct_per_tenfold_lo", "pct_per_tenfold_hi"])
+    outside = ((withci.pct_per_tenfold < withci.pct_per_tenfold_lo) |
+               (withci.pct_per_tenfold > withci.pct_per_tenfold_hi))
+    check("published studies: estimate inside its interval", int(outside.sum()), 0, 0, LLAB)
+    check("published studies: reuse of the classic data given for every row",
+          int((~LS.reuses_bornstein_data.isin(["yes", "no"])).sum()), 0, 0, LLAB)
+    lit = LS.dropna(subset=["pct_per_tenfold"]).copy()
+    # year for the order: the latest year named in the year field, else in the identifier
+
+    def year_order(year, study_id):
+        yr = r"(?:19|20)\d\d"
+        years = re.findall(yr, "" if pd.isna(year) else str(year)) or re.findall(yr, study_id)
+        return max(int(y) for y in years)
+
+    lit["year_order"] = [year_order(a, b) for a, b in zip(lit.year, lit.study_id)]
+    lit = lit.sort_values(["year_order", "study_id"])
+    pr, wi = R["P_speed"]["rows"]["pooled_ghsl"], R["P_speed"]["rows"]["within_ghsl"]
+    res["published_studies"] = {
+        "source": LLAB, "rows": lit[["study_id", "authors", "year", "year_order", "n_places", "pop_min", "pop_max",
+                                     "value_type", "pct_per_tenfold", "pct_per_tenfold_lo", "pct_per_tenfold_hi",
+                                     "reuses_bornstein_data", "verified"]].to_dict("records"),
+        "studies_listed": int(len(LS)), "own_primary": {k: pr[k] for k in ("real_pct", "real_pct_lo", "real_pct_hi")},
+        "own_within": {k: wi[k] for k in ("real_pct", "real_pct_lo", "real_pct_hi")},
+        "classic_pct_at_own_mean": R["classic_pct_per_tenfold_at_mean"]}
 
     # ============================================================================== controls
 
