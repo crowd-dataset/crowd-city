@@ -1,11 +1,13 @@
 """Write results/full_run/, the stored results that analysis.py reads when a quantity cannot be computed in its
 own run.
 
-Usage: python -m tools.store_full_run SOURCE [TARGET]
+Usage: python -m tools.store_full_run SOURCE [TARGET] [--only PREFIX]
 SOURCE holds the tables of a full run under the same names (the tables of analysis.py's run folder and of
 tools/full_run/). Only the columns that the analysis reads are kept, as they are written in the source (no number is
 changed). The detailed lidar tables (one row per pedestrian with recording identifiers) stay out: the datasets'
 licences do not allow sharing them, so tools/full_run/lidar/summary.py writes their aggregates.
+--only PREFIX stores only the tables whose names start with PREFIX (for example small_settlements/, written by
+tools/full_run/small_settlements/stored_tables.py) and leaves every other stored table as it is.
 """
 import json
 import shutil
@@ -38,6 +40,9 @@ CSV = {
     "crossings/crossings_on_road.csv.gz": ["segment", "track", "speed"],
     "crossings/companions.csv.gz": ["segment", "track", "frames", "any_near_loose", "comp_primary", "comp_strict",
                                     "comp_loose", "ids"],
+    "crossings/footpath_companions.csv.gz": ["segment", "track", "frames", "any_near_loose", "comp_primary",
+                                             "comp_strict", "comp_loose", "ids"],
+    "crossings/segment_persons_per_min.csv.gz": ["segment", "persons_per_min"],
     "crossings/speed_by_locality.csv": ["locality", "state", "country", "source_videos", "person_tracks",
                                         "detected_crossing_tracks", "analysed_crossing_tracks",
                                         "reliable_metric_speed_tracks", "median_crossing_speed_mps"],
@@ -47,11 +52,13 @@ CSV = {
     "step_frequency/segment_stats_v2.csv.gz": ["stem", "measure", "n_valid", "n_all", "loc"],
     "step_frequency/candidates.csv": None, "step_frequency/locality_means_v2.csv": None,
     "step_frequency/agreement_with_speed.csv": None, "wealth/wealth_rows.csv": None,
-    "wealth/wealth_city_size.csv": None, "field/bornstein_1976.csv": None,
+    "wealth/wealth_city_size.csv": None, "lidar/dashcam_response_by_class.csv": None, "field/bornstein_1976.csv": None,
     **{f"step_frequency/table_{d}.csv": None for d in ("v1", "v2", "strict")},
     **{f"city_size/{t}_{m}.csv": None for t in ("rows", "controls")
        for m in ("P_speed", "sf_v2_crossers", "sf_v2_footpath")},
     **{f"city_size/rows_{m}.csv": None for m in ("sf_v1_crossers", "sf_strict_crossers", "sf_strict_footpath")},
+    **{f"small_settlements/{t}.csv.gz": None
+       for t in ("segments", "valid_tracks", "crossings", "tracks_v2", "rule_counts")},
 }
 JSON = {
     "footage/analysed_localities.json": None, "footage/selection_draw.json": None,
@@ -67,6 +74,7 @@ JSON = {
        for m in ("P_speed", "sf_v2_crossers", "sf_v2_footpath")},
     **{f"lidar/{n}.json": None for n in ("waymo_calibration", "av2_tests", "lidar_response", "conversion_constants",
                                          "comparison", "av2_completeness", "waymo_companion")},
+    "small_settlements/checks.json": None,
 }
 
 
@@ -92,9 +100,11 @@ def speed_model_settings(folder):
             "detector_image_size": tracking["tracking"]["yolo_imgsz"]}
 
 
-def main(source, target=STORED):
+def main(source, target=STORED, only=None):
     source, target = Path(source), Path(target)
     for name, columns in CSV.items():
+        if only and not name.startswith(only):
+            continue
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
         table = pd.read_csv(_source(source, name), dtype=str, keep_default_na=False,
@@ -103,10 +113,15 @@ def main(source, target=STORED):
             table = table[columns]
         table.to_csv(path, index=False, compression={"method": "gzip", "mtime": 0} if name.endswith(".gz") else None)
     for name, keys in JSON.items():
+        if only and not name.startswith(only):
+            continue
         value = json.loads((source / name).read_text())
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({k: value[k] for k in keys} if keys else value, indent=1))
+    if only:
+        print(f"stored only the tables under {only}")
+        return
     (target / "lidar" / "speed_model_settings.json").write_text(json.dumps(speed_model_settings(source), indent=1))
     left_out = [line.split()[-1] for line in (source / "footage/segments_left_out.txt").read_text().splitlines()
                 if line.strip()]
@@ -119,6 +134,12 @@ def main(source, target=STORED):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3):
+    arguments = sys.argv[1:]
+    prefix = None
+    if "--only" in arguments:
+        i = arguments.index("--only")
+        prefix = arguments[i + 1]
+        del arguments[i:i + 2]
+    if len(arguments) not in (1, 2):
         raise SystemExit(__doc__)
-    main(*sys.argv[1:])
+    main(*arguments, only=prefix)

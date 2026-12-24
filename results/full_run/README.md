@@ -11,11 +11,11 @@ A segment (`segment`, `stem`) is `<video id on YouTube>_<start second>_<frame ra
 | `localities/` | the mapping; the urban centre of each locality and its population (`ucdb_*`); GDP per head in the year of the footage |
 | `economy/` | GDP per head and income groups of countries |
 | `footage/` | the segments drawn, analysed and left out; frame rates and frame ranges. `segments_analysed.csv.gz`: `video_id`, `start_s`, `end_s`, `locality`, `country`, and `processed` 0 for 460 segments whose processing failed |
-| `crossings/` | every crossing the road rule counted (`picks`), those with a reliable speed (`reliable_crossings`), their speed on the road only, companions, and the comparison of exact and rounded frame rates (`*_name_rate`, `exact_rate_replay`) |
+| `crossings/` | every crossing the road rule counted (`picks`), those with a reliable speed (`reliable_crossings`), their speed on the road only, companions (of crossers and of footpath pedestrians), persons per minute of every segment, and the comparison of exact and rounded frame rates (`*_name_rate`, `exact_rate_replay`) |
 | `step_frequency/` | valid step frequencies per pedestrian (`tracks_v2`) and per segment; the candidate definitions and how each met the criteria. `v1` is the first definition, `v2` the one used, `strict` a stricter one |
 | `city_size/`, `wealth/` | slopes on city size, controls and income from a separate calculation, with which `analysis.py` compares its own |
 | `field/` | comparison with walking speeds measured in the field: correlations only, and the table of the classic study of 1976 |
-| `lidar/` | accuracy of the two measures against lidar: results over all pedestrians, constants, and two numbers per pedestrian (lidar speed beside the speed or step frequency from the video) |
+| `lidar/` | accuracy of the two measures against lidar: results over all pedestrians, constants, and two numbers per pedestrian (lidar speed beside the speed or step frequency from the video) with the split of the validation and a recording number (no identifier); pedestrians walking along the street against lidar (`footpath_lidar.csv`); the dashcam response by city-size class |
 | `robustness/` | `planted_effect.csv`: the slope of crossing speed on city size after a relation with city size was planted into the data (each segment played faster or slower in proportion to its locality's log10 urban-centre population, 0, 5 and 19.7 % per tenfold), speeds recomputed and analysed as in the main analysis |
 | `reviews.json` | facts recorded by hand, such as the result of the manual review of crossings, each with its source |
 

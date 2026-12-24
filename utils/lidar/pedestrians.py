@@ -16,6 +16,8 @@ from scipy import stats
 
 from utils.lidar.settings import BOOTSTRAP, SPEED_BINS
 
+SPLITS = {"training_cross_validation": "development", "untouched_validation_test": "waymo_validation"}
+
 
 def _slope(x, y):
     xm, ym = x.mean(), y.mean()
@@ -86,15 +88,14 @@ def summarise(tables, calibration, folder):
     folder = Path(folder)
     with open(tables("lidar/waymo/waymo_diagnostics.pickle"), "rb") as file:
         roles = pickle.load(file)["roles"]
-    recs = pd.concat([pd.DataFrame(roles[r]["records"]) for r in ("training_cross_validation",
-                                                                  "untouched_validation_test")])
+    recs = pd.concat([pd.DataFrame(roles[r]["records"]).assign(split=SPLITS[r]) for r in SPLITS])
     waymo = pd.DataFrame({"rec": recs.source_id, "lidar": recs.waymo_reference_speed_mps.astype(float),
-                          "model": recs.algorithm_estimated_speed_mps.astype(float)}).dropna()
+                          "model": recs.algorithm_estimated_speed_mps.astype(float), "split": recs.split}).dropna()
     ids = {"dtype": {"prediction_track_id": str}}
     av2_tracks = av2_population(pd.read_csv(tables("lidar/av2/tracks_window_iou+0.0_r10.csv"), **ids),
                                 pd.read_csv(tables("lidar/av2/tracks_full_iou+0.0_r10.csv"), **ids))
     av2 = pd.DataFrame({"rec": av2_tracks.log, "lidar": av2_tracks.ref.astype(float),
-                        "model": av2_tracks.est.astype(float)})
+                        "model": av2_tracks.est.astype(float), "split": "argoverse2"})
     waymo_sf = pd.read_csv(tables("step_frequency/waymo_tracks.csv"))
     waymo_sf = waymo_sf[valid_step_frequency(waymo_sf)].copy()
     av2_sf = pd.read_csv(tables("lidar/av2_step_frequency.csv"), **ids)
@@ -148,10 +149,19 @@ def summarise(tables, calibration, folder):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "summary.json").write_text(json.dumps(out, indent=1))
     pd.DataFrame({"elasticity": boot[:, 0]}).to_csv(folder / "elasticity_bootstrap.csv", index=False)
+    # split of each pedestrian (development: Waymo training recordings, cross-validated estimates; waymo_validation:
+    # recordings held out until the model was frozen; argoverse2: never used in a fit) and a recording number (order of
+    # first appearance; no identifier of the recording)
+    waymo_sf["rec"], av2_sf["rec"] = waymo_sf.source_id, av2_sf.log
+    waymo_sf["split"] = waymo_sf.rec.map(dict(zip(waymo.rec, waymo.split)))
+    av2_sf["split"] = "argoverse2"
     for name, speed, step in (("waymo", waymo, waymo_sf), ("av2", av2, av2_sf)):
-        speed[["lidar", "model"]].to_csv(folder / f"speed_{name}.csv", index=False)
-        step[["ref", "cad"]].rename(columns={"ref": "lidar", "cad": "step_frequency"}).to_csv(
-            folder / f"step_frequency_{name}.csv", index=False)
+        number = {r: i for i, r in enumerate(pd.unique(pd.concat([speed.rec, step.rec])))}
+        speed.assign(recording=speed.rec.map(number))[["lidar", "model", "split", "recording"]].to_csv(
+            folder / f"speed_{name}.csv", index=False)
+        step.assign(recording=step.rec.map(number))[["ref", "cad", "split", "recording"]].rename(
+            columns={"ref": "lidar", "cad": "step_frequency"}).to_csv(folder / f"step_frequency_{name}.csv",
+                                                                      index=False)
     return out
 
 

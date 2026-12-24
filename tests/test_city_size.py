@@ -61,3 +61,59 @@ def test_step_frequency_of_a_simulated_walker():
 def test_text_table_aligns_the_columns():
     lines = text_table([["a", "b"], ["long cell", "1"]]).split("\n")
     assert lines[0].index("b") == lines[1].index("1")
+
+
+def test_evidence_rows_and_footpath_lidar(stage):
+    """Footpath walkers against lidar, hold-out and like-with-like rows: computed, counts as in the tables."""
+    import json
+    folder, log = stage
+    res = json.loads((folder / "output" / "evidence_results.json").read_text())
+    lidar = pd.read_csv("results/full_run/lidar/footpath_lidar.csv")
+    valid = lidar[(lidar.group == "footpath") & (lidar.valid_sf == 1) & lidar.lidar.notna()]
+    assert res["footpath_lidar"]["counts"]["footpath_valid"] == len(valid)
+    h = res["holdout"]
+    assert h["never_used"]["n"] == h["waymo_validation"]["n"] + h["argoverse2"]["n"]
+    assert res["holdout"]["all"]["n"] == res["holdout"]["development"]["n"] + res["holdout"]["never_used"]["n"]
+    for block in ("busy", "alone_day"):
+        assert res["like_with_like"][block]
+    assert "Footpath walkers against lidar" in log and "Like-with-like rows" in log
+
+
+def test_evidence_helpers():
+    from utils.city_size import evidence
+    x, y, w = np.array([0., 1, 2]), np.array([1., 3, 5]), np.array([1., 2, 3])
+    assert evidence._weighted_slope(x, y, w) == pytest.approx(2.0)
+    d = pd.DataFrame({"dataset": ["a"] * 4 + ["b"] * 2, "recording": [0, 0, 1, 2, 0, 1]})
+    for index, cluster in list(evidence._resampler(d, np.random.default_rng(0)))[:20]:
+        assert (d.dataset.iloc[index] == "a").sum() in (3, 4, 5, 6) and len(np.unique(cluster)) == 5
+
+
+def test_step_response_helpers():
+    """Isotonic response of a power law equals its exponent; the clustered logit recovers a known slope."""
+    from utils.city_size import evidence
+    lv = np.log(np.linspace(0.5, 2.5, 400))
+    assert evidence._isotonic_response(lv, 0.3 * lv) == pytest.approx(0.3 * (1 - 0.05), abs=0.03)
+    rng = np.random.default_rng(1)
+    x = rng.normal(size=4000)
+    y = (rng.random(4000) < 1 / (1 + np.exp(-(0.5 + 1.0 * x)))).astype(float)
+    b, se, groups = evidence._logit_cluster(y, x, np.arange(4000) // 4)
+    assert abs(b - 1.0) < 4 * se and groups == 1000
+
+
+def test_small_settlements_reproduce_the_protocol_runs(stage):
+    """The stored tables of the small-settlement extension give the class differences of its two protocol runs:
+    step frequency by size class from the box files, and crossing speed below 5,000 from the video windows."""
+    folder, log = stage
+    values = pd.read_csv(folder / "output/values.csv", keep_default_na=False).set_index("name")
+    expected = {"UnderOneK": -3.38, "OneToFiveK": -3.17, "FiveToTwentyK": -1.93, "TwentyToFiftyK": -1.50,
+                "FiftyToTwoHundredK": -0.79, "TwoHundredKToOneM": 0.62, "OverFiveM": 0.17}
+    for tag, value in expected.items():
+        assert abs(float(values.loc[f"smallStepClass{tag}", "value"]) - value) < 0.01, tag
+    assert abs(float(values.loc["smallStepSlopeBelowFiftyK", "value"]) - 1.33) < 0.01
+    assert abs(float(values.loc["smallWinSpeedUnderFiveK", "value"]) - (-2.78)) < 0.01
+    assert abs(float(values.loc["smallWinSpeedUnderFiveKWithin", "value"]) - (-2.94)) < 0.01
+    assert abs(float(values.loc["smallWinSpeedUnderFiveKDivK", "value"]) - (-7.78)) < 0.01
+    assert values.loc["smallCrossVerdict", "printed"].startswith("(a)")
+    assert values.loc["smallStepVerdict", "printed"].startswith("Smaller settlements are slower")
+    assert values.loc["smallSmod", "printed"].startswith("not available")
+    assert "Figure of pace against settlement size" in log

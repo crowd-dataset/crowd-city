@@ -1,0 +1,50 @@
+series,class,sample,S_median,pct,pct_lo,pct_hi,n,localities,countries
+step_frequency_all_walkers,"[0k, 1k)",both,532,-3.38078,-4.54813,-2.19916,399,95,46
+step_frequency_all_walkers,"[1k, 5k)",both,3171,-3.16694,-4.17494,-2.14834,2231,387,79
+step_frequency_all_walkers,"[5k, 20k)",both,11363,-1.92627,-2.76611,-1.07917,5925,724,113
+step_frequency_all_walkers,"[20k, 50k)",both,37576,-1.50005,-2.45834,-0.532331,7468,578,97
+step_frequency_all_walkers,"[50k, 200k)",both,106582,-0.794553,-1.40833,-0.176959,35186,1595,152
+step_frequency_all_walkers,"[200k, 1M)",both,543492,0.624281,-0.403903,1.66308,73145,313,84
+step_frequency_all_walkers,"[1M, 5M)",both,2.09867e+06,0,0,0,166544,249,93
+step_frequency_all_walkers,"[5M, inf)",both,1.33416e+07,0.169301,-0.851588,1.2007,126343,102,40
+crossing_speed_divided_by_K,20k-50k,new,34881,2.46835,-1.38551,6.37553,886,263,68
+crossing_speed_measured,20k-50k,new,34881,0.882001,-0.495076,2.27814,886,263,68
+crossing_speed_divided_by_K,5k-20k,new,10121,-1.58859,-4.1809,1.02809,777,267,66
+crossing_speed_measured,5k-20k,new,10121,-0.567643,-1.49394,0.367364,777,267,66
+crossing_speed_divided_by_K,<5k,new,2620,-7.78401,-10.751,-4.78432,423,154,52
+crossing_speed_measured,<5k,new,2620,-2.78142,-3.84159,-1.70956,423,154,52
+crossing_speed_divided_by_K,"[200k, 1M)",main,533907,-0.52254,-2.58368,1.55392,19514,286,79
+crossing_speed_measured,"[200k, 1M)",main,533907,-0.186716,-0.923213,0.555255,19514,286,79
+crossing_speed_divided_by_K,"[50k, 200k)",main,117512,-1.9313,-3.91953,0.0712643,4829,230,56
+crossing_speed_measured,"[50k, 200k)",main,117512,-0.6901,-1.40055,0.0254645,4829,230,56
+crossing_speed_divided_by_K,"[5M, inf)",main,1.09346e+07,0.825418,-1.00275,2.66557,41150,97,40
+crossing_speed_measured,"[5M, inf)",main,1.09346e+07,0.294942,-0.358306,0.952474,41150,97,40
+crossing_speed_divided_by_K,"[1M, 5M)",main,2.2764e+06,0,0,0,52537,240,92
+crossing_speed_measured,"[1M, 5M)",main,2.2764e+06,0,0,0,52537,240,92
+places_1976,Brno,1976,341948,-12.8559,,,20,1,1
+places_1976,Prague,1976,1.09276e+06,6.62339,,,20,1,1
+places_1976,Corte,1976,5491,-39.9802,,,13,1,1
+places_1976,Bastia,1976,49375,-11.1472,,,26,1,1
+places_1976,Munich,1976,1.34e+06,1.83133,,,30,1,1
+places_1976,Psychro,1976,365,-49.9283,,,10,1,1
+places_1976,Itea,1976,2500,-58.8046,,,10,1,1
+places_1976,Iraklion,1976,78200,-30.2847,,,20,1,1
+places_1976,Athens,1976,867023,-5.5939,,,20,1,1
+places_1976,Safed,1976,14000,-32.8668,,,20,1,1
+places_1976,Dimona,1976,23700,-40.7648,,,20,1,1
+places_1976,Netanya,1976,70700,-21.8708,,,20,1,1
+places_1976,Jerusalem,1976,304500,-19.7965,,,30,1,1
+places_1976,New Haven,1976,138000,-20.5001,,,20,1,1
+places_1976,Brooklyn,1976,2.602e+06,-8.45472,,,30,1,1
+relation_1976,,1976,100,-85.5825,,,0,0,0
+relation_1976,,1976,316.228,-75.7443,,,0,0,0
+relation_1976,,1976,1000,-65.906,,,0,0,0
+relation_1976,,1976,3162.28,-56.0678,,,0,0,0
+relation_1976,,1976,10000,-46.2296,,,0,0,0
+relation_1976,,1976,31622.8,-36.3913,,,0,0,0
+relation_1976,,1976,100000,-26.5531,,,0,0,0
+relation_1976,,1976,316228,-16.7149,,,0,0,0
+relation_1976,,1976,1e+06,-6.87663,,,0,0,0
+relation_1976,,1976,3.16228e+06,2.9616,,,0,0,0
+relation_1976,,1976,1e+07,12.7998,,,0,0,0
+relation_1976,,1976,3.16228e+07,22.6381,,,0,0,0

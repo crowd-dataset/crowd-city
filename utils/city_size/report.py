@@ -11,12 +11,16 @@ from pathlib import Path
 from utils.city_size import values as v
 from utils.city_size.absolute_model import CONVERSION, TABLE, absolute_model_results, add_absolute_model_values
 from utils.city_size.checks import consistency_checks
+from utils.city_size.evidence import evidence_results
 from utils.city_size.figure_data import write_figure_data
+from utils.city_size.small_settlements import small_settlement_results
 from utils.city_size.frame_rate_results import frame_rate_results
 from utils.city_size.main_results import main_results
 from utils.city_size.measures import Measures
 from utils.city_size.robustness import robustness_results
 from utils.city_size.sources import OUTPUT, ROOT, STORED, Checks, Tables
+from utils.city_size.values_evidence import add_evidence_values
+from utils.city_size.values_small_settlements import add_small_settlement_values
 from utils.city_size.values_frame_rates import add_frame_rate_values
 from utils.city_size.values_planted import add_planted_effect_values
 from utils.city_size.values_main import add_main_values
@@ -61,14 +65,23 @@ def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=prin
             robust["absolute_model"] = absolute_model_results(src, data, main, checks)
     with src.block("Frame rates, confirmed crossings and companions"):
         rates = frame_rate_results(src, data, constants, main, robust, lidar, checks)
+    with src.block("Footpath walkers against lidar, hold-out and like-with-like rows"):
+        evidence = evidence_results(src, data, constants, main, lidar, checks)
+    small = None
+    if src.exists("small_settlements/segments.csv.gz"):
+        with src.block("Walking pace in small settlements"):
+            small = small_settlement_results(src, checks)
     with src.block("Tables and values"):
         add_main_values(src, values, main)
         add_robustness_values(src, values, main, robust)
         add_method_values(src, values, main, robust, constants)
         add_frame_rate_values(src, values, main, robust, rates)
         add_planted_effect_values(src, values)
+        add_evidence_values(src, values, evidence)
         if "absolute_model" in robust:
             add_absolute_model_values(values, robust["absolute_model"])
+        if small is not None:
+            add_small_settlement_values(values, small, log)
     consistency_checks(values, main, src, checks)
 
     frame = values.frame()
@@ -78,7 +91,7 @@ def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=prin
     _write_tables(src, values, log)
     _log_values(frame, log)
     _log_checks(src, checks, log)
-    written = _figures(src, main, robust, figures, log)
+    written = _figures(src, main, robust, figures, log, small)
     log(f"Walking pace and city size: {len(frame)} values, {len(values.tables)} tables and {len(written)} figure "
         f"files in {time.time() - start:.0f} s. Values: {_short(src.output / 'values.csv')}; tables: "
         f"{_short(src.output / 'tables')}; figures: {_short(figures)}.")
@@ -131,8 +144,9 @@ def _log_checks(src, checks, log):
         f"{len(table)} agree.")
 
 
-def _figures(src, main, robust, folder, log):
-    data = write_figure_data(src, main, robust, Path(folder) / "source_data")
+def _figures(src, main, robust, folder, log, small=None):
+    data = write_figure_data(src, main, robust, Path(folder) / "source_data",
+                             None if small is None else small["figure"])
     try:
         from utils.plotting.city_size_figures import write_figures
         written = write_figures(data, folder)

@@ -791,8 +791,71 @@ def fig_specification_curve(data):
     return fig
 
 
+def fig_settlement_size(data):
+    """Pace against settlement size, in % of settlements of 1 to 5 million. a, walking-speed scale: crossing speed
+    divided by K with the places and the relation of the 1976 study; b, the direct measures in their own units: step
+    frequency of all walkers and crossing speed as measured. Open markers: added localities below 50,000; filled:
+    main sample."""
+    T = data.table("settlement_size").sort_values("S_median")
+    sf = T[T.series == "step_frequency_all_walkers"]
+    spk, spm = T[T.series == "crossing_speed_divided_by_K"], T[T.series == "crossing_speed_measured"]
+    places, rel = T[T.series == "places_1976"], T[T.series == "relation_1976"]
+    col_sf, col_sp = "#CC79A7", COL["speed"]
+    fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.13)
+
+    def series(d, colour, name, c, show, shift=1.0, split=False):
+        fig.add_trace(go.Scatter(x=d.S_median * shift, y=d.pct, mode="lines", line=dict(color=colour, width=0.7),
+                                 showlegend=False, hoverinfo="skip"), row=1, col=c)
+        parts = [(d[d["sample"] == "new"], "circle-open", ", added localities <50k"),
+                 (d[d["sample"] != "new"], "circle", ", main sample")] if split else [
+            (d, "circle", "")]
+        for part, symbol, words in parts:
+            fig.add_trace(go.Scatter(x=part.S_median * shift, y=part.pct, mode="markers", name=name + words,
+                                     showlegend=show, marker=dict(size=5, symbol=symbol, color=colour,
+                                                                  line=dict(width=1, color=colour)),
+                                     error_y=dict(type="data", symmetric=False, array=part.pct_hi - part.pct,
+                                                  arrayminus=part.pct - part.pct_lo, thickness=0.9, width=0,
+                                                  color=colour),
+                                     customdata=np.stack([part["class"], part.n, part.localities, part.countries],
+                                                         -1),
+                                     hovertemplate="%{customdata[0]}: %{y:+.2f} %<br>%{customdata[1]} readings, "
+                                                   "%{customdata[2]} localities, %{customdata[3]} countries"
+                                                   "<extra></extra>"), row=1, col=c)
+
+    for c in (1, 2):
+        fig.add_hline(y=0, line=dict(color=GREY, width=0.5), row=1, col=c)
+        fig.add_shape(type="rect", x0=1e6, x1=5e6, y0=0, y1=1, xref="x" if c == 1 else "x2",
+                      yref="y domain" if c == 1 else "y2 domain", fillcolor="rgba(0,0,0,0.08)", line_width=0,
+                      layer="below")    # the reference class
+        fig.update_xaxes(type="log", dtick=1, tickformat=".0s", range=[2, 7.6],
+                         title_text="Settlement size (inhabitants)", row=1, col=c)
+    fig.add_trace(go.Scatter(x=rel.S_median, y=rel.pct, mode="lines", name="1976 relation",
+                             line=dict(color="black", width=0.9, dash="dash"), hoverinfo="skip"), row=1, col=1)
+    fig.add_trace(go.Scatter(x=places.S_median, y=places.pct, mode="markers", name="Places of the 1976 study",
+                             marker=dict(size=4.5, symbol="diamond-open", color="black", line=dict(width=0.8)),
+                             text=places["class"], hovertemplate="%{text}: %{y:+.1f} %<extra></extra>"), row=1, col=1)
+    series(spk, col_sp, "Crossing speed / K", 1, True, split=True)
+    series(sf, col_sf, "Step frequency, all walkers", 2, True, shift=0.93)
+    series(spm, col_sp, "Crossing speed as measured", 2, False, shift=1.07, split=True)
+    fig.update_yaxes(range=[-65, 20], dtick=20, title_text="Difference in walking speed from 1–5 million (%)",
+                     row=1, col=1)
+    fig.update_yaxes(range=[-6, 4], dtick=2, title_text="Difference from 1–5 million<br>(% of each measure's mean)",
+                     row=1, col=2)
+    for c, txt in ((1, "Walking-speed scale"), (2, "Direct measures, own units; blue: crossing speed as measured")):
+        fig.add_annotation(text=txt, x=0.03, y=0.99, xref=f"x{c if c > 1 else ''} domain",
+                           yref=f"y{c if c > 1 else ''} domain", showarrow=False, xanchor="left", yanchor="top",
+                           font=dict(size=TICK))
+    letter(fig, "a", "x", "y", xshift=-40, yshift=16)
+    letter(fig, "b", "x2", "y2", xshift=-44, yshift=16)
+    base_layout(fig, 180, 74)
+    fig.update_layout(margin=dict(l=40, r=6, t=44, b=32),
+                      legend=dict(orientation="h", x=0, y=1.02, xanchor="left", yanchor="bottom",
+                                  font=dict(size=TICK), tracegroupgap=0, entrywidth=0.33, entrywidthmode="fraction"))
+    return fig
+
+
 FIGURES = {f.__name__: f for f in (fig_sample, fig_validation, fig_city_size, fig_variation, fig_size_classes,
-                                   fig_calibration, fig_literature, fig_specification_curve)}
+                                   fig_calibration, fig_literature, fig_specification_curve, fig_settlement_size)}
 
 
 def write_figures(data_dir, out_dir, names=None):
@@ -809,6 +872,8 @@ def write_figures(data_dir, out_dir, names=None):
     pio.kaleido.scope.mathjax = None        # no label uses MathJax, and its "Loading" box can end up in a PDF
     try:
         for name in names or FIGURES:
+            if name == "fig_settlement_size" and not (data.folder / "settlement_size.csv").exists():
+                continue                # the stored tables of the small settlements are not there
             fig = FIGURES[name](data)
             html, png, pdf = (out / f"{name}.{ext}" for ext in ("html", "png", "pdf"))
             fig.write_html(html, include_plotlyjs=True, full_html=True, div_id=name)

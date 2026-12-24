@@ -49,9 +49,12 @@ def figure_results(R, R2):
     return out
 
 
-def write_figure_data(src, R, R2, out):
-    """Write the tables to the folder out and return it. R, R2: main and robustness results."""
+def write_figure_data(src, R, R2, out, settlement_size=None):
+    """Write the tables to the folder out and return it. R, R2: main and robustness results; settlement_size: the
+    table of pace against settlement size (utils/city_size/small_settlements.py), if its stored tables exist."""
     out.mkdir(parents=True, exist_ok=True)
+    if settlement_size is not None:
+        settlement_size.to_csv(out / "settlement_size.csv", index=False, float_format="%.6g")
 
     def read(name):
         return pd.read_csv(src.output / "data" / name, float_precision="round_trip")

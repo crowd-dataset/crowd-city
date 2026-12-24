@@ -1,0 +1,49 @@
+{
+ "comparability": {
+  "localities": 448,
+  "pearson_r": 0.9845,
+  "mean_difference_hz": 0.01011,
+  "mean_difference_pct": 0.572,
+  "sd_difference_hz": 0.01026,
+  "stop": false
+ },
+ "same_detection_files": {
+  "segments": 50,
+  "on_server": 47,
+  "identical": 44,
+  "in_move_records": 2
+ },
+ "reproduction": {
+  "stored_name_rate": {
+   "stored_picks": 1222,
+   "new_picks": 1225,
+   "picked_in_both": 1213,
+   "stored_only": 9,
+   "new_only": 12,
+   "validity_same_share": 1.0,
+   "valid_in_both": 656,
+   "speed_max_abs_diff": 0.01877789628049631,
+   "speed_share_within_0.01": 0.9908536585365854
+  },
+  "stored_exact": {
+   "stored_picks": 1222,
+   "new_picks": 1225,
+   "picked_in_both": 1213,
+   "stored_only": 9,
+   "new_only": 12,
+   "validity_same_share": 1.0,
+   "valid_in_both": 656,
+   "speed_max_abs_diff": 0.009308775352685483,
+   "speed_share_within_0.01": 1.0
+  }
+ },
+ "same_box_rule_crossers": {
+  "segments": 7827,
+  "missing_from_checkpoint": 0,
+  "identical": 7827,
+  "different": 0,
+  "box_rule_ids_stage1": 8722,
+  "box_rule_ids_stage2": 8722,
+  "road_rule_picks": 5129
+ }
+}
