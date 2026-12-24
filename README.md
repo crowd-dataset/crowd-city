@@ -75,6 +75,8 @@ icacls "$env:LOCALAPPDATA\uv" /grant "$($env:UserName):(OI)(CI)F"
 - **`_output/city_size/`**: the same as files: `values.csv`, `tables/` (CSV, text and LaTeX) and `checks.csv`.
 - **`figures/city_size/`**: the figures as HTML, PNG and PDF; the data behind them, with the estimates for every locality with at least 50 tracks, are in [`source_data/`](figures/city_size/source_data/README.md).
 
+A run rewrites the figure files in `figures/city_size/` that come with the repository. On another machine some numbers may differ in their last digits (floating-point arithmetic and the optimiser of the mixed models), and the figures use the font Arial: where it is not installed, as on many Linux systems, a similar font takes its place. The warning that no detection files were found in the folders of `config` is expected when you analyse the stored results.
+
 With detection files, the run calculates crossing speed, step frequency and companions of every pedestrian and compares them with the stored full run (`_output/city_size/this_run/`). The slopes across cities use the run's own values once it holds all 981 analysed localities, else the stored ones. Results that need the lidar datasets or other sources are always read from the stored results.
 
 To analyse footage, set the paths to your data in `config`. Step frequency and companions also need the timing helper of the CROWD repository: set the environment variable `CROWD_REPO` to a checkout of it. Every setting is explained in the [configuration guide](docs/configuration.md). Keys for external services go into a file `secret`, formatted like `default.secret`; never commit it.
@@ -159,12 +161,12 @@ funded through the NASA Earth Science/Applied Science Program.
 
 If you use this code or its results, please cite the paper:
 
-> Alam, M. S., Ebel, P., Martens, M. H., & Bazilinskyy, P. (2026). *Little or no rise in walking pace with city size across 442 localities in 123 countries*. Manuscript in preparation.
+> Alam, M. S., Ebel, P., Martens, M. H., & Bazilinskyy, P. (2026). *People in big cities walk hardly any faster than people in towns and villages worldwide*. Manuscript in preparation.
 
 ```bibtex
 @unpublished{alam2026walking,
   author = {Alam, Md Shadab and Ebel, Patrick and Martens, Marieke H. and Bazilinskyy, Pavlo},
-  title  = {Little or no rise in walking pace with city size across 442 localities in 123 countries},
+  title  = {People in big cities walk hardly any faster than people in towns and villages worldwide},
   year   = {2026},
   note   = {Manuscript in preparation. Code: https://github.com/crowd-dataset/crowd-city}
 }

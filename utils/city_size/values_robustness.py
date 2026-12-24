@@ -905,6 +905,22 @@ def add_robustness_values(src, values, R, R2):
             "log10 GHSL population over the main-row localities", TS, sign=True)
         add(f"{p}UploadShare", 100 * t_["tracks_with_upload_month"], 1, "%", f"{D[M]}: share of tracks with an "
             "upload month", TS)
+    # crowding and city size (descriptive, added after the main results)
+    values.topic = "Crowding and city size"
+    CP = R2["crowding_population"]
+    CS = "calculated in utils/city_size/robustness.py (crowding and city size)"
+    add("crowdPopCorr", CP["corr_lcrowd_lpop"], 2, "", "crossing-speed localities of the main row: Pearson "
+        "correlation of the locality mean of log10 pedestrians per minute of footage with log10 GHSL population", CS,
+        sign=True)
+    add_ci("crowdPopSlope", CP["slope"], CP["lo"], CP["hi"], 2, "log10 persons/min per log10 population",
+           "slope of the locality mean of log10 pedestrians per minute on log10 GHSL population, 95 % CI clustered "
+           "by country", CS)
+    add("crowdPopN", CP["n_localities"], 0, "localities", "localities in the crowding and city size calculation", CS)
+    cl_ = R2["controls"]["P_speed"]["rows"]["crowding_locality"]["pct"]
+    add("crowdPopImpliedPct", CP["slope"] * cl_, 2, "% of mean per tenfold population (real)",
+        "change in crossing speed per tenfold population expected through crowding alone: the slope of crowding on "
+        "population times the within-locality crowding effect (real units, per tenfold pedestrians per minute)", CS,
+        sign=True)
     add("tempSupport", int(TT["P_speed"]["annual_pooled"]["p_one_sided"] < 0.05), 0, "",
         "temperature control, decision rule of the protocol: crossing speed, pooled, one-sided p < 0.05 "
         "(1 support, 0 no support)", TS,

@@ -153,3 +153,35 @@ def test_settlement_shape_finds_a_known_breakpoint():
     centred = d.groupby("iso3")[["y", "lS"]].transform("mean")
     resid = (d.y - centred.y) - b["slope"] * (d.lS - centred.lS)
     assert sh.profile("linear")[0] == pytest.approx(float((resid ** 2).sum()), rel=1e-9)
+
+
+def test_traffic_covariate_absorbs_a_drop_it_causes():
+    from utils.city_size.worldpop_traffic import village_drop_cov, with_size
+    rng = np.random.default_rng(2)
+    loc = pd.DataFrame({"locality_id": np.arange(300), "iso3": np.repeat([f"C{i}" for i in range(30)], 10)})
+    loc["S"] = np.where(np.arange(300) % 3 == 0, 2e3, np.where(np.arange(300) % 3 == 1, 2e6, 1e5))
+    d = loc.loc[loc.index.repeat(30)].reset_index(drop=True)
+    d["log_vehicles"] = np.log1p(np.where(d.S < 5e3, 10, 40)) + rng.normal(0, 0.3, len(d))
+    d["y"] = 0.05 * d.log_vehicles + rng.normal(0, 0.01, len(d))       # pace depends on traffic only
+    without, with_ = village_drop_cov(d), village_drop_cov(d, ["log_vehicles"])
+    assert without["within"][2] < 0 and with_["within"][1] < 0 < with_["within"][2]
+    w = pd.DataFrame({"worldpop_5km": [0, 5e3]}, index=[0, 1])
+    x = with_size(pd.DataFrame({"locality_id": [0, 1, 1], "y": [1.0, 2.0, 3.0]}), w, 5)
+    assert len(x) == 2 and x.lS.iloc[0] == pytest.approx(np.log10(5e3))
+
+
+def test_traffic_counts_vehicles_and_leaves_out_the_filming_car(tmp_path):
+    from tools.full_run.small_settlements.traffic import count
+    rows = []
+    for f in range(1, 301):                     # 10 s at 30 frames per second
+        rows.append([2, 0.5, 0.95, 0.6, 0.12, 1, 0.9, f])          # bonnet: bottom 1.01, wide, whole segment
+        if f <= 60:
+            rows.append([7, 0.3, 0.5, 0.1, 0.1, 2, 0.8, f])        # a truck for 2 s
+        if f <= 10:
+            rows.append([2, 0.6, 0.5, 0.1, 0.1, 3, 0.9, f])        # a car for 1/3 s: too short
+        rows.append([0, 0.4, 0.5, 0.05, 0.2, 4, 0.9, f])           # a person
+    cols = ["yolo-id", "x-center", "y-center", "width", "height", "unique-id", "confidence", "frame-count"]
+    pd.DataFrame(rows, columns=cols).to_csv(tmp_path / "abc_0_30.csv", index=False)
+    r = count(("abc_0_30", "new", 1, 10.0, [str(tmp_path)]))
+    assert r["status"] == "ok" and r["trucks"] == 1 and r["cars"] == 0 and r["ego_tracks"] == 1
+    assert r["vehicles_per_min"] == pytest.approx(6.0)

@@ -209,6 +209,7 @@ def add_small_settlement_values(values, res, log=print):
                f"(median {r.S_median:,.0f}; {r.localities} localities), against 1 to 5 million")
 
     add_shape_values(add, add_ci, values, res["shape"], log)
+    add_worldpop_traffic_values(add, add_ci, values, res["worldpop"], res["traffic"], log)
 
     # ---------------------------------------------------------------- figure data
     values.topic = "Small settlements: data of the figure of pace against settlement size"
@@ -272,6 +273,10 @@ def add_shape_values(add, add_ci, values, sh, log=print):
                         add(f"{mtg}K{kw}{end}", 10 ** x[key][i], 0, f"{word}: {mo} model, {what}, "
                             f"{'profile-likelihood' if kw == 'Lr' else 'country-bootstrap'} 95 % interval "
                             f"{'lower' if end == 'Lo' else 'upper'} end", "inhabitants")
+                for name, lk in (("K", x["k"]), ("KBootLo", x["k_boot"][0]), ("KBootHi", x["k_boot"][1])):
+                    add(f"{mtg}{name}Rounded", float(f"{10 ** lk:.1e}"), 0, f"{word}: {mo} model, {what}"
+                        f"{'' if name == 'K' else ', country-bootstrap 95 % interval ' + name[-2:].lower() + ' end'}, "
+                        "two significant figures", "inhabitants")
             b = c["broken"]
             add_ci(tag + "BrokenBelow", *b["below"], 2, f"{word}: broken stick, slope below the breakpoint", pw)
             add_ci(tag + "BrokenAbove", *b["above"], 2, f"{word}: broken stick, slope above the breakpoint", pw)
@@ -342,3 +347,119 @@ def add_shape_values(add, add_ci, values, sh, log=print):
                 v, lo, hi, n, nl = sh["reconcile"][data][key + fe]
                 add_ci(f"ShapeReconcile{dt}{kt}{ft}", v, lo, hi, 2, f"exploratory: {dw}, {kw}, {fw}, linear slope; "
                        f"{n:,} readings, {nl:,} localities", pw)
+
+
+RADIUS_WORD = {2: "Two", 5: "Five", 10: "Ten"}
+CLASS_WORD = ["UnderFiveK", "FiveToFiftyK", "FiftyToTwoHundredK", "TwoHundredKToOneM", "OneToFiveM", "OverFiveM"]
+
+
+def _add_compare(add, add_ci, tag, word, c):
+    """The four shapes of one fit (settlement_shape.compare)."""
+    pw = "% per tenfold"
+    add(tag + "N", c["n"], 0, f"{word}: readings or localities in the fit", "rows")
+    add_ci(tag + "LinearSlope", *c["linear"]["slope"], 2, f"{word}: linear model, slope", pw)
+    q = c["quadratic"]
+    add_ci(tag + "QuadSquare", *q["square"], 2, f"{word}: quadratic model, coefficient of the square", "%")
+    add_ci(tag + "QuadSlopeOneK", *q["slope_1k"], 2, f"{word}: quadratic model, slope at 1,000", pw)
+    add_ci(tag + "QuadSlopeOneM", *q["slope_1M"], 2, f"{word}: quadratic model, slope at 1 million", pw)
+    for mo in ("broken", "step"):
+        x, mtg = c[mo], tag + SHAPE_MODEL[mo]
+        what = "breakpoint" if mo == "broken" else "threshold"
+        add(mtg + "K", 10 ** x["k"], 0, f"{word}: {mo} model, estimated {what}", "inhabitants")
+        for key, kw in (("k_lr", "Lr"), ("k_boot", "Boot")):
+            for i, end in enumerate(("Lo", "Hi")):
+                add(f"{mtg}K{kw}{end}", 10 ** x[key][i], 0, f"{word}: {mo} model, {what}, "
+                    f"{'profile-likelihood' if kw == 'Lr' else 'country-bootstrap'} 95 % interval "
+                    f"{'lower' if end == 'Lo' else 'upper'} end", "inhabitants")
+    b = c["broken"]
+    add_ci(tag + "BrokenBelow", *b["below"], 2, f"{word}: broken stick, slope below the breakpoint", pw)
+    add_ci(tag + "BrokenAbove", *b["above"], 2, f"{word}: broken stick, slope above the breakpoint", pw)
+    add_ci(tag + "BrokenDiff", *b["difference"], 2, f"{word}: broken stick, slope above minus below", pw)
+    add_ci(tag + "StepSize", *c["step"]["step"], 2, f"{word}: step model, step at the threshold", "%")
+    for mo, mtg in SHAPE_MODEL.items():
+        x = c[mo]
+        add(f"{tag}{mtg}DeltaAic", x["d_aic"], 1, f"{word}: {mo} model, AIC minus the linear model's", sign=True)
+        add(f"{tag}{mtg}CvGain", x["cv_gain"], 3, f"{word}: {mo} model, leave-one-country-out prediction error "
+            "below the linear model's", "%", sign=True)
+    add(tag + "BestCv", 0, 0, f"{word}: model with the smallest cross-validated error", text=c["best_cv"])
+    add(tag + "BestAic", 0, 0, f"{word}: model with the smallest AIC", text=c["best_aic"])
+
+
+def add_worldpop_traffic_values(add, add_ci, values, wp, tr, log=print):
+    """Values of utils/city_size/worldpop_traffic.py (exploratory, defined after both protocols' results)."""
+    values.topic = "Small settlements: WorldPop population as settlement size (exploratory, after both protocols)"
+    log("WorldPop population within 2, 5 and 10 km of each locality's point as settlement size (exploratory, after "
+        "both protocols; primary radius 5 km, fixed before any outcome). Read from stored results: " + wp["source"])
+    for r, rw in RADIUS_WORD.items():
+        for key, kw, other in (("ucdb", "Ucdb", "GHS-UCDB population (matched localities)"),
+                               ("listed", "Listed", "listed population")):
+            rr, n, ratio = wp["checks"][f"{key}_{r}"]
+            add(f"Wp{rw}KmVs{kw}R", rr, 2, f"Pearson r of log WorldPop within {r} km and log {other}; {n:,} "
+                "localities")
+            add(f"Wp{rw}KmVs{kw}Ratio", ratio, 2, f"median of WorldPop within {r} km over the {other}")
+    pw = "% per tenfold"
+    for m, (mt, mw) in SHAPE_MEASURE.items():
+        for r, rw in RADIUS_WORD.items():
+            x, tag = wp["results"][m][r], f"Wp{rw}Km{mt}"
+            word = f"exploratory, WorldPop within {r} km as size, {mw}"
+            for k, cw in enumerate(CLASS_WORD):
+                n, nl = x["classes"][k]
+                add(f"{tag}Class{cw}Localities", nl, 0, f"{word}: localities in class {cw}", "localities")
+            v = x["village"]
+            add(f"{tag}VillageRows", v["villages"], 0, f"{word}: rows below 5,000", "rows")
+            for key, kt in (("pooled", "Pooled"), ("within", "Within")):
+                if v[key] is None:
+                    add(f"{tag}VillageDrop{kt}", 0, 0, f"{word}: below 5,000 against 1 to 5 million, {key} (needs "
+                        "at least 20 localities of 1 to 5 million and 5 below 5,000)", text="not estimable")
+                else:
+                    add_ci(f"{tag}VillageDrop{kt}", *v[key], 2, f"{word}: below 5,000 against 1 to 5 million, "
+                           f"{key}, per pedestrian", "%")
+            for (wt, cut), val in x["above"].items():
+                add_ci(f"{tag}{SHAPE_WEIGHT[wt][0]}Above{'FiftyK' if cut == 5e4 else 'TwoHundredK'}", *val[:3], 2,
+                       f"{word}, {SHAPE_WEIGHT[wt][1]}: linear slope from {cut:,.0f} up, within countries "
+                       f"({val[3]:,} rows, {val[4]} countries)", pw)
+            if r == 5:
+                for wt, (wtg, ww) in SHAPE_WEIGHT.items():
+                    _add_compare(add, add_ci, f"{tag}{wtg}", f"{word}, {ww}", x[wt])
+            else:
+                add_ci(f"{tag}PedLinearSlope", *x["pedestrians"]["linear"]["slope"], 2,
+                       f"{word}, per pedestrian: linear model, slope", pw)
+
+    values.topic = "Small settlements: motor traffic as a covariate (exploratory, after both protocols)"
+    log("Motor traffic (exploratory, after both protocols): vehicles (cars, motorcycles, buses, trucks; tracked "
+        "boxes, the filming car left out) per minute of footage in each segment, as log(1 + vehicles per minute). "
+        "Read from stored results: " + tr["source"])
+    for m, (mt, mw) in SHAPE_MEASURE.items():
+        x = tr[m]
+        add(f"Traffic{mt}RowsMissing", x["rows_without_traffic"], 0, f"{mw}: rows without a traffic value", "rows")
+        for wt, (wtg, ww) in SHAPE_WEIGHT.items():
+            y, tag, word = x[wt], f"Traffic{mt}{wtg}", f"exploratory, {mw}, {ww}"
+            for key, kt in (("pooled", "Pooled"), ("within", "Within")):
+                add_ci(f"{tag}VillageDrop{kt}", *y["village"][key], 2, f"{word}: below 5,000 against 1 to 5 million, "
+                       f"{key}, without traffic (same rows)", "%")
+                add_ci(f"{tag}VillageDropTraffic{kt}", *y["village_cov"][key], 2, f"{word}: below 5,000 against 1 "
+                       f"to 5 million, {key}, with log(1 + vehicles per minute)", "%")
+                add_ci(f"{tag}TrafficCoef{kt}", *y["village_cov"][key + "_cov"], 2, f"{word}: coefficient of "
+                       f"log(1 + vehicles per minute) in the comparison below 5,000, {key}", "% per unit")
+            add(f"{tag}BrokenK", 10 ** y["k"], 0, f"{word}: breakpoint of the broken stick (as in the shape "
+                "comparison)", "inhabitants")
+            for key, kt in (("broken", ""), ("broken_cov", "Traffic")):
+                for side in ("below", "above"):
+                    add_ci(f"{tag}Broken{kt}{side.title()}", *y[key][side], 2, f"{word}: broken stick, slope "
+                           f"{side} the breakpoint, within countries, " + ("with log(1 + vehicles per minute)"
+                                                                           if kt else "without traffic"), pw)
+    g = tr["gradient"]
+    add("TrafficSegments", g["segments"], 0, "segments with valid step-frequency readings and a traffic value",
+        "segments")
+    add("TrafficZeroShare", 100 * g["zero_share"], 3, "share of these segments without any vehicle", "%")
+    for wt, wtg in (("segments", "Seg"), ("localities", "Loc")):
+        for fe, ft in (("pooled", "Pooled"), ("within", "Within")):
+            v, lo, hi, n = g[(wt, fe)]
+            add_ci(f"TrafficGradient{wtg}{ft}", v, lo, hi, 2, f"exploratory: log(1 + vehicles per minute) against "
+                   f"log10 settlement size, {wt} ({n:,}), {fe}: % change of 1 + vehicles per minute per tenfold", "%")
+        add_ci(f"TrafficGradient{wtg}Village", *g[(wt, "village")], 2, f"exploratory: 1 + vehicles per minute below "
+               f"5,000 against 1 to 5 million, {wt}, within countries", "%")
+    for k, cw in enumerate(CLASS_WORD):
+        if k in g["class_median"]:
+            add(f"TrafficMedian{cw}", g["class_median"][k], 1, f"median vehicles per minute of the segments, class "
+                f"{cw}", "vehicles per minute")

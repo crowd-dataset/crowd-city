@@ -537,6 +537,19 @@ def robustness_results(src, data, cal, R, lidar, check):
             r_.update(conv(r_["slope"], r_["se"], mean, sp, rng=RNG_TA))
             add_shares(r_, key, M, mean, sp, rng=RNG_TA)
             rows[key] = r_
+        # crowding and city size (descriptive, added after the main results): does street crowding, which slows
+        # pedestrians within a locality, rise with the population of the urban centre? Locality mean of log10
+        # persons per minute of footage over the tracks of the main-row localities, against log10 population
+        if M == "P_speed":
+            lc = np.log10(X[M].persons_per_min.where(X[M].persons_per_min > 0))
+            Sc = S1.join(lc.groupby(X[M]["loc"]).mean().rename("lcrowd"), how="inner").dropna(subset=["lcrowd"])
+            bc, sec, _ = ols_cluster(Sc["lcrowd"].to_numpy(), Sc[["lpop_ghsl"]].to_numpy(float), Sc.iso3)
+            res["crowding_population"] = {
+                "n_localities": int(len(Sc)), "n_countries": int(Sc.iso3.nunique()),
+                "corr_lcrowd_lpop": float(np.corrcoef(Sc.lcrowd, Sc.lpop_ghsl)[0, 1]),
+                "slope": float(bc[1]), "se": float(sec[1]), "lo": float(bc[1] - 1.96 * sec[1]),
+                "hi": float(bc[1] + 1.96 * sec[1]),
+                "persons_per_min_median": float((10 ** Sc.lcrowd).median())}
         rob[M] = {"mean": mean, "rows": rows}
     res["robustness"] = rob
     res["classic_max_pop"] = CLASSIC_MAX_POP
