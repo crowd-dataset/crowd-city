@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from utils.city_size.classic_places import classic_check
 from utils.city_size.values import count as i0
 from utils.city_size.values import interval as ci
 from utils.city_size.values import signed as f2
@@ -268,6 +269,41 @@ def add_robustness_values(src, values, R, R2):
     _lrA = stats.linregress(BP.lp, BP.v_fts)
     add("classicRefitAllRsq", _lrA.rvalue ** 2, 2, "", "classic places refit, all places: r squared (the "
         "original gives 0.82)", BCSV)
+    # How much the classic slope rests on single places (utils/city_size/classic_places.py), on the scale of the
+    # classic slope in % of our mean crossing speed per tenfold
+    CC = classic_check(BP.place, BP.population, BP.v_fts,
+                       R["classic_pct_per_tenfold_at_mean"] / R["literature"]["classic_fts_per_tenfold"])
+    CCS = "calculated in utils/city_size/classic_places.py"
+    CCU = "% of mean speed per tenfold"
+    add_ci("classicByPlacePct", CC["slope"], CC["lo"], CC["hi"], 1, CCU, "classic slope fitted again from the 15 "
+           "places, % of our mean crossing speed per tenfold: OLS, t interval", CCS, sign=False)
+    add_ci("classicByPlaceBoot", CC["slope"], CC["boot_lo"], CC["boot_hi"], 1, CCU, "classic slope fitted again from "
+           f"the 15 places, percentile interval of a bootstrap over places ({CC['boot_draws']:,} draws, seed "
+           f"{CC['boot_seed']})", CCS, sign=False)
+    for p_, b_ in CC["leave_one_out"].items():
+        add("classicByPlaceWithout" + re.sub("[^A-Za-z]", "", p_), b_, 1, CCU,
+            f"classic slope with {p_} left out", CCS)
+    for nm, key in (("Min", "loo_min_place"), ("Max", "loo_max_place")):
+        add(f"classicByPlaceLeaveOneOut{nm}", CC["leave_one_out"][CC[key]], 1, CCU,
+            f"classic slope, one place left out: {'smallest' if nm == 'Min' else 'largest'} of the 15", CCS)
+        add(f"classicByPlaceLeaveOneOut{nm}Place", 0, text=CC[key], desc=f"place left out for "
+            f"classicByPlaceLeaveOneOut{nm}", source=CCS)
+    for nm, key, side in (("Large", "large", f">= {CC['cut']:,}"), ("Small", "small", f"< {CC['cut']:,}")):
+        add(f"classicByPlace{nm}N", CC[f"{key}_n"], 0, "places", f"classic places with population {side}", CCS)
+        if CC[key] is not None:
+            add_ci(f"classicByPlace{nm}Pct", *CC[key], 1, CCU, f"classic slope from the places with population {side} "
+                   "only: OLS, t interval", CCS, sign=False)
+    for nm, bound in (("Ten", "10"), ("Zero", "0")):
+        k_, names_ = CC[f"drops_{bound}"]
+        desc_ = (f"classic places to drop, at each step the one whose removal lowers the slope most, before the 95 % "
+                 f"interval of the slope includes {bound} % per tenfold")
+        if k_ is None:
+            add(f"classicByPlaceDropsTo{nm}", 0, text="not reached", desc=desc_ + " (not reached with 3 places left)",
+                source=CCS)
+        else:
+            add(f"classicByPlaceDropsTo{nm}", k_, 0, "places", desc_, CCS)
+            add(f"classicByPlaceDropsTo{nm}Order", 0, text=", ".join(names_), desc="places dropped, in order, for "
+                f"classicByPlaceDropsTo{nm}", source=CCS)
     add("classicWalkers", int(BP.n.sum()), 0, "pedestrians", "pedestrians timed in the classic study, sum over "
         "the 15 places (the original gives 309)", BCSV)
     add("classicMinN", int(BP.n.min()), 0, "pedestrians", "smallest number of pedestrians timed in a classic place",

@@ -631,6 +631,8 @@ def small_settlement_results(src, checks):
     k = float(src.json("lidar/conversion_constants.json")["constants"]["common"]["value"])
     s2 = stage2(src, P, s1["segments"], k, notes)
     ex = exploratory(s1["tracks"], P, s1["classic_pct"])
+    from utils.city_size.settlement_shape import shape_results     # exploratory, after both protocols (imports this)
+    shape = shape_results(s1["tracks"], s2["data"], P)
     fig = figure_data(src, s1, s2, k)
     stored = src.json(f"{FOLDER}/checks.json")
     label_ = src.label(f"{FOLDER}/checks.json")
@@ -651,4 +653,4 @@ def small_settlement_results(src, checks):
            float((s2["descriptive"].valid_speed_share * s2["descriptive"].road_rule_picks).sum()), 1e-6,
            src.label(f"{FOLDER}/rule_counts.csv.gz"))
     return {"stage1": s1, "stage2": s2, "exploratory": ex, "figure": fig, "checks": stored, "notes": notes,
-            "smod": SMOD_NOTE}
+            "smod": SMOD_NOTE, "shape": shape}

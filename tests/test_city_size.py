@@ -117,3 +117,39 @@ def test_small_settlements_reproduce_the_protocol_runs(stage):
     assert values.loc["smallStepVerdict", "printed"].startswith("Smaller settlements are slower")
     assert values.loc["smallSmod", "printed"].startswith("not available")
     assert "Figure of pace against settlement size" in log
+
+
+def test_classic_places_check():
+    from utils.city_size.classic_places import classic_check
+    lp = np.arange(2.0, 7.0, 0.5)
+    places = [f"p{i}" for i in range(len(lp))]
+    v = 1.0 + 0.5 * lp + np.array([0.02, -0.01, 0.0, 0.01, -0.02, 0.01, 0.0, -0.01, 0.02, -0.01])
+    r = classic_check(places, 10 ** lp, v, 2.0, cut=10 ** 4.2, draws=500)
+    assert r["slope"] == pytest.approx(1.0, abs=0.02) and r["lo"] < r["slope"] < r["hi"]
+    assert r["boot_lo"] < r["slope"] < r["boot_hi"]
+    assert len(r["leave_one_out"]) == 10 and r["large_n"] == 5 and r["small_n"] == 5
+    assert r["drops_0"][0] is None and len(r["drops_0"][1]) == 7       # a tight line never reaches zero
+    bp = pd.read_csv("results/full_run/field/bornstein_1976.csv")
+    r = classic_check(bp.place, bp.population, bp.speed_m_per_min / 60 / 0.3048, 1.0, draws=200)
+    assert r["slope_fts"] == pytest.approx(0.86, abs=0.01)          # the classic study gives 0.86 ft/s per tenfold
+
+
+def test_settlement_shape_finds_a_known_breakpoint():
+    from utils.city_size.settlement_shape import Shape, compare
+    from utils.city_size.small_settlements import ols
+    rng = np.random.default_rng(1)
+    loc = pd.DataFrame({"locality_id": np.arange(400), "iso3": np.repeat([f"C{i}" for i in range(40)], 10),
+                        "lS": rng.uniform(2.5, 7.0, 400)})
+    d = loc.loc[loc.index.repeat(20)].reset_index(drop=True)
+    effect = pd.Series(rng.normal(0, 0.05, 40), index=loc.iso3.unique())
+    d["y"] = (0.02 * np.minimum(d.lS, 5.0) + d.iso3.map(effect) + rng.normal(0, 0.01, len(d)))
+    d["S"] = 10 ** d.lS
+    r = compare(d)
+    assert r["broken"]["k"] == pytest.approx(5.0, abs=0.1) and r["best_cv"] == r["best_aic"] == "broken"
+    assert r["broken"]["k_boot"][0] <= 5.0 <= r["broken"]["k_boot"][1]
+    assert r["broken"]["above"][1] < 0 < r["broken"]["above"][2]          # flat above the breakpoint
+    sh = Shape(d)                                                        # closed form = least squares with country FE
+    b, V, G = ols(d.y, pd.DataFrame({"slope": d.lS}), d.iso3, fe=d.iso3)
+    centred = d.groupby("iso3")[["y", "lS"]].transform("mean")
+    resid = (d.y - centred.y) - b["slope"] * (d.lS - centred.lS)
+    assert sh.profile("linear")[0] == pytest.approx(float((resid ** 2).sum()), rel=1e-9)

@@ -208,6 +208,8 @@ def add_small_settlement_values(values, res, log=print):
                f"exploratory: mean of locality means (at least 10 readings), decile {r.decile} of settlement size "
                f"(median {r.S_median:,.0f}; {r.localities} localities), against 1 to 5 million")
 
+    add_shape_values(add, add_ci, values, res["shape"], log)
+
     # ---------------------------------------------------------------- figure data
     values.topic = "Small settlements: data of the figure of pace against settlement size"
     log(("Figure of pace against settlement size (fig_settlement_size), differences in % from settlements"
@@ -230,3 +232,113 @@ def add_small_settlement_values(values, res, log=print):
 
 def _word(k):
     return ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][k - 1]
+
+
+SHAPE_MEASURE = {"step_frequency": ("Sf", "step frequency of all valid walkers (box files)"),
+                 "crossing_speed": ("Speed", "crossing speed (video windows below 50,000, main sample above)")}
+SHAPE_WEIGHT = {"pedestrians": ("Ped", "per pedestrian"),
+                "localities": ("Loc", "localities weighted equally (means of localities with at least 10 readings)")}
+SHAPE_MODEL = {"linear": "Linear", "quadratic": "Quad", "broken": "Broken", "step": "Step"}
+
+
+def add_shape_values(add, add_ci, values, sh, log=print):
+    """Values of utils/city_size/settlement_shape.py (exploratory, defined after both protocols' results)."""
+    values.topic = "Small settlements: shape of the relation with settlement size (exploratory, after both protocols)"
+    log("Shape of the relation with settlement size (exploratory, defined after both protocols' results): linear, "
+        "quadratic, broken-stick and step models of log pace on log10 settlement size, country fixed effects, "
+        "country-clustered intervals (conditional on the estimated breakpoint); compared by AIC and by leave-one-"
+        "country-out cross-validation of within-country deviations. Slopes in % per tenfold; breakpoints in "
+        "inhabitants, with a profile-likelihood interval (treats readings as independent, too narrow) and a "
+        "bootstrap over countries.")
+    pw = "% per tenfold"
+    for m, (mt, mw) in SHAPE_MEASURE.items():
+        r = sh[m]
+        for w, (wt, ww) in SHAPE_WEIGHT.items():
+            c, tag, word = r[w], f"Shape{mt}{wt}", f"exploratory shape, {mw}, {ww}"
+            add(tag + "N", c["n"], 0, f"{word}: readings or localities in the fit", "rows")
+            add(tag + "Countries", c["countries"], 0, f"{word}: countries", "countries")
+            add(tag + "Localities", c["localities"], 0, f"{word}: localities", "localities")
+            add_ci(tag + "LinearSlope", *c["linear"]["slope"], 2, f"{word}: linear model, slope", pw)
+            q = c["quadratic"]
+            add_ci(tag + "QuadSquare", *q["square"], 2, f"{word}: quadratic model, coefficient of the square", "%")
+            add_ci(tag + "QuadSlopeOneK", *q["slope_1k"], 2, f"{word}: quadratic model, slope at 1,000", pw)
+            add_ci(tag + "QuadSlopeOneM", *q["slope_1M"], 2, f"{word}: quadratic model, slope at 1 million", pw)
+            for mo in ("broken", "step"):
+                x, mtg = c[mo], tag + SHAPE_MODEL[mo]
+                what = "breakpoint" if mo == "broken" else "threshold"
+                add(mtg + "K", 10 ** x["k"], 0, f"{word}: {mo} model, estimated {what}", "inhabitants")
+                for key, kw in (("k_lr", "Lr"), ("k_boot", "Boot")):
+                    for i, end in enumerate(("Lo", "Hi")):
+                        add(f"{mtg}K{kw}{end}", 10 ** x[key][i], 0, f"{word}: {mo} model, {what}, "
+                            f"{'profile-likelihood' if kw == 'Lr' else 'country-bootstrap'} 95 % interval "
+                            f"{'lower' if end == 'Lo' else 'upper'} end", "inhabitants")
+            b = c["broken"]
+            add_ci(tag + "BrokenBelow", *b["below"], 2, f"{word}: broken stick, slope below the breakpoint", pw)
+            add_ci(tag + "BrokenAbove", *b["above"], 2, f"{word}: broken stick, slope above the breakpoint", pw)
+            add_ci(tag + "BrokenDiff", *b["difference"], 2, f"{word}: broken stick, slope above minus below", pw)
+            add_ci(tag + "StepSize", *c["step"]["step"], 2, f"{word}: step model, step at the threshold", "%")
+            for mo, mtg in SHAPE_MODEL.items():
+                x = c[mo]
+                add(f"{tag}{mtg}DeltaAic", x["d_aic"], 1, f"{word}: {mo} model, AIC minus the linear model's",
+                    sign=True)
+                add(f"{tag}{mtg}CvGain", x["cv_gain"], 3, f"{word}: {mo} model, leave-one-country-out "
+                    "prediction error below the linear model's", "%", sign=True)
+                add(f"{tag}{mtg}CvRsq", x["cv_r2"], 3, f"{word}: {mo} model, leave-one-country-out share of "
+                    "within-country variance predicted", "%", sign=True)
+            add(tag + "BestCv", 0, 0, f"{word}: model with the smallest cross-validated error", text=c["best_cv"])
+            add(tag + "BestAic", 0, 0, f"{word}: model with the smallest AIC", text=c["best_aic"])
+            for cut, ct in ((5e4, "FiftyK"), (2e5, "TwoHundredK")):
+                v, lo, hi, n, g = r["above"][(w, cut)]
+                add_ci(f"{tag}Above{ct}", v, lo, hi, 2, f"{word}: linear slope from {cut:,.0f} inhabitants up "
+                       f"({n:,} rows, {g} countries)", pw)
+        tag, word = f"Shape{mt}", f"exploratory shape, {mw}"
+        add_ci(tag + "MixedLinear", *r["mixed_linear"], 2, f"{word}: mixed model (random intercepts for country, "
+               "locality and video), linear slope", pw)
+        mb = r["mixed_broken"]
+        add(tag + "MixedBrokenK", 10 ** mb["k"], 0, f"{word}: mixed model, breakpoint fixed at the per-pedestrian "
+            "estimate", "inhabitants")
+        add_ci(tag + "MixedBrokenBelow", *mb["below"], 2, f"{word}: mixed model, slope below the breakpoint", pw)
+        add_ci(tag + "MixedBrokenAbove", *mb["above"], 2, f"{word}: mixed model, slope above the breakpoint", pw)
+        add_ci(tag + "LocEqualPooled", *r["localities_equal_pooled"], 2, f"{word}: localities weighted equally, "
+               "pooled (no country effects), linear slope", pw)
+        sm = r["size_measure"]
+        add(tag + "UcdbRows", sm["ucdb_rows"], 0, f"{word}: rows of localities sized by GHS-UCDB", "rows")
+        add(tag + "UcdbVillages", sm["ucdb_only"]["villages"], 0, f"{word}: rows below 5,000 when sized by GHS-UCDB "
+            "only (urban centres start at 50,000)", "rows")
+        v, lo, hi, n, g = sm["ucdb_slope_above_50k"]
+        add_ci(tag + "UcdbAboveFiftyK", v, lo, hi, 2, f"{word}: GHS-UCDB sizes only, linear slope from 50,000 up, "
+               "per pedestrian, within countries", pw)
+        for key, kt in (("pooled", "Pooled"), ("within", "Within")):
+            add_ci(f"{tag}ListedVillageDrop{kt}", *sm["listed"][key], 2, f"{word}: listed population as size for "
+                   f"every locality, below 5,000 against 1 to 5 million, {key}", "%")
+        add(tag + "ListedVsUcdbR", sm["listed_vs_ucdb_r"], 2, f"{word}: Pearson r of log listed population and "
+            f"log GHS-UCDB population ({sm['listed_vs_ucdb_localities']:,} matched localities)")
+        add(tag + "ListedVsUcdbRatio", sm["listed_vs_ucdb_median_ratio"], 2, f"{word}: median listed population "
+            "over GHS-UCDB population, matched localities")
+        inf = r["influence"]
+        drops = (("base", "", "all rows"),
+                 ("without_10_largest_villages", "NoTopVillages",
+                  "without the 10 settlements below 5,000 with most rows"),
+                 ("without_10_largest_village_channels", "NoTopChannels",
+                  "without the 10 channels with most rows below 5,000 (all their rows)"))
+        for key, kt, kw in drops:
+            x = inf[key]
+            for k2, kt2 in (("pooled", "Pooled"), ("within", "Within")):
+                add_ci(f"{tag}VillageDrop{kt}{kt2}", *x[k2], 2, f"{word}: below 5,000 against 1 to 5 million, {kw}, "
+                       f"{k2}", "%")
+            add(f"{tag}VillageDrop{kt}Rows", x["villages"], 0, f"{word}: rows below 5,000, {kw}", "rows")
+        add(tag + "TopVillagesShare", 100 * inf["largest_villages_share"], 1, f"{word}: share of rows below 5,000 "
+            "in the 10 settlements with most rows", "%")
+        add(tag + "TopChannelsShare", 100 * inf["largest_channels_share"], 1, f"{word}: share of rows below 5,000 "
+            "from the 10 channels with most rows there", "%")
+    for data, dt, dw in (("step_frequency_box_files", "Box", "step frequency of all valid walkers (box files)"),
+                         ("step_frequency_v2_footpath", "Foot", "step frequency v2 of footpath walkers")):
+        for key, kt, kw in (("pedestrians_all", "PedAll", "per pedestrian, all localities"),
+                            ("pedestrians_main_like", "PedMain", "per pedestrian, main-analysis localities (main "
+                             "sample, matched to an urban centre, >= 50 readings)"),
+                            ("localities_all", "LocAll", "locality means, all localities with >= 10 readings"),
+                            ("localities_main_like", "LocMain", "locality means, main-analysis localities")):
+            for fe, ft, fw in (("", "", "pooled"), ("_within", "Within", "within countries")):
+                v, lo, hi, n, nl = sh["reconcile"][data][key + fe]
+                add_ci(f"ShapeReconcile{dt}{kt}{ft}", v, lo, hi, 2, f"exploratory: {dw}, {kw}, {fw}, linear slope; "
+                       f"{n:,} readings, {nl:,} localities", pw)
