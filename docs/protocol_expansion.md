@@ -118,3 +118,15 @@ comes from this extension, decided after the earlier results.
 ## Deviations
 
 None so far. Any change after the time stamp is listed here with its date and reason.
+
+Clarifications of 25 December 2026, made while the run was going on and before any outcome of the added footage was
+summarised (the code was tested with shuffled values):
+
+1. Added footage of a locality that was in the main sample is treated as main-sample footage, so the rule of the second
+   stage (main-sample rows below 50,000 inhabitants are not used for crossing speed) applies to it too. The estimates
+   with all added footage treated as new are reported beside it.
+2. Earlier rows take the locality of the new mapping that holds their video and time; rows without one keep their old
+   locality. The estimates with all earlier rows in their old localities are reported beside it.
+3. An added segment that overlaps earlier footage at all is dropped whole, so nothing is counted twice.
+4. The minimum of 50 applies to the locality-level versions of E1 to E3; repeated analyses keep their own settings.
+5. "The same checks" include the gridded population within 5 km and motor traffic, computed for the added footage.
