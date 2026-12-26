@@ -1,0 +1,318 @@
+{
+ "cutoff": "2026-12-26 16:33",
+ "mapping": "CROWD e32f96dc",
+ "chunks_used": [
+  "T1_01",
+  "T1_02",
+  "T1_03",
+  "T1_04",
+  "T1_05",
+  "T1_06",
+  "T1_07",
+  "T1_08",
+  "T2_01",
+  "T2_02",
+  "T2_03",
+  "T2_04",
+  "T2_05",
+  "T2_06",
+  "T2_07",
+  "T3_01",
+  "T3_02",
+  "T3_03",
+  "T3_04",
+  "T3_05",
+  "T3_06",
+  "T3_07",
+  "T3_08",
+  "T3_09",
+  "T3_10",
+  "T3_11",
+  "T3_12",
+  "T3_13",
+  "T3_14",
+  "T3_15",
+  "T3_16",
+  "T3_17"
+ ],
+ "chunks_left_out": [],
+ "segments": 21561,
+ "hours": 4691.6,
+ "failures": {
+  "T1_01": {
+   "planned": 758,
+   "run": 758,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T1_02": {
+   "planned": 776,
+   "run": 776,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T1_03": {
+   "planned": 737,
+   "run": 737,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T1_04": {
+   "planned": 761,
+   "run": 761,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T1_05": {
+   "planned": 729,
+   "run": 729,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T1_06": {
+   "planned": 817,
+   "run": 817,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T1_07": {
+   "planned": 811,
+   "run": 811,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T1_08": {
+   "planned": 527,
+   "run": 527,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T2_01": {
+   "planned": 734,
+   "run": 734,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T2_02": {
+   "planned": 691,
+   "run": 691,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T2_03": {
+   "planned": 708,
+   "run": 708,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T2_04": {
+   "planned": 685,
+   "run": 685,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T2_05": {
+   "planned": 731,
+   "run": 731,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T2_06": {
+   "planned": 734,
+   "run": 734,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T2_07": {
+   "planned": 560,
+   "run": 560,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_01": {
+   "planned": 360,
+   "run": 360,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_02": {
+   "planned": 706,
+   "run": 706,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_03": {
+   "planned": 850,
+   "run": 850,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_04": {
+   "planned": 620,
+   "run": 620,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_05": {
+   "planned": 713,
+   "run": 713,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_06": {
+   "planned": 581,
+   "run": 581,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_07": {
+   "planned": 606,
+   "run": 605,
+   "box_file_gone": 1,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_08": {
+   "planned": 473,
+   "run": 472,
+   "box_file_gone": 1,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_09": {
+   "planned": 1052,
+   "run": 1052,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_10": {
+   "planned": 362,
+   "run": 362,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_11": {
+   "planned": 644,
+   "run": 643,
+   "box_file_gone": 1,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_12": {
+   "planned": 715,
+   "run": 714,
+   "box_file_gone": 1,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_13": {
+   "planned": 639,
+   "run": 639,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_14": {
+   "planned": 607,
+   "run": 606,
+   "box_file_gone": 1,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_15": {
+   "planned": 842,
+   "run": 836,
+   "box_file_gone": 6,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_16": {
+   "planned": 558,
+   "run": 558,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  },
+  "T3_17": {
+   "planned": 485,
+   "run": 485,
+   "box_file_gone": 0,
+   "without_detections": 0,
+   "box_pass_errors": 0
+  }
+ },
+ "seconds": 313,
+ "traffic": {
+  "segments": 21561,
+  "ok": 21561
+ },
+ "worldpop_localities": 10096,
+ "worldpop_outside_mosaic": [
+  10739
+ ],
+ "blinding": {
+  "built": "2026-12-26 16:38:21 CET",
+  "cutoff": "2026-12-26 16:33",
+  "chunks_used": 32,
+  "chunks_left_out": 0,
+  "last_chunk_finished": "2026-12-26 16:32:39",
+  "chunk_finished": {
+   "T1_01": "2026-12-24 19:59:26",
+   "T1_02": "2026-12-24 21:30:54",
+   "T1_03": "2026-12-24 23:37:17",
+   "T1_04": "2026-12-25 01:26:22",
+   "T1_05": "2026-12-25 03:26:39",
+   "T1_06": "2026-12-25 05:20:34",
+   "T1_07": "2026-12-25 06:26:56",
+   "T1_08": "2026-12-25 07:22:45",
+   "T2_01": "2026-12-25 08:34:34",
+   "T2_02": "2026-12-25 09:38:10",
+   "T2_03": "2026-12-25 10:40:19",
+   "T2_04": "2026-12-25 11:48:48",
+   "T2_05": "2026-12-25 12:59:32",
+   "T2_06": "2026-12-25 14:16:38",
+   "T2_07": "2026-12-25 15:18:48",
+   "T3_01": "2026-12-25 16:00:30",
+   "T3_02": "2026-12-25 16:21:37",
+   "T3_03": "2026-12-25 17:57:20",
+   "T3_04": "2026-12-25 19:11:31",
+   "T3_05": "2026-12-25 20:11:20",
+   "T3_06": "2026-12-25 21:53:03",
+   "T3_07": "2026-12-25 23:22:04",
+   "T3_08": "2026-12-26 00:30:47",
+   "T3_09": "2026-12-26 00:57:54",
+   "T3_10": "2026-12-26 01:44:34",
+   "T3_11": "2026-12-26 03:23:50",
+   "T3_12": "2026-12-26 05:37:17",
+   "T3_13": "2026-12-26 08:03:03",
+   "T3_14": "2026-12-26 10:00:07",
+   "T3_15": "2026-12-26 11:43:31",
+   "T3_16": "2026-12-26 13:55:48",
+   "T3_17": "2026-12-26 16:32:39"
+  },
+  "state": "built blind: this build writes tables only and summarises no outcome by size, locality or country"
+ }
+}

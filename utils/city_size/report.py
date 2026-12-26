@@ -12,6 +12,7 @@ from utils.city_size import values as v
 from utils.city_size.absolute_model import CONVERSION, TABLE, absolute_model_results, add_absolute_model_values
 from utils.city_size.checks import consistency_checks
 from utils.city_size.evidence import evidence_results
+from utils.city_size.expansion import available as expansion_available, expansion_results
 from utils.city_size.figure_data import write_figure_data
 from utils.city_size.small_settlements import small_settlement_results
 from utils.city_size.frame_rate_results import frame_rate_results
@@ -20,6 +21,7 @@ from utils.city_size.measures import Measures
 from utils.city_size.robustness import robustness_results
 from utils.city_size.sources import OUTPUT, ROOT, STORED, Checks, Tables
 from utils.city_size.values_evidence import add_evidence_values
+from utils.city_size.values_expansion import add_expansion_values
 from utils.city_size.values_small_settlements import add_small_settlement_values
 from utils.city_size.values_frame_rates import add_frame_rate_values
 from utils.city_size.values_planted import add_planted_effect_values
@@ -71,6 +73,10 @@ def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=prin
     if src.exists("small_settlements/segments.csv.gz"):
         with src.block("Walking pace in small settlements"):
             small = small_settlement_results(src, checks)
+    expansion = None
+    if small is not None and expansion_available(src):
+        with src.block("Walking pace with more localities and footage"):
+            expansion = expansion_results(src, small, checks, log)
     with src.block("Tables and values"):
         add_main_values(src, values, main)
         add_robustness_values(src, values, main, robust)
@@ -82,6 +88,8 @@ def run(run_tables=None, stored=STORED, output=OUTPUT, figures=FIGURES, log=prin
             add_absolute_model_values(values, robust["absolute_model"])
         if small is not None:
             add_small_settlement_values(values, small, log)
+        if expansion is not None:
+            add_expansion_values(values, expansion, log, src.output)
     consistency_checks(values, main, src, checks)
 
     frame = values.frame()

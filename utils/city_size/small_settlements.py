@@ -461,8 +461,8 @@ def stage2_fit(d, X, model):
     raise ValueError(model)
 
 
-def stage2(src, P, seg1, k, notes):
-    data = load_stage2(src, P, seg1)
+def stage2_estimates(data, k, notes):
+    """Outcomes S1 and S2 of the second stage for every measure and reference, and decision rules (a) to (c)."""
     rows, counts = [], []
     for tag, d in data.items():
         classes = stage2_classes(d, notes, tag)
@@ -495,6 +495,12 @@ def stage2(src, P, seg1, k, notes):
     b = pooled is not None and pooled.pct_lo_div_K > -2
     rule = ("(a) confirms the village drop" if a else
             "(b) contradicts the village drop" if b else "(c) inconclusive")
+    return R, pd.concat(counts, ignore_index=True), rule, pooled, within
+
+
+def stage2(src, P, seg1, k, notes):
+    data = load_stage2(src, P, seg1)
+    R, counts, rule, pooled, within = stage2_estimates(data, k, notes)
     rc = src.csv(f"{FOLDER}/rule_counts.csv.gz", dtype={"segment": str})
     rc["S"] = rc.segment.map(seg1.set_index("segment").locality_id).map(P.S)
     crossings = src.csv(f"{FOLDER}/crossings.csv.gz", dtype={"segment": str}).groupby("segment").size()
@@ -506,7 +512,7 @@ def stage2(src, P, seg1, k, notes):
                      "road_rule_picks": int(g.road_rule.sum()),
                      "picked_share": float(g.both.sum() / max(g.box_rule.sum(), 1)),
                      "valid_speed_share": float(g.valid_speed.sum() / max(g.road_rule.sum(), 1))})
-    return {"estimates": R, "counts": pd.concat(counts, ignore_index=True), "rule": rule, "K": k,
+    return {"estimates": R, "counts": counts, "rule": rule, "K": k,
             "pooled": pooled, "within": within, "descriptive": pd.DataFrame(desc), "data": data,
             "totals": {"box_rule_crossers": int(rc.box_rule.sum()), "road_rule_picks": int(rc.road_rule.sum()),
                        "both": int(rc.both.sum()), "segments": int(len(rc))}}

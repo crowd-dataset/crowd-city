@@ -386,7 +386,8 @@ def _add_compare(add, add_ci, tag, word, c):
 
 
 def add_worldpop_traffic_values(add, add_ci, values, wp, tr, log=print):
-    """Values of utils/city_size/worldpop_traffic.py (exploratory, defined after both protocols' results)."""
+    """Values of utils/city_size/worldpop_traffic.py (exploratory, defined after both protocols' results); tr None:
+    WorldPop only."""
     values.topic = "Small settlements: WorldPop population as settlement size (exploratory, after both protocols)"
     log("WorldPop population within 2, 5 and 10 km of each locality's point as settlement size (exploratory, after "
         "both protocols; primary radius 5 km, fixed before any outcome). Read from stored results: " + wp["source"])
@@ -425,6 +426,13 @@ def add_worldpop_traffic_values(add, add_ci, values, wp, tr, log=print):
                 add_ci(f"{tag}PedLinearSlope", *x["pedestrians"]["linear"]["slope"], 2,
                        f"{word}, per pedestrian: linear model, slope", pw)
 
+    if tr is not None:
+        add_traffic_values(add, add_ci, values, tr, log)
+
+
+def add_traffic_values(add, add_ci, values, tr, log=print):
+    """Values of the motor-traffic check of utils/city_size/worldpop_traffic.py."""
+    pw = "% per tenfold"
     values.topic = "Small settlements: motor traffic as a covariate (exploratory, after both protocols)"
     log("Motor traffic (exploratory, after both protocols): vehicles (cars, motorcycles, buses, trucks; tracked "
         "boxes, the filming car left out) per minute of footage in each segment, as log(1 + vehicles per minute). "
