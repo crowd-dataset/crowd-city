@@ -130,3 +130,18 @@ summarised (the code was tested with shuffled values):
 3. An added segment that overlaps earlier footage at all is dropped whole, so nothing is counted twice.
 4. The minimum of 50 applies to the locality-level versions of E1 to E3; repeated analyses keep their own settings.
 5. "The same checks" include the gridded population within 5 km and motor traffic, computed for the added footage.
+
+Continuation, written on 26 December 2026 while the last planned chunk was running and before any outcome of the added
+footage was summarised (decision of 26 December 2026: keep adding footage until the work is submitted):
+
+6. The cut-off above stands for the three tiers: they are analysed when their last chunk ends, and that analysis is
+   reported as the result of this protocol, whatever comes later.
+7. Footage that CROWD adds after 24 December 2026 (new localities, new videos, box files made since) is run in further
+   rounds, with the same selection rule (car footage with a box file, under 10 % overlap in time with footage already
+   processed, random order with seed 42, at most 200 h per locality, new localities first), code, models and settings.
+   A round's footage is chosen by these rules only, never by a result.
+8. The analysis is repeated on all rounds finished by two fixed moments: 23:59 CET on 3 January 2027, and submission.
+   Models, filters and outcomes stay as above. The estimates of each moment are kept and reported beside those of
+   point 6, whatever their direction, and the number of times the data were analysed is stated. Results known by then
+   do not decide when the rounds end: they end at submission.
+9. Box files that are damaged on the file server and cannot be read are left out like missing ones, and counted.
